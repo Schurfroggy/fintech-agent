@@ -645,6 +645,11 @@ def choose_best_value_col(t: pd.DataFrame, item_col: str, statement_type: str = 
         key = _latest_header_temporal_key(blob)
         if key is not None:
             col_temporal[c] = key
+    if os.environ.get("FR_DEBUG_COLS"):
+        print("[FR_DEBUG] statement:", statement_type, "item_col:", item_col)
+        for c in numeric_candidates:
+            print("[FR_DEBUG]  candidate", c, "| blob=", repr(_col_header_blob(t, c, header_rows=3, item_col=item_col))[:160],
+                  "| temporal=", col_temporal.get(c))
     if col_temporal:
         return max(numeric_candidates, key=lambda c: col_temporal.get(c, date.min))
 
@@ -660,6 +665,23 @@ def choose_best_value_col(t: pd.DataFrame, item_col: str, statement_type: str = 
         sem_score[c] = score
     if sem_score and max(sem_score.values()) > 0:
         return max(numeric_candidates, key=lambda c: sem_score.get(c, 0))
+
+    # Rule 2b (CN convention, header lost): 期末余额 column comes first and the
+    # 上年年末余额 column second. Prefer the leftmost *material* numeric column and
+    # skip note-number columns (all small integers).
+    if statement_type in ("BS", "IS", "CF"):
+        ordered = [c for c in t.columns if c in numeric_candidates]
+        material = []
+        for c in ordered:
+            biggest = 0.0
+            for v in t[c].tolist():
+                n = parse_number(v)
+                if n is not None:
+                    biggest = max(biggest, abs(n))
+            if biggest >= 1000:
+                material.append(c)
+        if material:
+            return material[0]
 
     best_col = None
     best_score = -10**9
@@ -1042,6 +1064,45 @@ def search_consolidated_statements(
     return page_ranges
 
 
+def trim_parent_company_pages(
+    pdf_path: str,
+    page_ranges: Dict[str, Tuple[int, int]],
+    max_scan: int = 30,
+) -> Dict[str, Tuple[int, int]]:
+    """
+    Cut a consolidated statement's page range at the start of the parent-company
+    statement that usually follows it (母公司资产负债表 / 母公司利润表 / 母公司现金流量表).
+
+    Without this, the later parent-company tables overwrite consolidated line items
+    (observed on 300750: total assets came from the parent company balance sheet).
+    """
+    markers = {
+        "资产负债表": "母公司资产负债表",
+        "利润表": "母公司利润表",
+        "现金流量表": "母公司现金流量表",
+    }
+    if not page_ranges:
+        return page_ranges
+    try:
+        import pdfplumber
+
+        with pdfplumber.open(pdf_path) as pdf:
+            n_pages = len(pdf.pages)
+            for name, (start, end) in list(page_ranges.items()):
+                marker = markers.get(name)
+                if not marker:
+                    continue
+                for page_no in range(start + 1, min(end, n_pages, start + max_scan) + 1):
+                    text = pdf.pages[page_no - 1].extract_text() or ""
+                    if marker in text:
+                        page_ranges[name] = (start, page_no - 1)
+                        print(f"[INFO] Trimmed {name} at parent-company page {page_no}")
+                        break
+    except Exception as exc:  # noqa: BLE001 - never fail the run because of a trim
+        print(f"[WARN] parent-company trim skipped: {exc}")
+    return page_ranges
+
+
 def tighten_statement_page_ranges(
     page_ranges: Dict[str, Tuple[int, int]],
     max_pages_per_statement: int = 10,
@@ -1412,6 +1473,7 @@ def run_pipeline(
         financial_section = loc_result.get("financial_section") or {}
         page_ranges = search_consolidated_statements(pdf_path, financial_section, page_ranges)
 
+    page_ranges = trim_parent_company_pages(pdf_path, page_ranges)
     page_ranges = tighten_statement_page_ranges(page_ranges)
     print(f"[INFO] Page ranges: {page_ranges}")
     

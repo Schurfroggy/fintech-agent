@@ -12,11 +12,29 @@ The upstream repository has **no LICENSE file**, so by default it is
 this project**. Do not redistribute this directory, publish it, or ship it in a
 product until the authors grant a licence.
 
-## What we changed
+## What we changed (and why)
 
-Nothing yet. All modifications live in `src/finreader/adapters/finreporting.py`
-and are additive; upstream files are kept byte-identical so a future `git diff`
-against upstream stays meaningful.
+Three defects found by validating against real A-share filings (see docs/09):
+
+1. **`extract_consolidated_statements.py`**
+   - added `trim_parent_company_pages()`: a statement's page range now stops at the
+     母公司资产负债表 / 母公司利润表 / 母公司现金流量表 that follows it. Previously the
+     parent-company tables overwrote consolidated line items (300750 total assets came
+     from the parent balance sheet).
+   - added "Rule 2b": when table headers are lost (camelot returns bare `col_1/col_2`),
+     choose the leftmost material numeric column, which is the CN convention
+     (期末余额 first, 上年年末余额 second). Previously it picked the prior-year column.
+   - added an `FR_DEBUG_COLS` debug hook (off by default).
+2. **`CN/export_three_statements_excel_cn.py`**
+   - `enrich_bs_map_from_pdf_text()` now stops at 母公司资产负债表 and only **fills
+     missing** codes instead of overwriting good table values (it was replacing
+     TOTASSET with the parent-company figure).
+   - `extract_reported_unit_from_pdf()` falls back to scanning the document for
+     "金额单位为人民币百万元"-style sentences (601318 was read as 元 and off by 1e6).
+
+Effect (4 headline values x 4 filings, vs Eastmoney): total assets went from
+33-36% wrong to exact on all three industrials, and 601318's unit scale is now
+correct. Remaining gaps are definitional (归母 vs 净利润) or insurer-specific.
 
 ## Upstream entry points we rely on
 

@@ -384,6 +384,16 @@ def extract_reported_unit_from_pdf(pdf_path: Path) -> str:
     if unit_candidates:
         # Prefer the first unit seen near statement headers.
         return unit_candidates[0]
+
+    # Fallback: some filings put the unit inside a sentence such as
+    # "（除特别注明外，金额单位为人民币百万元）" and the statement-range probe
+    # misses it. Scan the document once before giving up.
+    for text in page_texts[:200]:
+        for line in text.split("\n"):
+            if "单位" in line and ("人民币" in line or "RMB" in line):
+                unit = _parse_reported_unit_from_line(line)
+                if unit:
+                    return unit
     return "人民币元"
 
 
@@ -830,7 +840,7 @@ def enrich_bs_map_from_pdf_text(pdf_path: Path, bs_map: Dict[str, float]) -> Dic
         page_range = _find_statement_page_range(
             page_texts,
             start_pattern=r"(?:合并|并)(?:及公司)?资产负债表",
-            end_pattern=r"(?:合并|并)(?:及公司)?利润表|(?:合并|并)(?:及公司)?现金流量表|合并股东权益变动表",
+            end_pattern=r"母公司资产负债表|(?:合并|并)(?:及公司)?利润表|(?:合并|并)(?:及公司)?现金流量表|合并股东权益变动表",
         )
 
         start_idx: Optional[int]
@@ -865,7 +875,7 @@ def enrich_bs_map_from_pdf_text(pdf_path: Path, bs_map: Dict[str, float]) -> Dic
                     continue
                 for label in ordered_labels:
                     code = target_codes[label]
-                    if label in line_s:
+                    if label in line_s and out.get(code) is None:
                         val = _parse_first_amount_from_line(line_s)
                         if val is not None:
                             out[code] = val
@@ -981,6 +991,8 @@ def build_is_row(
 
 
 def build_bs_row(symbol: str, filing: CnAnnouncement, bs_map: Dict[str, float], reported_unit: str) -> dict:
+    if os.environ.get("FR_DEBUG_COLS"):
+        print("[FR_DEBUG] build_bs_row TOTASSET =", bs_map.get("TOTASSET"), "| keys:", len(bs_map))
     cash = pick_first(bs_map, ["CURFDS"])
     short_inv = pick_first(bs_map, ["TRADFINASSET"])
     cash_plus_short = None

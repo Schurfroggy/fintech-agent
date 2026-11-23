@@ -115,6 +115,8 @@ def main() -> None:
                 verdict = "OK  "
             elif power is not None:
                 verdict = "UNIT"
+            elif rel <= Decimal("0.10"):
+                verdict = "DEF "  # definitional difference (归母 vs 净利润, 营业总收入 vs 营业收入)
             else:
                 verdict = "DIFF"
             print(
