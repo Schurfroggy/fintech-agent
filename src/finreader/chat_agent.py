@@ -128,6 +128,7 @@ class ChatAgent:
             if mkt not in choices:
                 return f"unknown market {market!r}; use one of {sorted(choices)}"
             ticker = symbol.strip()
+            previous = self._get()
             options = RunOptions(
                 market=mkt,  # type: ignore[arg-type]
                 symbol=ticker,
@@ -140,10 +141,16 @@ class ChatAgent:
                 return f"could not read {ticker} ({mkt}): no result produced"
             self._set(result)
             counts = ", ".join(f"{s.statement.value}={len(s.facts)}" for s in result.report.statements)
+            note = ""
+            if previous is not None:
+                note = (
+                    f" NOTE: the loaded document changed (was {previous.report.company_name}); "
+                    "figures quoted before this point belong to the previous filing."
+                )
             return (
                 f"loaded {ticker} [{mkt}]: company={result.report.company_name} "
                 f"periods={[p.label for p in result.report.periods]} status={result.status.value} "
-                f"facts: {counts}; issues={len(result.issues)}"
+                f"facts: {counts}; issues={len(result.issues)}.{note}"
             )
 
         @lc_tool
