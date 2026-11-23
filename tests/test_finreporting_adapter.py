@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from finreader.adapters.finreporting import FIELD_MAP, to_facts
-from finreader.mapping import load_taxonomy
+from finreader.concepts import load_taxonomy
 from finreader.models import DocumentFormat, StatementType
 
 FIXTURE = Path(__file__).resolve().parents[1] / "data" / "fixtures" / "finreporting" / "AAPL_3statements.xlsx"
@@ -78,8 +78,8 @@ def test_new_canonical_concepts_exist() -> None:
         assert taxonomy.get(name) is not None
 
 
-def test_finreporting_engine_runs_through_the_graph(monkeypatch) -> None:
-    """The CLI path is a graph engine, not a side door: validate + agent still run."""
+def test_extraction_runs_through_the_graph(monkeypatch) -> None:
+    """The pipeline is a graph (load -> validate -> export), not a side door."""
     import finreader.adapters.finreporting as fr
     from finreader.config import Settings
     from finreader.graph import RunOptions, run_reader
@@ -90,36 +90,13 @@ def test_finreporting_engine_runs_through_the_graph(monkeypatch) -> None:
 
     state = run_reader(
         "AAPL",
-        options=RunOptions(engine="finreporting", symbol="AAPL"),
+        options=RunOptions(symbol="AAPL"),
         settings=Settings(use_llm="off", _env_file=None),
-        checkpointer="none",
     )
     result = state["result"]
     assert result.status is RunStatus.SUCCESS
     assert len(result.report.all_facts) == 43
     nodes = [log.node for log in result.pipeline.nodes]
-    assert "load_finreporting" in nodes
-    assert "validate_extraction" in nodes
-    assert "export_result" in nodes
-    assert result.pipeline.agent_trace == []  # goal met on the first pass
+    assert nodes == ["load_finreporting", "validate", "export_result"]
     assert result.report.document.format.value == "finreporting"
-
-
-def test_chat_can_open_a_reader_result_json(tmp_path) -> None:
-    import io
-
-    from rich.console import Console
-
-    from finreader.config import Settings
-    from finreader.repl import ReaderShell
-
-    buffer = io.StringIO()
-    shell = ReaderShell(
-        Settings(use_llm="off", _env_file=None),
-        console=Console(file=buffer, width=140, force_terminal=False, highlight=False),
-    )
-    mock = FIXTURE.parents[3] / "schemas" / "mock_reader_result.json"
-    shell.run([f"open {mock}", "statements", "quit"])
-    text = buffer.getvalue()
-    assert "loaded" in text
-    assert "balance_sheet" in text
+    assert result.metrics.coverage["balance_sheet"] == 1.0

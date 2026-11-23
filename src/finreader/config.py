@@ -34,21 +34,10 @@ class Settings(BaseSettings):
     llm_max_tokens: int = 1024
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 1
-    llm_max_calls_per_run: int = 40
     price_input_per_mtok: float = 0.27
     price_output_per_mtok: float = 1.10
 
     # --- pipeline ----------------------------------------------------------
-    max_retries: int = Field(default=2, ge=0, le=5)
-    agent_enabled: bool = True
-    agent_mode: Literal["deterministic", "llm"] = "deterministic"
-    max_agent_steps: int = Field(default=6, ge=0, le=20)
-    review_mode: Literal["auto", "interactive", "skip"] = "auto"
-    max_pages: int | None = Field(default=None, ge=1, description="Cap pages parsed (None = all)")
-    fuzzy_threshold: float = Field(default=0.86, ge=0.5, le=1.0)
-    min_mapping_confidence: float = Field(default=0.75, ge=0.0, le=1.0)
-    min_coverage: float = Field(default=0.6, ge=0.0, le=1.0)
-    ocr_provider: Literal["none", "tesseract"] = "none"
     data_dir: Path | None = None
     output_dir: Path = Path("out")
     log_level: str = "INFO"

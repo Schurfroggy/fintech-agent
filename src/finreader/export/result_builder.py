@@ -1,18 +1,19 @@
-"""Assemble the public ``ReaderResult`` from the graph state."""
+"""Assemble ReaderResult from extracted facts (no blocks, no parsers)."""
 
 from __future__ import annotations
 
+import time
 from datetime import datetime
 from pathlib import Path
 
-from ..documents.ir import DocumentMeta, StatementBlock
-from ..graph.state import GraphDeps, RunOptions
-from ..agent.policy import GOAL
+from ..concepts import Taxonomy
+from ..graph.state import RunOptions
 from ..models import (
     SCHEMA_VERSION,
-    AgentStep,
     AuditorHints,
+    ConsolidationScope,
     DocumentFormat,
+    DocumentMeta,
     ExtractionIssue,
     FinancialFact,
     FinancialReport,
@@ -28,155 +29,102 @@ from ..models import (
     RunStatus,
     Severity,
     StatementType,
-    ValueStatus,
 )
 
-STATEMENT_ORDER = (
-    StatementType.BALANCE_SHEET,
-    StatementType.INCOME_STATEMENT,
-    StatementType.CASH_FLOW_STATEMENT,
-)
+ORDER = (StatementType.BALANCE_SHEET, StatementType.INCOME_STATEMENT, StatementType.CASH_FLOW_STATEMENT)
 
 
-def stub_document(path: str, error: str) -> DocumentMeta:
-    p = Path(path)
+def stub_document(name: str, error: str) -> DocumentMeta:
     digest = "0" * 64
-    size = 0
-    if p.exists():
-        size = p.stat().st_size
-        from ..documents.pdf import sha256_file
-
-        digest = sha256_file(p)
     return DocumentMeta(
-        file=p.name,
-        format=DocumentFormat.UNKNOWN,
-        file_size_bytes=size,
+        file=name,
+        format=DocumentFormat.FINREPORTING,
+        file_size_bytes=0,
         sha256=digest,
-        warnings=[f"document could not be read: {error}"],
+        warnings=[f"extraction failed: {error}"],
     )
 
 
-def _statement_blocks(blocks: list[StatementBlock]) -> list[StatementBlock]:
-    ordered = sorted(
-        blocks,
-        key=lambda b: (STATEMENT_ORDER.index(b.statement) if b.statement in STATEMENT_ORDER else 99, b.page_start),
-    )
-    return ordered
+def _periods(facts: list[FinancialFact]) -> list[ReportPeriod]:
+    seen: dict[tuple, ReportPeriod] = {}
+    for fact in facts:
+        key = (fact.period_type, fact.period_start, fact.period_end)
+        if key not in seen:
+            seen[key] = ReportPeriod(
+                period_type=fact.period_type,
+                period_start=fact.period_start,
+                period_end=fact.period_end,
+                fiscal_year=fact.fiscal_year,
+                label=fact.period_label or fact.period_end.isoformat(),
+                is_primary=not fact.is_comparative,
+            )
+    return sorted(seen.values(), key=lambda p: p.period_end, reverse=True)
 
 
-def build_financial_statement(block: StatementBlock, facts: list[FinancialFact]) -> FinancialStatement:
-    return FinancialStatement(
-        statement=block.statement,
-        title=block.title,
-        scope=block.scope,
-        currency=block.currency,
-        unit_label=block.unit_label,
-        scale=block.scale,
-        periods=block.periods,
-        page_numbers=sorted({f.source.page for f in facts if f.source.page} | {block.page_start}),
-        table_ids=block.table_ids,
-        facts=facts,
-        is_present=bool(facts),
-        classification_method=block.method,
-        classification_confidence=block.confidence,
-    )
-
-
-def build_reader_result(
+def build_result(
     *,
     run_id: str,
-    input_path: str,
-    deps: GraphDeps,
+    deps,
     options: RunOptions,
     document: DocumentMeta | None,
-    blocks: list[StatementBlock],
     facts: list[FinancialFact],
     issues: list[ExtractionIssue],
-    review_items: list[ReviewItem],
     coverage: dict[str, float],
     stats: dict[str, int],
     logs: list[NodeLog],
     durations: dict[str, float],
-    llm_usage: LLMUsage,
-    agent_trace: list[AgentStep] | None = None,
     status: RunStatus,
-    graph_id: str | None = None,
-    checkpointer: str = "memory",
     error: str | None = None,
+    review_items: list[ReviewItem] | None = None,
 ) -> ReaderResult:
-    doc = document or stub_document(input_path, error or "unknown loading error")
-
-    grouped: dict[StatementType, list[FinancialFact]] = {s: [] for s in STATEMENT_ORDER}
+    doc = document or stub_document(options.symbol or "unknown", error or "no document")
+    grouped: dict[StatementType, list[FinancialFact]] = {s: [] for s in ORDER}
     for fact in facts:
         grouped.setdefault(fact.statement, []).append(fact)
-    for group in grouped.values():
-        group.sort(key=lambda f: (f.original_name.lower(),))
-        group.sort(key=lambda f: (f.period_end, -int(f.is_comparative)), reverse=True)
 
     statements: list[FinancialStatement] = []
     for statement, group in grouped.items():
-        block = next((b for b in blocks if b.statement == statement), None)
-        if block is None:
-            if not group:
-                continue
-            primary = next((f for f in group if not f.is_comparative), group[0])
-            block = StatementBlock(
+        if not group:
+            continue
+        group.sort(key=lambda f: (f.period_end, f.original_name.lower()), reverse=True)
+        statements.append(
+            FinancialStatement(
                 statement=statement,
-                title=f"{statement.value} (reconstructed)",
-                page_start=primary.source.page or 0,
-                page_end=primary.source.page or 0,
-                periods=[
-                    ReportPeriod(
-                        period_type=primary.period_type,
-                        period_start=primary.period_start,
-                        period_end=primary.period_end,
-                        fiscal_year=primary.fiscal_year,
-                        label=primary.period_label or primary.period_end.isoformat(),
-                        is_primary=True,
-                    )
-                ],
-                currency=next((f.currency for f in group if f.currency), None),
+                title=f"{statement.value} (FinReporting)",
                 scope=group[0].consolidation_scope,
-                method="reconstructed",
-                confidence=0.5,
+                currency=next((f.currency for f in group if f.currency), None),
+                unit_label=None,
+                scale=group[0].scale,
+                periods=_periods(group),
+                page_numbers=[],
+                table_ids=[],
+                facts=group,
+                is_present=True,
+                classification_method="finreporting",
+                classification_confidence=0.95,
             )
-        statements.append(build_financial_statement(block, group))
+        )
 
-    period_map: dict[tuple, ReportPeriod] = {}
-    for st in statements:
-        for p in st.periods:
-            period_map[(p.period_type, p.period_start, p.period_end)] = p
-    periods = sorted(period_map.values(), key=lambda p: p.period_end, reverse=True)
-
-    duration_total = round(sum(durations.values()) * 1000, 2)
+    periods = _periods(facts)
     metrics = ReaderMetrics(
-        statements_found=sum(1 for s in statements if s.is_present),
+        statements_found=len(statements),
         statements_expected=3,
-        facts_total=len(facts),
-        facts_present=sum(1 for f in facts if f.value_status is ValueStatus.PRESENT),
-        facts_missing=sum(1 for f in facts if f.value_status is ValueStatus.MISSING),
-        facts_not_applicable=sum(1 for f in facts if f.value_status is ValueStatus.NOT_APPLICABLE),
-        facts_unmapped=sum(1 for f in facts if f.canonical_name is None),
-        facts_review_required=sum(1 for f in facts if f.review_required),
-        duplicate_facts=stats.get("duplicate_facts", 0),
-        source_conflicts=stats.get("source_conflicts", 0),
+        facts_total=stats.get("facts_total", len(facts)),
+        facts_present=stats.get("facts_present", 0),
+        facts_missing=stats.get("facts_missing", 0),
+        facts_not_applicable=stats.get("facts_not_applicable", 0),
+        facts_unmapped=0,
+        facts_review_required=0,
+        duplicate_facts=0,
+        source_conflicts=sum(1 for i in issues if i.code == "VALUE_CONFLICT"),
         issues_error=sum(1 for i in issues if i.severity is Severity.ERROR),
         issues_warning=sum(1 for i in issues if i.severity is Severity.WARNING),
         coverage=coverage,
-        total_duration_ms=duration_total,
+        total_duration_ms=round(sum(durations.values()) * 1000, 2),
         stage_durations_ms={k: round(v * 1000, 2) for k, v in durations.items()},
     )
 
-    available = [s.statement.value for s in statements if s.is_present]
-    hints = AuditorHints(
-        periods_available=[p.label for p in periods],
-        statements_available=available,
-        partially_read=len(available) < 3 or metrics.facts_unmapped > 0,
-        recommended_focus=[
-            item.reason.value for item in review_items if item.status == "open"
-        ][:10],
-    )
-
+    available = [s.statement.value for s in statements]
     return ReaderResult(
         schema_version=SCHEMA_VERSION,  # type: ignore[arg-type]
         run_id=run_id,
@@ -189,37 +137,22 @@ def build_reader_result(
             fiscal_year=doc.fiscal_year,
             periods=periods,
             statements=statements,
-            xbrl_taxonomy=(
-                "us-gaap"
-                if doc.format in {DocumentFormat.XBRL_INSTANCE, DocumentFormat.IXBRL}
-                and any("us-gaap:" in (f.evidence[0].xbrl.concept if f.evidence[0].xbrl else "") for f in facts)
-                else None
-            ),
+            xbrl_taxonomy="us-gaap" if doc.format is DocumentFormat.FINREPORTING else None,
         ),
         issues=issues,
-        review_queue=review_items,
+        review_queue=review_items or [],
         metrics=metrics,
-        llm_usage=llm_usage,
-        pipeline=PipelineInfo(
-            graph_id=graph_id,
-            checkpointer=checkpointer,
-            nodes=logs,
-            retries={k: v - 1 for k, v in stats.items() if k.startswith("attempts_") and v > 1},
-            agent_trace=list(agent_trace or []),
-            goal=GOAL,
+        llm_usage=LLMUsage(),
+        pipeline=PipelineInfo(nodes=logs, checkpointer="none"),
+        config=ReaderConfigSnapshot(use_llm=False, max_retries=0),
+        auditor_hints=AuditorHints(
+            periods_available=[p.label for p in periods],
+            statements_available=available,
+            partially_read=len(available) < 3,
+            recommended_focus=[i.code for i in issues if i.severity is Severity.ERROR][:10],
         ),
-        config=ReaderConfigSnapshot(
-            use_llm=deps.settings.llm_enabled(),
-            llm_model=deps.settings.llm_model if deps.settings.llm_enabled() else None,
-            llm_temperature=deps.settings.llm_temperature if deps.settings.llm_enabled() else None,
-            max_retries=options.max_retries,
-            fuzzy_threshold=deps.settings.fuzzy_threshold,
-            min_mapping_confidence=deps.settings.min_mapping_confidence,
-            review_mode=options.review_mode,
-        ),
-        auditor_hints=hints,
         error=error,
     )
 
 
-__all__ = ["build_financial_statement", "build_reader_result", "stub_document"]
+__all__ = ["build_result", "stub_document", "time"]

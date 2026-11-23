@@ -1,5 +1,5 @@
-"""Extraction-quality validation (no accounting judgements)."""
+"""Read-quality validation (no accounting judgements)."""
 
-from .checks import ValidationOutcome, overall_status, validate_extraction
+from .checks import Outcome, overall_status, validate_facts
 
-__all__ = ["ValidationOutcome", "overall_status", "validate_extraction"]
+__all__ = ["Outcome", "overall_status", "validate_facts"]

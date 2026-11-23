@@ -136,9 +136,8 @@ def test_agent_can_fetch_a_filing_itself(monkeypatch) -> None:
 
     holder = Holder(None)
 
-    def fake_run_reader(path, *, options=None, settings=None, checkpointer="none", **kw):  # noqa: ANN001
-        assert options.engine == "finreporting"
-        assert options.symbol == "AAPL"
+    def fake_run_reader(symbol, *, options=None, settings=None, checkpointer=None, **kw):  # noqa: ANN001
+        assert symbol == "AAPL"
         return {"result": load_result(MOCK)}
 
     monkeypatch.setattr(builder, "run_reader", fake_run_reader)

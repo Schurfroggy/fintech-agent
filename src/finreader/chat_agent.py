@@ -17,9 +17,21 @@ from typing import Any, Callable
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.tools import tool as lc_tool
 
-from .agent.llm_loop import default_model
 from .config import Settings
-from .models import FinancialFact, ReaderResult, StatementType, ValueStatus
+from .models import ReaderResult, StatementType
+
+def default_model(settings: Settings):
+    from langchain_openai import ChatOpenAI
+
+    return ChatOpenAI(
+        model=settings.llm_model,
+        api_key=settings.deepseek_api_key,
+        base_url=settings.llm_base_url,
+        temperature=0.0,
+        max_tokens=settings.llm_max_tokens,
+        timeout=settings.llm_timeout_s,
+    )
+
 
 SYSTEM = """\
 You are the assistant inside a financial-report reader. The user has loaded one
@@ -106,10 +118,9 @@ class ChatAgent:
 
             ticker = symbol.strip().upper()
             state = run_reader(
-                f"{ticker} (FinReporting)",
-                options=RunOptions(engine="finreporting", symbol=ticker, review_mode="auto"),
+                ticker,
+                options=RunOptions(symbol=ticker),
                 settings=self.settings,
-                checkpointer="none",
             )
             result = state.get("result")
             if result is None:
@@ -266,7 +277,7 @@ class ChatAgent:
         return r
 
     def _taxonomy(self):
-        from .mapping import load_taxonomy
+        from .concepts import load_taxonomy
 
         return load_taxonomy()
 

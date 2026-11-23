@@ -9,8 +9,9 @@ FinReporting owns the SEC/XBRL extraction and candidate ranking. We only:
 
 from __future__ import annotations
 
+import hashlib
 import json
-import shutil
+import os
 import subprocess
 import sys
 from datetime import date, timedelta
@@ -137,7 +138,7 @@ def run_us_extraction(symbol: str, cik: str, workdir: Path, *, timeout: int = 24
         capture_output=True,
         text=True,
         timeout=timeout,
-        env={**__import__("os").environ, "PYTHONPATH": str(VENDOR)},
+        env={**os.environ, "PYTHONPATH": str(VENDOR)},
     )
     if proc.returncode != 0 or not out.exists():
         raise FinReportingError(
@@ -295,7 +296,7 @@ def to_facts(
         file=source_name,
         format=DocumentFormat.FINREPORTING,
         file_size_bytes=xlsx.stat().st_size,
-        sha256=__import__("hashlib").sha256(xlsx.read_bytes()).hexdigest(),
+        sha256=hashlib.sha256(xlsx.read_bytes()).hexdigest(),
         company_name=str(company) if company else None,
         company_name_source="finreporting:symbol",
         period_end=fy_end,
