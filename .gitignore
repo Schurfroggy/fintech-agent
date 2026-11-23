@@ -7,3 +7,8 @@ out/
 data/edgar/
 data/validation/**/*.pdf
 out/finreporting/
+
+# secrets
+.env
+.env.*
+!.env.example

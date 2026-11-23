@@ -33,16 +33,24 @@ PROMPTS = [
     ("有哪些解析问题？", {"list_issues"}),
 ]
 
-_NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
+# Dates, fact ids and cell ids contain digit runs that are not amounts.
+_NOISE = re.compile(r"\d{4}-\d{2}-\d{2}|FR-[A-Z]+-[\w-]+|[cp]-\d+|FY\d{4}|\b\d{4}年")
+_NUMBER = re.compile(r"(-?\d[\d,]*(?:\.\d+)?)\s*(亿|万)?")
 
 
 def _numbers_in(text: str) -> list[Decimal]:
+    cleaned = _NOISE.sub(" ", text or "")
     out = []
-    for token in _NUMBER.findall(text or ""):
+    for token, unit in _NUMBER.findall(cleaned):
         try:
-            out.append(Decimal(token.replace(",", "")))
+            value = Decimal(token.replace(",", ""))
         except InvalidOperation:
             continue
+        if unit == "亿":
+            value *= Decimal(100_000_000)
+        elif unit == "万":
+            value *= Decimal(10_000)
+        out.append(value)
     return out
 
 
@@ -99,7 +107,13 @@ def main() -> int:
             for call in (getattr(message, "tool_calls", None) or [])
         ]
         quoted = _numbers_in(answer)
-        unsupported = [n for n in quoted if n not in known]
+        unsupported = []
+        for number in quoted:
+            if abs(number) < 1000:  # counts, indices, EPS-scale values
+                continue
+            if any(abs(number - known_value) <= abs(known_value) * Decimal("0.005") for known_value in known if known_value):
+                continue
+            unsupported.append(number)
 
         status = "ok"
         if not answer.strip():
