@@ -182,7 +182,15 @@ def run_extraction(
     if market == "us":
         cmd += ["--symbol", symbol.upper(), "--cik", cik or resolve_cik(symbol), "--out", str(out)]
     elif market == "cn":
-        cmd += ["--symbol", symbol, "--out", str(out), "--schema-file", str(VENDOR / "schemas" / "CN_Schemas.xlsx")]
+        raw_out = (workdir / f"cn_{symbol}_raw.xlsx").resolve()
+        if raw_out.exists():
+            raw_out.unlink()  # never reuse an intermediate from a previous report
+        cmd += [
+            "--symbol", symbol,
+            "--out", str(out),
+            "--raw-out", str(raw_out),
+            "--schema-file", str(VENDOR / "schemas" / "CN_Schemas.xlsx"),
+        ]
         if pdf:
             cmd += ["--pdf", str(Path(pdf).resolve())]
     else:
@@ -226,6 +234,23 @@ def _period(statement: StatementType, fy_end: date) -> tuple[PeriodType, date | 
     if statement is StatementType.BALANCE_SHEET:
         return PeriodType.INSTANT, None
     return PeriodType.DURATION, date(fy_end.year - 1, fy_end.month, fy_end.day) + timedelta(days=1)
+
+
+_CN_UNITS = (("亿", 100_000_000), ("百万", 1_000_000), ("万", 10_000), ("千", 1_000))
+
+
+def _reported_scale(row: dict, market: str) -> int:
+    """CN workbooks often keep the printed unit (千元/万元/百万元/亿元)."""
+    if market != "cn":
+        return 1
+    text = str(row.get("reported_unit") or "")
+    for token, multiplier in _CN_UNITS:
+        if token in text:
+            return multiplier
+    try:
+        return int(float(row.get("unit_scale") or 1))
+    except Exception:  # noqa: BLE001
+        return 1
 
 
 def _statement_tag(statement: StatementType) -> str:
@@ -287,6 +312,7 @@ def to_facts(
         df = pd.read_excel(book, sheet_name=sheet)
         for row in df.to_dict("records"):
             period_type, period_start = _period(statement, fy_end)
+            unit_scale = _reported_scale(row, market)
             # upstream diagnostics are surfaced, not judged
             if row.get("anomaly_flag"):
                 add_issue(
@@ -304,7 +330,8 @@ def to_facts(
                 if raw_value is None or (isinstance(raw_value, float) and pd.isna(raw_value)):
                     continue
                 try:
-                    value = Decimal(str(raw_value))
+                    printed = Decimal(str(raw_value))
+                    value = printed * unit_scale
                 except Exception:  # noqa: BLE001
                     add_issue(
                         Severity.WARNING,
@@ -351,12 +378,12 @@ def to_facts(
                         canonical_name=canonical,
                         original_name=field,
                         value=value,
-                        raw_value=value,
-                        raw_value_text=str(value),
+                        raw_value=printed,
+                        raw_value_text=str(printed),
                         value_status=ValueStatus.PRESENT,
                         currency=None if unit != "currency" else currency,
                         unit=unit,
-                        scale=1,
+                        scale=unit_scale,
                         period_type=period_type,
                         period_start=period_start,
                         period_end=fy_end,

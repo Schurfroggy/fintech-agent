@@ -8,7 +8,7 @@
 | 市场 | 命令 | 状态 |
 |---|---|---|
 | US 10-K（XBRL） | `finreader edgar AAPL` | ✅ 端到端验证 |
-| CN 年报（PDF/CNINFO） | `finreader cn 300750 --pdf 年报.pdf` | 🟡 已接线，需 `pip install -e ".[cn]"` + 中文 PDF |
+| CN 年报（PDF/CNINFO） | `finreader cn 300750 --pdf 年报.pdf` | ✅ 5 份真实年报跑通；发现上游选列 bug，见 docs/09 |
 | JP 年报（EDINET） | `finreader jp 7203 --xbrl-zip edinet.zip` | 🟡 已接线，需 `pip install -e ".[jp]"` + EDINET 包 |
 
 批量：`finreader edgar AAPL,KO,MSFT --out out/x.json`（每个 ticker 写一个文件）。

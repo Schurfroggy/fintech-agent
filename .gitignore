@@ -5,3 +5,5 @@ out/
 .pytest_cache/
 .env
 data/edgar/
+data/validation/**/*.pdf
+out/finreporting/
