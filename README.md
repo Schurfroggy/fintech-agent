@@ -93,5 +93,5 @@ data/fixtures/finreporting/    # 离线测试用 xlsx 夹具
 
 - 只接入了 FinReporting 的 **US/XBRL** 路径；CN/JP 未接入。
 - 输出**仅本期**，无对比期（FinReporting 的 US 输出就是这样）。
-- 没有页码证据（XBRL 本身无页）。
+- CN 已有页码证据（`Evidence.location.page`）；US/JP 走 XBRL，本身无页。
 - agent 对话需要 `DEEPSEEK_API_KEY`；无 key 时命令仍可用。

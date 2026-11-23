@@ -51,6 +51,8 @@ FIELD_MAP: dict[str, str] = {
     "income_before_income_taxes": "income_before_tax",
     "provision_for_income_taxes": "income_tax_expense",
     "net_income": "net_income",
+    "net_income_attributable_to_parent": "net_income_attributable_to_parent",
+    "operating_revenue": "operating_revenue",
     "net_income_per_share_basic": "earnings_per_share_basic",
     "net_income_per_share_diluted": "earnings_per_share_diluted",
     "shares_outstanding_basic": "weighted_average_shares_basic",
@@ -230,6 +232,41 @@ def _candidates(xlsx: Path) -> dict[tuple[str, str], dict]:
     return best
 
 
+def _page_lookup(xlsx: Path, sheet: str) -> list[tuple[float, int]]:
+    """(printed value, page) pairs from a CN raw sheet; empty when the sheet has no page column."""
+    import pandas as pd
+
+    raw_sheet = f"RAW_{sheet}_GEN"
+    try:
+        df = pd.read_excel(xlsx, sheet_name=raw_sheet)
+    except Exception:  # noqa: BLE001 - US workbooks have no such sheet
+        return []
+    if "page" not in df.columns or "value" not in df.columns:
+        return []
+    pairs: list[tuple[float, int]] = []
+    for row in df.to_dict("records"):
+        value, page = row.get("value"), row.get("page")
+        if value is None or page is None or pd.isna(value) or pd.isna(page):
+            continue
+        try:
+            pairs.append((float(value), int(page)))
+        except (TypeError, ValueError):
+            continue
+    return pairs
+
+
+def _find_page(pairs: list[tuple[float, int]], printed) -> int | None:  # noqa: ANN001
+    if printed is None or not pairs:
+        return None
+    target = float(printed)
+    best: tuple[float, int] | None = None
+    for value, page in pairs:
+        diff = abs(value - target)
+        if diff <= max(1.0, abs(target) * 0.001) and (best is None or diff < best[0]):
+            best = (diff, page)
+    return best[1] if best else None
+
+
 def _period(statement: StatementType, fy_end: date) -> tuple[PeriodType, date | None]:
     if statement is StatementType.BALANCE_SHEET:
         return PeriodType.INSTANT, None
@@ -311,6 +348,7 @@ def to_facts(
             )
             continue
         df = pd.read_excel(book, sheet_name=sheet)
+        pages = _page_lookup(xlsx, sheet)
         for row in df.to_dict("records"):
             period_type, period_start = _period(statement, fy_end)
             unit_scale = _reported_scale(row, market)
@@ -346,9 +384,10 @@ def to_facts(
                 cand = cands.get((_statement_tag(statement), field), {})
                 tag = str(cand.get("tag") or field)
                 ctx = str(cand.get("context_ref") or "")
+                page_number = _find_page(pages, printed)
                 loc = SourceLocation(
                     file=source_name,
-                    page=None,
+                    page=page_number,
                     section_heading=f"{statement.value} (FinReporting {sheet})",
                 )
                 evidence = Evidence(
