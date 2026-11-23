@@ -38,6 +38,9 @@ finreader> read jp:7203 edinet.zip  # 日本市场，带 EDINET 包
 
 # 5. 测试
 pytest -q
+
+# 6. 对话层验收（需要 key）：检查工具调用与数字出处
+python scripts/chat_smoke.py --live AAPL
 ```
 
 ## 配置
