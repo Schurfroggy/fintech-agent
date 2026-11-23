@@ -1,0 +1,1696 @@
+{
+  "schema_version": "reader.v1.0",
+  "run_id": "20261123T120000-abc123",
+  "generated_at": "2026-11-23T12:00:00",
+  "status": "partial",
+  "report": {
+    "report_id": "REP-20261123T120000-abc123",
+    "document": {
+      "file": "example_annual_report_2025.pdf",
+      "format": "pdf",
+      "file_size_bytes": 2345678,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "page_count": 120,
+      "company_name": "Example Industries, Inc.",
+      "company_name_source": "cover:exact name of registrant",
+      "ticker": "EXMP",
+      "period_end": "2025-12-31",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY2025",
+      "currency_hint": "USD",
+      "scale_hint": 1000000,
+      "is_scanned": false,
+      "is_encrypted": false,
+      "language": null,
+      "title": null,
+      "form_type": "10-K",
+      "xml_namespaces": {},
+      "warnings": []
+    },
+    "company_name": "Example Industries, Inc.",
+    "fiscal_year": 2025,
+    "periods": [
+      {
+        "period_type": "instant",
+        "period_start": null,
+        "period_end": "2025-12-31",
+        "fiscal_year": 2025,
+        "label": "2025-12-31",
+        "is_primary": true
+      },
+      {
+        "period_type": "duration",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "fiscal_year": 2025,
+        "label": "FY2025",
+        "is_primary": true
+      }
+    ],
+    "statements": [
+      {
+        "statement": "balance_sheet",
+        "title": "CONSOLIDATED BALANCE SHEETS",
+        "scope": "consolidated",
+        "currency": "USD",
+        "unit_label": "$ in millions",
+        "scale": 1000000,
+        "periods": [
+          {
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "label": "2025-12-31",
+            "is_primary": true
+          }
+        ],
+        "page_numbers": [
+          42
+        ],
+        "table_ids": [
+          "p42_t1"
+        ],
+        "facts": [
+          {
+            "fact_id": "F-001",
+            "statement": "balance_sheet",
+            "canonical_name": "cash_and_cash_equivalents",
+            "original_name": "Cash and cash equivalents",
+            "value": "120000000000",
+            "raw_value_text": "120,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "120000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 3,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-001",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 3,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Cash and cash equivalents 120,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-002",
+            "statement": "balance_sheet",
+            "canonical_name": "total_current_assets",
+            "original_name": "Total current assets",
+            "value": "260000000000",
+            "raw_value_text": "260,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "260000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 9,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-002",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 9,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Total current assets 260,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-003",
+            "statement": "balance_sheet",
+            "canonical_name": "total_assets",
+            "original_name": "Total assets",
+            "value": "500000000000",
+            "raw_value_text": "500,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "500000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 9,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 4,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-conflict-page9",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 9,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 4,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Total assets 500,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              },
+              {
+                "evidence_id": "E-conflict-page42",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": "p42_t1",
+                  "row_index": 12,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Total assets 500,100",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_table",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.6,
+            "confidence": 0.6,
+            "review_required": true,
+            "review_reasons": [
+              "source_conflict"
+            ],
+            "notes": null
+          },
+          {
+            "fact_id": "F-004",
+            "statement": "balance_sheet",
+            "canonical_name": "total_liabilities",
+            "original_name": "Total liabilities",
+            "value": "180000000000",
+            "raw_value_text": "180,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "180000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 20,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-004",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 20,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Total liabilities 180,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-005",
+            "statement": "balance_sheet",
+            "canonical_name": "total_equity",
+            "original_name": "Total stockholders' equity",
+            "value": "320000000000",
+            "raw_value_text": "320,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "320000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 26,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-005",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 26,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Total stockholders' equity 320,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-006",
+            "statement": "balance_sheet",
+            "canonical_name": "total_liabilities_and_equity",
+            "original_name": "Total liabilities and stockholders' equity",
+            "value": "500000000000",
+            "raw_value_text": "500,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "500000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 27,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-006",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 27,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Total liabilities and stockholders' equity 500,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-007",
+            "statement": "balance_sheet",
+            "canonical_name": null,
+            "original_name": "Deferred revenue",
+            "value": "15000000000",
+            "raw_value_text": "15,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "15000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 16,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-007",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 16,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Deferred revenue 15,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "unmapped",
+            "mapping_confidence": 0.0,
+            "confidence": 0.0,
+            "review_required": true,
+            "review_reasons": [
+              "unmapped"
+            ],
+            "notes": null
+          },
+          {
+            "fact_id": "F-008",
+            "statement": "balance_sheet",
+            "canonical_name": "short_term_investments",
+            "original_name": "Short-term investments",
+            "value": null,
+            "raw_value_text": "-",
+            "value_status": "not_applicable",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": null,
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 5,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-008",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 5,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Short-term investments -",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-009",
+            "statement": "balance_sheet",
+            "canonical_name": "other_current_assets",
+            "original_name": "Prepaid expenses and other current assets",
+            "value": null,
+            "raw_value_text": "",
+            "value_status": "missing",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": null,
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 42,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 8,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-009",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 42,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 8,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Prepaid expenses and other current assets ",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.7,
+            "confidence": 0.7,
+            "review_required": true,
+            "review_reasons": [
+              "missing_value"
+            ],
+            "notes": null
+          }
+        ],
+        "is_present": true,
+        "classification_method": "pdf:title-regex+text-rows",
+        "classification_confidence": 0.93
+      },
+      {
+        "statement": "income_statement",
+        "title": "CONSOLIDATED STATEMENTS OF OPERATIONS",
+        "scope": "consolidated",
+        "currency": "USD",
+        "unit_label": "$ in millions, except per share data",
+        "scale": 1000000,
+        "periods": [
+          {
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "label": "FY2025",
+            "is_primary": true
+          }
+        ],
+        "page_numbers": [
+          44
+        ],
+        "table_ids": [],
+        "facts": [
+          {
+            "fact_id": "F-101",
+            "statement": "income_statement",
+            "canonical_name": "revenue",
+            "original_name": "Net revenues",
+            "value": "900000000000",
+            "raw_value_text": "900,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "900000",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 44,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 3,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-101",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 44,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 3,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Net revenues 900,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-102",
+            "statement": "income_statement",
+            "canonical_name": "cost_of_revenue",
+            "original_name": "Cost of revenues",
+            "value": "540000000000",
+            "raw_value_text": "540,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "540000",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 44,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 4,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-102",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 44,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 4,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Cost of revenues 540,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-103",
+            "statement": "income_statement",
+            "canonical_name": "operating_income",
+            "original_name": "Operating income",
+            "value": "120000000000",
+            "raw_value_text": "120,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "120000",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 44,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 12,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-103",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 44,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 12,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Operating income 120,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-104",
+            "statement": "income_statement",
+            "canonical_name": "net_income",
+            "original_name": "Net income",
+            "value": "96000000000",
+            "raw_value_text": "96,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "96000",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 44,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 20,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-104",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 44,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 20,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Net income 96,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-105",
+            "statement": "income_statement",
+            "canonical_name": "earnings_per_share_basic",
+            "original_name": "Basic earnings per share",
+            "value": "1.92",
+            "raw_value_text": "1.92",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "per_share",
+            "scale": 1,
+            "raw_value": "1.92",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 44,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 23,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-105",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 44,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 23,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Basic earnings per share 1.92",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-106",
+            "statement": "income_statement",
+            "canonical_name": null,
+            "original_name": "Effect of exchange rate changes on cash",
+            "value": "0",
+            "raw_value_text": "0",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "0",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 44,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 25,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-106",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 44,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 25,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Effect of exchange rate changes on cash 0",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "unmapped",
+            "mapping_confidence": 0.0,
+            "confidence": 0.0,
+            "review_required": true,
+            "review_reasons": [
+              "unmapped"
+            ],
+            "notes": null
+          }
+        ],
+        "is_present": true,
+        "classification_method": "pdf:title-regex+text-rows",
+        "classification_confidence": 0.93
+      },
+      {
+        "statement": "cash_flow_statement",
+        "title": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
+        "scope": "consolidated",
+        "currency": "USD",
+        "unit_label": "$ in millions",
+        "scale": 1000000,
+        "periods": [
+          {
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "label": "FY2025",
+            "is_primary": true
+          }
+        ],
+        "page_numbers": [
+          46
+        ],
+        "table_ids": [],
+        "facts": [
+          {
+            "fact_id": "F-201",
+            "statement": "cash_flow_statement",
+            "canonical_name": "net_cash_from_operating_activities",
+            "original_name": "Net cash provided by operating activities",
+            "value": "150000000000",
+            "raw_value_text": "150,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "150000",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 46,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 8,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-201",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 46,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 8,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Net cash provided by operating activities 150,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-202",
+            "statement": "cash_flow_statement",
+            "canonical_name": "net_cash_from_investing_activities",
+            "original_name": "Net cash used in investing activities",
+            "value": "-60000000000",
+            "raw_value_text": "(60,000)",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "-60000",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 46,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 15,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-202",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 46,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 15,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Net cash used in investing activities (60,000)",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-203",
+            "statement": "cash_flow_statement",
+            "canonical_name": "net_cash_from_financing_activities",
+            "original_name": "Net cash used in financing activities",
+            "value": "-40000000000",
+            "raw_value_text": "(40,000)",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "-40000",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 46,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 22,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-203",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 46,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 22,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Net cash used in financing activities (40,000)",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-204",
+            "statement": "cash_flow_statement",
+            "canonical_name": "effect_of_exchange_rate_on_cash",
+            "original_name": "Effect of exchange rate changes on cash",
+            "value": "0",
+            "raw_value_text": "0",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "0",
+            "period_type": "duration",
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "FY2025",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 46,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 23,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-204",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 46,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 23,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Effect of exchange rate changes on cash 0",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          },
+          {
+            "fact_id": "F-205",
+            "statement": "cash_flow_statement",
+            "canonical_name": "cash_end_of_period",
+            "original_name": "Cash and cash equivalents at end of period",
+            "value": "120000000000",
+            "raw_value_text": "120,000",
+            "value_status": "present",
+            "currency": "USD",
+            "unit": "currency",
+            "scale": 1000000,
+            "raw_value": "120000",
+            "period_type": "instant",
+            "period_start": null,
+            "period_end": "2025-12-31",
+            "fiscal_year": 2025,
+            "period_label": "2025-12-31",
+            "is_comparative": false,
+            "consolidation_scope": "consolidated",
+            "dimensions": {},
+            "source": {
+              "file": "example_annual_report_2025.pdf",
+              "page": 46,
+              "page_end": null,
+              "bbox": null,
+              "table_id": null,
+              "row_index": 26,
+              "column_index": null,
+              "line_index": null,
+              "section_heading": "CONSOLIDATED BALANCE SHEETS",
+              "char_range": null
+            },
+            "evidence": [
+              {
+                "evidence_id": "E-F-205",
+                "location": {
+                  "file": "example_annual_report_2025.pdf",
+                  "page": 46,
+                  "page_end": null,
+                  "bbox": null,
+                  "table_id": null,
+                  "row_index": 26,
+                  "column_index": null,
+                  "line_index": null,
+                  "section_heading": "CONSOLIDATED BALANCE SHEETS",
+                  "char_range": null
+                },
+                "original_text": "Cash and cash equivalents at end of period 120,000",
+                "parser": "pdfplumber.words@0.11",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": null
+              }
+            ],
+            "extraction_method": "pdf_text_row",
+            "mapping_method": "exact_label",
+            "mapping_confidence": 0.98,
+            "confidence": 0.98,
+            "review_required": false,
+            "review_reasons": [],
+            "notes": null
+          }
+        ],
+        "is_present": true,
+        "classification_method": "pdf:title-regex+text-rows",
+        "classification_confidence": 0.93
+      }
+    ],
+    "xbrl_taxonomy": null,
+    "reader_version": "0.1.0"
+  },
+  "issues": [
+    {
+      "issue_id": "I0001",
+      "stage": "validate",
+      "severity": "error",
+      "category": "source_conflict",
+      "code": "VALUE_CONFLICT",
+      "message": "'Total assets' has conflicting values across sources: ['500000000.00']",
+      "statement": "balance_sheet",
+      "fact_id": "F-003",
+      "evidence_id": null,
+      "location": {
+        "file": "example_annual_report_2025.pdf",
+        "page": 9,
+        "page_end": null,
+        "bbox": null,
+        "table_id": null,
+        "row_index": 4,
+        "column_index": null,
+        "line_index": null,
+        "section_heading": "CONSOLIDATED BALANCE SHEETS",
+        "char_range": null
+      },
+      "resolution_action": "manual_review",
+      "status": "awaiting_review",
+      "attempt": 1,
+      "details": {
+        "fact_ids": [
+          "F-003"
+        ],
+        "pages": [
+          9,
+          42
+        ]
+      }
+    },
+    {
+      "issue_id": "I0002",
+      "stage": "validate",
+      "severity": "warning",
+      "category": "mapping_unresolved",
+      "code": "UNMAPPED_FACTS",
+      "message": "2 facts have no canonical concept",
+      "statement": null,
+      "fact_id": null,
+      "evidence_id": null,
+      "location": null,
+      "resolution_action": "none",
+      "status": "open",
+      "attempt": 0,
+      "details": {}
+    },
+    {
+      "issue_id": "I0003",
+      "stage": "extract",
+      "severity": "warning",
+      "category": "extraction_error",
+      "code": "ROW_INCOMPLETE",
+      "message": "'Prepaid expenses and other current assets' has 1 amount but the statement has 2 period columns",
+      "statement": "balance_sheet",
+      "fact_id": null,
+      "evidence_id": null,
+      "location": {
+        "file": "example_annual_report_2025.pdf",
+        "page": 42,
+        "page_end": null,
+        "bbox": null,
+        "table_id": null,
+        "row_index": 8,
+        "column_index": null,
+        "line_index": null,
+        "section_heading": null,
+        "char_range": null
+      },
+      "resolution_action": "none",
+      "status": "open",
+      "attempt": 0,
+      "details": {}
+    }
+  ],
+  "review_queue": [
+    {
+      "review_id": "R0001",
+      "reason": "source_conflict",
+      "question": "'Total assets' appears on page 9 (500,000) and page 42 (500,100). Which value is correct?",
+      "statement": "balance_sheet",
+      "fact_id": "F-003",
+      "issue_ids": [
+        "I0001"
+      ],
+      "candidates": [],
+      "context": {
+        "pages": [
+          9,
+          42
+        ],
+        "values": [
+          "500000000.00",
+          "500100000.00"
+        ]
+      },
+      "status": "open",
+      "resolution": null,
+      "resolved_by": null,
+      "resolved_at": null
+    },
+    {
+      "review_id": "R0002",
+      "reason": "unmapped_concept",
+      "question": "Which canonical concept (if any) does 'Deferred revenue' map to in balance_sheet?",
+      "statement": "balance_sheet",
+      "fact_id": "F-007",
+      "issue_ids": [
+        "I0002"
+      ],
+      "candidates": [
+        "deferred_revenue",
+        "accrued_liabilities"
+      ],
+      "context": {
+        "occurrences": 1,
+        "page": 42
+      },
+      "status": "open",
+      "resolution": null,
+      "resolved_by": null,
+      "resolved_at": null
+    },
+    {
+      "review_id": "R0003",
+      "reason": "numeric_parse",
+      "question": "'Effect of exchange rate changes on cash' is 0 in the income statement, which looks like a table misread. Confirm.",
+      "statement": "income_statement",
+      "fact_id": "F-106",
+      "issue_ids": [],
+      "candidates": [],
+      "context": {
+        "page": 44
+      },
+      "status": "open",
+      "resolution": null,
+      "resolved_by": null,
+      "resolved_at": null
+    }
+  ],
+  "metrics": {
+    "statements_found": 3,
+    "statements_expected": 3,
+    "facts_total": 20,
+    "facts_present": 18,
+    "facts_missing": 1,
+    "facts_not_applicable": 1,
+    "facts_unmapped": 2,
+    "facts_review_required": 4,
+    "duplicate_facts": 0,
+    "source_conflicts": 1,
+    "issues_error": 1,
+    "issues_warning": 2,
+    "coverage": {
+      "balance_sheet": 0.86,
+      "income_statement": 0.75,
+      "cash_flow_statement": 1.0
+    },
+    "total_duration_ms": 8420.0,
+    "stage_durations_ms": {
+      "load_document": 210.0,
+      "parse_document": 5200.0,
+      "classify_statements": 90.0,
+      "extract_facts": 1600.0,
+      "map_concepts": 60.0,
+      "validate_extraction": 20.0,
+      "export_result": 40.0
+    }
+  },
+  "llm_usage": {
+    "calls": 3,
+    "prompt_tokens": 2400,
+    "completion_tokens": 300,
+    "estimated_cost_usd": 0.000978,
+    "model": "deepseek-chat",
+    "provider": "deepseek"
+  },
+  "pipeline": {
+    "name": "finreader.langgraph",
+    "version": "0.1.0",
+    "graph_id": null,
+    "checkpointer": "memory",
+    "nodes": [
+      {
+        "node": "load_document",
+        "started_at": "2026-11-23T12:00:00",
+        "duration_ms": 210.0,
+        "status": "ok",
+        "message": null,
+        "counters": {},
+        "error": null
+      },
+      {
+        "node": "parse_document",
+        "started_at": "2026-11-23T12:00:01",
+        "duration_ms": 5200.0,
+        "status": "ok",
+        "message": null,
+        "counters": {},
+        "error": null
+      },
+      {
+        "node": "classify_statements",
+        "started_at": "2026-11-23T12:00:06",
+        "duration_ms": 90.0,
+        "status": "ok",
+        "message": "statements: balance_sheet, cash_flow_statement, income_statement",
+        "counters": {
+          "blocks": 3
+        },
+        "error": null
+      },
+      {
+        "node": "extract_facts",
+        "started_at": "2026-11-23T12:00:06",
+        "duration_ms": 1600.0,
+        "status": "ok",
+        "message": "20 facts extracted",
+        "counters": {
+          "facts": 20
+        },
+        "error": null
+      },
+      {
+        "node": "map_concepts",
+        "started_at": "2026-11-23T12:00:08",
+        "duration_ms": 60.0,
+        "status": "ok",
+        "message": "18/20 mapped",
+        "counters": {},
+        "error": null
+      },
+      {
+        "node": "validate_extraction",
+        "started_at": "2026-11-23T12:00:08",
+        "duration_ms": 20.0,
+        "status": "ok",
+        "message": "3 issues, 3 review items, route=manual_review",
+        "counters": {
+          "issues": 3,
+          "review_items": 3
+        },
+        "error": null
+      },
+      {
+        "node": "export_result",
+        "started_at": "2026-11-23T12:00:08",
+        "duration_ms": 40.0,
+        "status": "ok",
+        "message": "status=partial",
+        "counters": {},
+        "error": null
+      }
+    ],
+    "retries": {
+      "validate": 1
+    }
+  },
+  "config": {
+    "use_llm": true,
+    "llm_model": "deepseek-chat",
+    "llm_temperature": 0.0,
+    "max_retries": 2,
+    "fuzzy_threshold": 0.86,
+    "min_mapping_confidence": 0.75,
+    "review_mode": "auto"
+  },
+  "auditor_hints": {
+    "periods_available": [
+      "2025-12-31",
+      "FY2025"
+    ],
+    "statements_available": [
+      "balance_sheet",
+      "income_statement",
+      "cash_flow_statement"
+    ],
+    "partially_read": true,
+    "recommended_focus": [
+      "source_conflict",
+      "unmapped_concept",
+      "numeric_parse"
+    ]
+  },
+  "error": null
+}

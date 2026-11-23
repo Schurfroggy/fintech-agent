@@ -1,0 +1,1917 @@
+{
+  "$defs": {
+    "AgentStep": {
+      "additionalProperties": false,
+      "description": "One decision of the control loop: what was chosen, why, and what happened.",
+      "properties": {
+        "step": {
+          "minimum": 1,
+          "title": "Step",
+          "type": "integer"
+        },
+        "action": {
+          "description": "Tool the agent invoked, e.g. 'content_classify'.",
+          "title": "Action",
+          "type": "string"
+        },
+        "rationale": {
+          "description": "Which goal deficits motivated this action.",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "observation": {
+          "default": "",
+          "description": "What the action returned / changed.",
+          "title": "Observation",
+          "type": "string"
+        },
+        "ok": {
+          "default": true,
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0.0,
+          "title": "Duration Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "step",
+        "action",
+        "rationale",
+        "started_at",
+        "duration_ms"
+      ],
+      "title": "AgentStep",
+      "type": "object"
+    },
+    "AuditorHints": {
+      "additionalProperties": false,
+      "description": "Non-authoritative hints. The Auditor must not treat these as conclusions.",
+      "properties": {
+        "periods_available": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Periods Available",
+          "type": "array"
+        },
+        "statements_available": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Statements Available",
+          "type": "array"
+        },
+        "partially_read": {
+          "default": false,
+          "description": "True when any statement is missing or materially incomplete.",
+          "title": "Partially Read",
+          "type": "boolean"
+        },
+        "recommended_focus": {
+          "description": "Areas where the reader is least confident.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommended Focus",
+          "type": "array"
+        }
+      },
+      "title": "AuditorHints",
+      "type": "object"
+    },
+    "ConsolidationScope": {
+      "enum": [
+        "consolidated",
+        "parent_only",
+        "unknown"
+      ],
+      "title": "ConsolidationScope",
+      "type": "string"
+    },
+    "DocumentFormat": {
+      "enum": [
+        "pdf",
+        "xbrl_instance",
+        "ixbrl",
+        "finreporting",
+        "unknown"
+      ],
+      "title": "DocumentFormat",
+      "type": "string"
+    },
+    "DocumentMeta": {
+      "additionalProperties": false,
+      "description": "Node 1 (Document Loader) output.",
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/DocumentFormat"
+        },
+        "file_size_bytes": {
+          "minimum": 0,
+          "title": "File Size Bytes",
+          "type": "integer"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Count"
+        },
+        "company_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company Name"
+        },
+        "company_name_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the name was obtained: 'dei:EntityRegistrantName', 'regex', ...",
+          "title": "Company Name Source"
+        },
+        "ticker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ticker"
+        },
+        "period_end": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period End"
+        },
+        "fiscal_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fiscal Year"
+        },
+        "fiscal_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. 'FY2025', 'Q3-2025'.",
+          "title": "Fiscal Period"
+        },
+        "currency_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Detected but unverified currency.",
+          "title": "Currency Hint"
+        },
+        "scale_hint": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Detected statement multiplier, e.g. 1000 for 'in thousands'.",
+          "title": "Scale Hint"
+        },
+        "is_scanned": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True when page text density indicates an image-only PDF.",
+          "title": "Is Scanned"
+        },
+        "is_encrypted": {
+          "default": false,
+          "title": "Is Encrypted",
+          "type": "boolean"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "form_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. '10-K', detected from text.",
+          "title": "Form Type"
+        },
+        "xml_namespaces": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Xml Namespaces",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "file",
+        "format",
+        "file_size_bytes",
+        "sha256"
+      ],
+      "title": "DocumentMeta",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "original_text": {
+          "description": "Verbatim text/cells the value was read from.",
+          "title": "Original Text",
+          "type": "string"
+        },
+        "parser": {
+          "description": "Parser that produced it, e.g. 'pdfplumber.table@0.11'.",
+          "title": "Parser",
+          "type": "string"
+        },
+        "extraction_method": {
+          "$ref": "#/$defs/ExtractionMethod"
+        },
+        "xbrl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/XbrlFactDetail"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "location",
+        "original_text",
+        "parser",
+        "extraction_method"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExtractionIssue": {
+      "additionalProperties": false,
+      "description": "A recorded problem. Reader issues are about *reading quality*, not correctness\nof the accounting treatment (that is the Auditor's job).",
+      "properties": {
+        "issue_id": {
+          "title": "Issue Id",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Pipeline stage that raised it: parse|classify|extract|map|validate.",
+          "title": "Stage",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "category": {
+          "$ref": "#/$defs/IssueCategory"
+        },
+        "code": {
+          "description": "Stable machine-readable code, e.g. 'PERIOD_MISMATCH'.",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "statement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StatementType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact Id"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "resolution_action": {
+          "$ref": "#/$defs/ResolutionAction",
+          "default": "none"
+        },
+        "status": {
+          "$ref": "#/$defs/IssueStatus",
+          "default": "open"
+        },
+        "attempt": {
+          "default": 0,
+          "description": "Retry attempt number (0 = first try).",
+          "minimum": 0,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "issue_id",
+        "stage",
+        "severity",
+        "category",
+        "code",
+        "message"
+      ],
+      "title": "ExtractionIssue",
+      "type": "object"
+    },
+    "ExtractionMethod": {
+      "enum": [
+        "xbrl_fact",
+        "ixbrl_fact",
+        "pdf_table",
+        "pdf_text_row",
+        "ocr",
+        "manual"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "FinancialFact": {
+      "additionalProperties": false,
+      "description": "One normalized line item with full provenance. The Reader's atomic unit.",
+      "properties": {
+        "fact_id": {
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "statement": {
+          "$ref": "#/$defs/StatementType"
+        },
+        "canonical_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Canonical concept id, e.g. 'total_assets'. NULL when unmapped (never guessed).",
+          "title": "Canonical Name"
+        },
+        "original_name": {
+          "description": "Line label exactly as printed.",
+          "title": "Original Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "description": "Arbitrary-precision decimal encoded as a string.",
+              "examples": [
+                "150000000.00"
+              ],
+              "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Value in base units of `unit` (scale already applied). NULL iff not present.",
+          "title": "Value"
+        },
+        "raw_value_text": {
+          "description": "Amount exactly as printed, e.g. '(1,234)'.",
+          "title": "Raw Value Text",
+          "type": "string"
+        },
+        "value_status": {
+          "$ref": "#/$defs/ValueStatus",
+          "default": "present"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ISO-4217-ish code, e.g. 'USD'.",
+          "title": "Currency"
+        },
+        "unit": {
+          "default": "currency",
+          "description": "'currency' | 'shares' | 'per_share' | 'pure'.",
+          "title": "Unit",
+          "type": "string"
+        },
+        "scale": {
+          "default": 1,
+          "description": "Multiplier applied to get `value` (1, 1000, 1e6).",
+          "title": "Scale",
+          "type": "integer"
+        },
+        "raw_value": {
+          "anyOf": [
+            {
+              "description": "Arbitrary-precision decimal encoded as a string.",
+              "examples": [
+                "150000000.00"
+              ],
+              "pattern": "^-?(0|[1-9]\\d*)(\\.\\d+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Value as printed, before `scale` (kept for re-derivation).",
+          "title": "Raw Value"
+        },
+        "period_type": {
+          "$ref": "#/$defs/PeriodType"
+        },
+        "period_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Start"
+        },
+        "period_end": {
+          "format": "date",
+          "title": "Period End",
+          "type": "string"
+        },
+        "fiscal_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fiscal Year"
+        },
+        "period_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Label"
+        },
+        "is_comparative": {
+          "default": false,
+          "description": "True for prior-period comparison columns.",
+          "title": "Is Comparative",
+          "type": "boolean"
+        },
+        "consolidation_scope": {
+          "$ref": "#/$defs/ConsolidationScope",
+          "default": "unknown"
+        },
+        "dimensions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Dimensions",
+          "type": "object"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "extraction_method": {
+          "$ref": "#/$defs/ExtractionMethod"
+        },
+        "mapping_method": {
+          "$ref": "#/$defs/MappingMethod",
+          "default": "unmapped"
+        },
+        "mapping_confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Mapping Confidence",
+          "type": "number"
+        },
+        "confidence": {
+          "default": 1.0,
+          "description": "Confidence that value+period+label are right.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "review_required": {
+          "default": false,
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Reasons",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "fact_id",
+        "statement",
+        "original_name",
+        "raw_value_text",
+        "period_type",
+        "period_end",
+        "source",
+        "evidence",
+        "extraction_method"
+      ],
+      "title": "FinancialFact",
+      "type": "object"
+    },
+    "FinancialReport": {
+      "additionalProperties": false,
+      "description": "The normalized report. One document may yield one FinancialReport.",
+      "properties": {
+        "report_id": {
+          "title": "Report Id",
+          "type": "string"
+        },
+        "document": {
+          "$ref": "#/$defs/DocumentMeta"
+        },
+        "company_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Company Name"
+        },
+        "fiscal_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fiscal Year"
+        },
+        "periods": {
+          "items": {
+            "$ref": "#/$defs/ReportPeriod"
+          },
+          "title": "Periods",
+          "type": "array"
+        },
+        "statements": {
+          "items": {
+            "$ref": "#/$defs/FinancialStatement"
+          },
+          "title": "Statements",
+          "type": "array"
+        },
+        "xbrl_taxonomy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. 'us-gaap' / 'ifrs-full'.",
+          "title": "Xbrl Taxonomy"
+        },
+        "reader_version": {
+          "default": "0.1.0",
+          "title": "Reader Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id",
+        "document"
+      ],
+      "title": "FinancialReport",
+      "type": "object"
+    },
+    "FinancialStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "$ref": "#/$defs/StatementType"
+        },
+        "title": {
+          "description": "Section title as printed, e.g. 'CONSOLIDATED BALANCE SHEETS'.",
+          "title": "Title",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/ConsolidationScope",
+          "default": "unknown"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "unit_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. 'in millions, except per share data'.",
+          "title": "Unit Label"
+        },
+        "scale": {
+          "default": 1,
+          "title": "Scale",
+          "type": "integer"
+        },
+        "periods": {
+          "items": {
+            "$ref": "#/$defs/ReportPeriod"
+          },
+          "title": "Periods",
+          "type": "array"
+        },
+        "page_numbers": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Page Numbers",
+          "type": "array"
+        },
+        "table_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Table Ids",
+          "type": "array"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/FinancialFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "is_present": {
+          "default": true,
+          "title": "Is Present",
+          "type": "boolean"
+        },
+        "classification_method": {
+          "default": "heuristic",
+          "title": "Classification Method",
+          "type": "string"
+        },
+        "classification_confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Classification Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "statement",
+        "title"
+      ],
+      "title": "FinancialStatement",
+      "type": "object"
+    },
+    "IssueCategory": {
+      "enum": [
+        "unsupported_document",
+        "encrypted_document",
+        "ocr_required",
+        "parse_error",
+        "table_not_found",
+        "statement_missing",
+        "statement_ambiguous",
+        "extraction_error",
+        "numeric_conversion",
+        "unit_inconsistent",
+        "currency_inconsistent",
+        "period_inconsistent",
+        "period_misaligned",
+        "duplicate_fact",
+        "source_conflict",
+        "missing_evidence",
+        "scale_ambiguity",
+        "mapping_unresolved",
+        "mapping_low_confidence",
+        "coverage_low",
+        "schema_violation",
+        "xbrl_context_error",
+        "xbrl_unit_error"
+      ],
+      "title": "IssueCategory",
+      "type": "string"
+    },
+    "IssueStatus": {
+      "enum": [
+        "open",
+        "retried",
+        "resolved",
+        "awaiting_review",
+        "waived"
+      ],
+      "title": "IssueStatus",
+      "type": "string"
+    },
+    "LLMUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "calls": {
+          "default": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "prompt_tokens": {
+          "default": 0,
+          "title": "Prompt Tokens",
+          "type": "integer"
+        },
+        "completion_tokens": {
+          "default": 0,
+          "title": "Completion Tokens",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "default": 0.0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        }
+      },
+      "title": "LLMUsage",
+      "type": "object"
+    },
+    "MappingMethod": {
+      "enum": [
+        "xbrl_concept",
+        "exact_label",
+        "synonym",
+        "fuzzy",
+        "llm",
+        "manual",
+        "unmapped"
+      ],
+      "title": "MappingMethod",
+      "type": "string"
+    },
+    "NodeLog": {
+      "additionalProperties": false,
+      "description": "Structured execution log for one graph node (observability requirement).",
+      "properties": {
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0.0,
+          "title": "Duration Ms",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "retried",
+            "skipped",
+            "failed",
+            "interrupted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        },
+        "counters": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Counters",
+          "type": "object"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "node",
+        "started_at",
+        "duration_ms",
+        "status"
+      ],
+      "title": "NodeLog",
+      "type": "object"
+    },
+    "PeriodType": {
+      "enum": [
+        "instant",
+        "duration"
+      ],
+      "title": "PeriodType",
+      "type": "string"
+    },
+    "PipelineInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "finreader.langgraph",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "default": "0.1.0",
+          "title": "Version",
+          "type": "string"
+        },
+        "graph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Graph Id"
+        },
+        "checkpointer": {
+          "default": "memory",
+          "description": "memory | sqlite | none",
+          "title": "Checkpointer",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/NodeLog"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "retries": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Retries",
+          "type": "object"
+        },
+        "agent_trace": {
+          "description": "Control-loop decisions. Empty means the deterministic fast path already met the goal.",
+          "items": {
+            "$ref": "#/$defs/AgentStep"
+          },
+          "title": "Agent Trace",
+          "type": "array"
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Success criteria the loop is optimizing.",
+          "title": "Goal"
+        }
+      },
+      "title": "PipelineInfo",
+      "type": "object"
+    },
+    "ReaderConfigSnapshot": {
+      "additionalProperties": true,
+      "properties": {
+        "use_llm": {
+          "default": false,
+          "title": "Use Llm",
+          "type": "boolean"
+        },
+        "llm_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Llm Model"
+        },
+        "llm_temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Llm Temperature"
+        },
+        "max_retries": {
+          "default": 2,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "fuzzy_threshold": {
+          "default": 0.86,
+          "title": "Fuzzy Threshold",
+          "type": "number"
+        },
+        "min_mapping_confidence": {
+          "default": 0.75,
+          "title": "Min Mapping Confidence",
+          "type": "number"
+        },
+        "review_mode": {
+          "default": "auto",
+          "title": "Review Mode",
+          "type": "string"
+        }
+      },
+      "title": "ReaderConfigSnapshot",
+      "type": "object"
+    },
+    "ReaderMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "statements_found": {
+          "default": 0,
+          "title": "Statements Found",
+          "type": "integer"
+        },
+        "statements_expected": {
+          "default": 3,
+          "title": "Statements Expected",
+          "type": "integer"
+        },
+        "facts_total": {
+          "default": 0,
+          "title": "Facts Total",
+          "type": "integer"
+        },
+        "facts_present": {
+          "default": 0,
+          "title": "Facts Present",
+          "type": "integer"
+        },
+        "facts_missing": {
+          "default": 0,
+          "title": "Facts Missing",
+          "type": "integer"
+        },
+        "facts_not_applicable": {
+          "default": 0,
+          "title": "Facts Not Applicable",
+          "type": "integer"
+        },
+        "facts_unmapped": {
+          "default": 0,
+          "title": "Facts Unmapped",
+          "type": "integer"
+        },
+        "facts_review_required": {
+          "default": 0,
+          "title": "Facts Review Required",
+          "type": "integer"
+        },
+        "duplicate_facts": {
+          "default": 0,
+          "title": "Duplicate Facts",
+          "type": "integer"
+        },
+        "source_conflicts": {
+          "default": 0,
+          "title": "Source Conflicts",
+          "type": "integer"
+        },
+        "issues_error": {
+          "default": 0,
+          "title": "Issues Error",
+          "type": "integer"
+        },
+        "issues_warning": {
+          "default": 0,
+          "title": "Issues Warning",
+          "type": "integer"
+        },
+        "coverage": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "statement -> fraction of required concepts found.",
+          "title": "Coverage",
+          "type": "object"
+        },
+        "total_duration_ms": {
+          "default": 0.0,
+          "title": "Total Duration Ms",
+          "type": "number"
+        },
+        "stage_durations_ms": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Stage Durations Ms",
+          "type": "object"
+        }
+      },
+      "title": "ReaderMetrics",
+      "type": "object"
+    },
+    "ReportPeriod": {
+      "additionalProperties": false,
+      "properties": {
+        "period_type": {
+          "$ref": "#/$defs/PeriodType"
+        },
+        "period_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Start"
+        },
+        "period_end": {
+          "format": "date",
+          "title": "Period End",
+          "type": "string"
+        },
+        "fiscal_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fiscal Year"
+        },
+        "label": {
+          "description": "Human label as printed/derived, e.g. '2025-12-31' or 'FY2025'.",
+          "title": "Label",
+          "type": "string"
+        },
+        "is_primary": {
+          "default": false,
+          "description": "The current period (vs. a comparative period).",
+          "title": "Is Primary",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "period_type",
+        "period_end",
+        "label"
+      ],
+      "title": "ReportPeriod",
+      "type": "object"
+    },
+    "ResolutionAction": {
+      "description": "What the graph should do about an issue. Consumed by conditional edges.",
+      "enum": [
+        "none",
+        "retry_parse",
+        "retry_extract",
+        "retry_mapping",
+        "manual_review",
+        "abort"
+      ],
+      "title": "ResolutionAction",
+      "type": "string"
+    },
+    "ReviewItem": {
+      "additionalProperties": false,
+      "description": "One item in the human review queue, consumable by a UI or by the CLI.",
+      "properties": {
+        "review_id": {
+          "title": "Review Id",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/ReviewReason"
+        },
+        "question": {
+          "description": "Self-contained question for the reviewer.",
+          "title": "Question",
+          "type": "string"
+        },
+        "statement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StatementType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact Id"
+        },
+        "issue_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issue Ids",
+          "type": "array"
+        },
+        "candidates": {
+          "description": "Suggested canonical names / values, best first.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "context": {
+          "additionalProperties": true,
+          "title": "Context",
+          "type": "object"
+        },
+        "status": {
+          "default": "open",
+          "enum": [
+            "open",
+            "resolved",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution"
+        },
+        "resolved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved By"
+        },
+        "resolved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved At"
+        }
+      },
+      "required": [
+        "review_id",
+        "reason",
+        "question"
+      ],
+      "title": "ReviewItem",
+      "type": "object"
+    },
+    "ReviewReason": {
+      "enum": [
+        "unmapped_concept",
+        "low_confidence_mapping",
+        "source_conflict",
+        "unit_ambiguity",
+        "period_ambiguity",
+        "numeric_parse",
+        "missing_statement",
+        "low_coverage",
+        "ocr_required",
+        "other"
+      ],
+      "title": "ReviewReason",
+      "type": "string"
+    },
+    "RunStatus": {
+      "enum": [
+        "success",
+        "partial",
+        "awaiting_review",
+        "failed"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceLocation": {
+      "additionalProperties": false,
+      "description": "Where a value physically lives in the source document.",
+      "properties": {
+        "file": {
+          "description": "File name as provided to the Reader (not an absolute path).",
+          "title": "File",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based PDF page number.",
+          "title": "Page"
+        },
+        "page_end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page End"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "(x0, y0, x1, y1) in PDF points, top-left origin.",
+          "title": "Bbox"
+        },
+        "table_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Stable id of the extracted table.",
+          "title": "Table Id"
+        },
+        "row_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0-based row inside the table.",
+          "title": "Row Index"
+        },
+        "column_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Index"
+        },
+        "line_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0-based text row on the page.",
+          "title": "Line Index"
+        },
+        "section_heading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Nearest heading above the row.",
+          "title": "Section Heading"
+        },
+        "char_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Character offsets in the page text, [start, end).",
+          "title": "Char Range"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "SourceLocation",
+      "type": "object"
+    },
+    "StatementType": {
+      "enum": [
+        "balance_sheet",
+        "income_statement",
+        "cash_flow_statement",
+        "unknown"
+      ],
+      "title": "StatementType",
+      "type": "string"
+    },
+    "ValueStatus": {
+      "description": "Distinguishes a reported 0 from a missing value and from \"not applicable\".\n\n* PRESENT        -> the statement reports a number (including 0)\n* MISSING        -> the line item exists but the amount is blank / unreadable\n* NOT_APPLICABLE -> the statement explicitly prints a dash or \"N/A\"\n* AMBIGUOUS      -> the cell could not be interpreted confidently",
+      "enum": [
+        "present",
+        "missing",
+        "not_applicable",
+        "ambiguous"
+      ],
+      "title": "ValueStatus",
+      "type": "string"
+    },
+    "XbrlFactDetail": {
+      "additionalProperties": false,
+      "description": "Raw XBRL metadata, preserved verbatim for traceability.",
+      "properties": {
+        "concept": {
+          "description": "Prefixed QName, e.g. 'us-gaap:Assets'.",
+          "title": "Concept",
+          "type": "string"
+        },
+        "namespace_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Namespace Uri"
+        },
+        "context_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Ref"
+        },
+        "unit_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Ref"
+        },
+        "decimals": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "XBRL 'decimals' attribute (precision, not scale).",
+          "title": "Decimals"
+        },
+        "value_text": {
+          "description": "The literal text of the fact.",
+          "title": "Value Text",
+          "type": "string"
+        },
+        "entity_identifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Identifier"
+        },
+        "period_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Start"
+        },
+        "period_end": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period End"
+        },
+        "dimensions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Dimension QName -> member QName.",
+          "title": "Dimensions",
+          "type": "object"
+        },
+        "is_inline": {
+          "default": false,
+          "description": "True for iXBRL ix:nonFraction facts.",
+          "title": "Is Inline",
+          "type": "boolean"
+        },
+        "source_document": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document"
+        }
+      },
+      "required": [
+        "concept",
+        "value_text"
+      ],
+      "title": "XbrlFactDetail",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "reader.v1.0",
+      "default": "reader.v1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    },
+    "report": {
+      "$ref": "#/$defs/FinancialReport"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/ExtractionIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "review_queue": {
+      "items": {
+        "$ref": "#/$defs/ReviewItem"
+      },
+      "title": "Review Queue",
+      "type": "array"
+    },
+    "metrics": {
+      "$ref": "#/$defs/ReaderMetrics"
+    },
+    "llm_usage": {
+      "$ref": "#/$defs/LLMUsage"
+    },
+    "pipeline": {
+      "$ref": "#/$defs/PipelineInfo"
+    },
+    "config": {
+      "$ref": "#/$defs/ReaderConfigSnapshot"
+    },
+    "auditor_hints": {
+      "$ref": "#/$defs/AuditorHints"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Fatal error message, if status=failed.",
+      "title": "Error"
+    }
+  },
+  "required": [
+    "run_id",
+    "generated_at",
+    "status",
+    "report"
+  ],
+  "title": "ReaderResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/finreader/reader_result.schema.json",
+  "description": "Financial Report Reader Agent output. Reader performs extraction and normalization only; it makes no audit conclusions."
+}

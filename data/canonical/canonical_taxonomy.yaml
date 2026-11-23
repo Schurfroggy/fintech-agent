@@ -1,0 +1,822 @@
+# Canonical concept taxonomy for the Reader Agent (v1.0.0).
+#
+# This file is the single source of truth for canonical names. It is deliberately
+# small and auditable: 3 statements, common line items only. Extend by adding
+# entries, never by renaming existing `name` values (that would break the contract).
+#
+# Fields
+#   name          canonical id used in FinancialFact.canonical_name (snake_case, unique)
+#   statement     balance_sheet | income_statement | cash_flow_statement
+#   period_type   instant | duration
+#   label         human-readable English label
+#   required      used by the coverage metric ("did we read the core of this statement?")
+#   synonyms      exact/generalized label patterns (lowercase, no punctuation needed)
+#   xbrl          standard taxonomy concepts this maps to (us-gaap / ifrs-full / dei)
+#
+# Matching precedence at runtime: xbrl -> exact label -> synonym -> fuzzy -> LLM -> unmapped.
+
+version: "1.0.0"
+updated: "2026-11-23"
+
+concepts:
+  # ---------------------------------------------------------------- balance sheet
+  - name: cash_and_cash_equivalents
+    statement: balance_sheet
+    period_type: instant
+    label: Cash and cash equivalents
+    required: true
+    synonyms:
+      - cash and cash equivalents
+      - cash and equivalents
+      - cash & cash equivalents
+      - cash and cash equivalent
+      - cash
+    xbrl:
+      - us-gaap:CashAndCashEquivalentsAtCarryingValue
+      - ifrs-full:CashAndCashEquivalents
+    notes: Includes "Cash" only when the statement has no separate short-term investments line.
+
+  - name: short_term_investments
+    statement: balance_sheet
+    period_type: instant
+    label: Short-term investments
+    required: false
+    synonyms:
+      - short term investments
+      - marketable securities current
+      - short term marketable securities
+      - available for sale securities current
+    xbrl:
+      - us-gaap:ShortTermInvestments
+      - us-gaap:MarketableSecuritiesCurrent
+
+  - name: accounts_receivable
+    statement: balance_sheet
+    period_type: instant
+    label: Accounts receivable, net
+    required: false
+    synonyms:
+      - accounts receivable net
+      - accounts receivable
+      - trade receivables
+      - trade and other receivables
+      - receivables net
+    xbrl:
+      - us-gaap:AccountsReceivableNetCurrent
+      - ifrs-full:TradeAndOtherCurrentReceivables
+
+  - name: inventory
+    statement: balance_sheet
+    period_type: instant
+    label: Inventories
+    required: false
+    synonyms:
+      - inventories
+      - inventory
+      - inventory net
+    xbrl:
+      - us-gaap:InventoryNet
+
+  - name: other_current_assets
+    statement: balance_sheet
+    period_type: instant
+    label: Other current assets
+    required: false
+    synonyms:
+      - other current assets
+      - prepaid expenses and other current assets
+      - deferred tax assets current
+    xbrl:
+      - us-gaap:OtherAssetsCurrent
+
+  - name: marketable_securities_noncurrent
+    statement: balance_sheet
+    period_type: instant
+    label: Marketable securities, non-current
+    required: false
+    synonyms:
+      - marketable securities noncurrent
+      - long term marketable securities
+      - available for sale securities noncurrent
+    xbrl:
+      - us-gaap:MarketableSecuritiesNoncurrent
+
+  - name: total_current_assets
+    statement: balance_sheet
+    period_type: instant
+    label: Total current assets
+    required: true
+    synonyms:
+      - total current assets
+    xbrl:
+      - us-gaap:AssetsCurrent
+
+  - name: property_plant_and_equipment_net
+    statement: balance_sheet
+    period_type: instant
+    label: Property, plant and equipment, net
+    required: false
+    synonyms:
+      - property plant and equipment net
+      - property and equipment net
+      - property plant equipment net
+      - net property and equipment
+      - fixed assets net
+    xbrl:
+      - us-gaap:PropertyPlantAndEquipmentNet
+
+  - name: goodwill
+    statement: balance_sheet
+    period_type: instant
+    label: Goodwill
+    required: false
+    synonyms:
+      - goodwill
+    xbrl:
+      - us-gaap:Goodwill
+
+  - name: intangible_assets
+    statement: balance_sheet
+    period_type: instant
+    label: Intangible assets, net
+    required: false
+    synonyms:
+      - intangible assets net
+      - intangible assets
+      - acquired intangible assets net
+    xbrl:
+      - us-gaap:IntangibleAssetsNetExcludingGoodwill
+
+  - name: other_noncurrent_assets
+    statement: balance_sheet
+    period_type: instant
+    label: Other non-current assets
+    required: false
+    synonyms:
+      - other non current assets
+      - other assets
+      - deferred tax assets noncurrent
+      - operating lease right of use assets
+    xbrl:
+      - us-gaap:OtherAssetsNoncurrent
+
+  - name: total_assets
+    statement: balance_sheet
+    period_type: instant
+    label: Total assets
+    required: true
+    synonyms:
+      - total assets
+    xbrl:
+      - us-gaap:Assets
+      - ifrs-full:Assets
+
+  - name: accounts_payable
+    statement: balance_sheet
+    period_type: instant
+    label: Accounts payable
+    required: false
+    synonyms:
+      - accounts payable
+      - trade payables
+      - accounts payable and accrued liabilities
+    xbrl:
+      - us-gaap:AccountsPayableCurrent
+      - ifrs-full:TradeAndOtherCurrentPayables
+
+  - name: short_term_debt
+    statement: balance_sheet
+    period_type: instant
+    label: Short-term debt
+    required: false
+    synonyms:
+      - short term debt
+      - short term borrowings
+      - commercial paper
+      - current portion of long term debt
+    xbrl:
+      - us-gaap:ShortTermBorrowings
+      - us-gaap:CommercialPaper
+      - us-gaap:LongTermDebtCurrent
+
+  - name: accrued_liabilities
+    statement: balance_sheet
+    period_type: instant
+    label: Accrued liabilities
+    required: false
+    synonyms:
+      - accrued liabilities
+      - accrued expenses
+      - other current liabilities
+      - accrued and other current liabilities
+    xbrl:
+      - us-gaap:AccruedLiabilitiesCurrent
+
+  - name: deferred_revenue
+    statement: balance_sheet
+    period_type: instant
+    label: Deferred revenue
+    required: false
+    synonyms:
+      - deferred revenue
+      - contract liabilities
+      - unearned revenue
+    xbrl:
+      - us-gaap:ContractWithCustomerLiabilityCurrent
+      - us-gaap:DeferredRevenueCurrent
+
+  - name: other_noncurrent_liabilities
+    statement: balance_sheet
+    period_type: instant
+    label: Other non-current liabilities
+    required: false
+    synonyms:
+      - other non current liabilities
+      - other long term liabilities
+    xbrl:
+      - us-gaap:OtherLiabilitiesNoncurrent
+
+  - name: noncontrolling_interests
+    statement: balance_sheet
+    period_type: instant
+    label: Noncontrolling interests
+    required: false
+    synonyms:
+      - noncontrolling interests
+      - non controlling interests
+      - minority interests
+    xbrl:
+      - us-gaap:MinorityInterest
+
+  - name: total_current_liabilities
+    statement: balance_sheet
+    period_type: instant
+    label: Total current liabilities
+    required: true
+    synonyms:
+      - total current liabilities
+    xbrl:
+      - us-gaap:LiabilitiesCurrent
+
+  - name: long_term_debt
+    statement: balance_sheet
+    period_type: instant
+    label: Long-term debt
+    required: false
+    synonyms:
+      - long term debt
+      - long term debt noncurrent
+      - long term borrowings
+    xbrl:
+      - us-gaap:LongTermDebtNoncurrent
+      - us-gaap:LongTermDebt
+
+  - name: total_liabilities
+    statement: balance_sheet
+    period_type: instant
+    label: Total liabilities
+    required: true
+    synonyms:
+      - total liabilities
+    xbrl:
+      - us-gaap:Liabilities
+      - ifrs-full:Liabilities
+
+  - name: common_stock
+    statement: balance_sheet
+    period_type: instant
+    label: Common stock
+    required: false
+    synonyms:
+      - common stock
+      - common shares
+      - ordinary shares
+      - share capital
+    xbrl:
+      - us-gaap:CommonStockValue
+      - ifrs-full:IssuedCapital
+
+  - name: additional_paid_in_capital
+    statement: balance_sheet
+    period_type: instant
+    label: Additional paid-in capital
+    required: false
+    synonyms:
+      - additional paid in capital
+      - paid in capital
+      - capital in excess of par value
+      - share premium
+    xbrl:
+      - us-gaap:AdditionalPaidInCapital
+      - ifrs-full:SharePremium
+
+  - name: retained_earnings
+    statement: balance_sheet
+    period_type: instant
+    label: Retained earnings
+    required: false
+    synonyms:
+      - retained earnings
+      - accumulated deficit
+      - retained earnings accumulated deficit
+    xbrl:
+      - us-gaap:RetainedEarningsAccumulatedDeficit
+
+  - name: accumulated_other_comprehensive_income
+    statement: balance_sheet
+    period_type: instant
+    label: Accumulated other comprehensive income (loss)
+    required: false
+    synonyms:
+      - accumulated other comprehensive income
+      - accumulated other comprehensive loss
+      - accumulated other comprehensive income loss
+    xbrl:
+      - us-gaap:AccumulatedOtherComprehensiveIncomeLossNetOfTax
+
+  - name: total_equity
+    statement: balance_sheet
+    period_type: instant
+    label: Total stockholders' equity
+    required: true
+    synonyms:
+      - total stockholders equity
+      - total shareholders equity
+      - total equity
+      - stockholders equity
+      - shareholders equity
+      - total equity attributable to owners of the parent
+    xbrl:
+      - us-gaap:StockholdersEquity
+      - ifrs-full:Equity
+    notes: Parent-only variant is captured by consolidation_scope=parent_only.
+
+  - name: total_liabilities_and_equity
+    statement: balance_sheet
+    period_type: instant
+    label: Total liabilities and stockholders' equity
+    required: true
+    synonyms:
+      - total liabilities and stockholders equity
+      - total liabilities and shareholders equity
+      - total liabilities and equity
+      - total equity and liabilities
+    xbrl:
+      - us-gaap:LiabilitiesAndStockholdersEquity
+      - ifrs-full:EquityAndLiabilities
+
+  # -------------------------------------------------------------- income statement
+  - name: revenue
+    statement: income_statement
+    period_type: duration
+    label: Revenue
+    required: true
+    synonyms:
+      - revenue
+      - revenues
+      - net revenue
+      - net revenues
+      - net sales
+      - sales
+      - total revenue
+      - total revenues
+      - revenue from contracts with customers
+      - operating revenue
+    xbrl:
+      - us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax
+      - us-gaap:Revenues
+      - us-gaap:SalesRevenueNet
+      - ifrs-full:Revenue
+
+  - name: cost_of_revenue
+    statement: income_statement
+    period_type: duration
+    label: Cost of revenue
+    required: false
+    synonyms:
+      - cost of revenue
+      - cost of revenues
+      - cost of sales
+      - cost of goods sold
+      - cost of goods and services sold
+      - cost of net revenue
+    xbrl:
+      - us-gaap:CostOfRevenue
+      - us-gaap:CostOfGoodsAndServicesSold
+      - ifrs-full:CostOfSales
+
+  - name: gross_profit
+    statement: income_statement
+    period_type: duration
+    label: Gross profit
+    required: false
+    synonyms:
+      - gross profit
+      - gross margin
+    xbrl:
+      - us-gaap:GrossProfit
+      - ifrs-full:GrossProfit
+
+  - name: research_and_development_expense
+    statement: income_statement
+    period_type: duration
+    label: Research and development expense
+    required: false
+    synonyms:
+      - research and development
+      - research and development expenses
+      - research and development expense
+      - r&d expense
+    xbrl:
+      - us-gaap:ResearchAndDevelopmentExpense
+
+  - name: selling_general_and_administrative_expense
+    statement: income_statement
+    period_type: duration
+    label: Selling, general and administrative expense
+    required: false
+    synonyms:
+      - selling general and administrative
+      - selling general and administrative expenses
+      - selling general and administrative expense
+      - general and administrative
+      - sg&a
+    xbrl:
+      - us-gaap:SellingGeneralAndAdministrativeExpense
+
+  - name: operating_expenses
+    statement: income_statement
+    period_type: duration
+    label: Total operating expenses
+    required: false
+    synonyms:
+      - total operating expenses
+      - operating expenses
+    xbrl:
+      - us-gaap:OperatingExpenses
+
+  - name: operating_income
+    statement: income_statement
+    period_type: duration
+    label: Operating income (loss)
+    required: true
+    synonyms:
+      - operating income
+      - operating income loss
+      - income from operations
+      - operating profit
+      - operating loss
+    xbrl:
+      - us-gaap:OperatingIncomeLoss
+      - ifrs-full:ProfitLossFromOperatingActivities
+
+  - name: interest_expense
+    statement: income_statement
+    period_type: duration
+    label: Interest expense
+    required: false
+    synonyms:
+      - interest expense
+      - interest expense net
+      - interest and other expense net
+    xbrl:
+      - us-gaap:InterestExpense
+      - us-gaap:InterestExpenseNonoperating
+
+  - name: other_income_expense_net
+    statement: income_statement
+    period_type: duration
+    label: Other income (expense), net
+    required: false
+    synonyms:
+      - other income expense net
+      - other income net
+      - other expense net
+      - non operating income expense
+    xbrl:
+      - us-gaap:NonoperatingIncomeExpense
+
+  - name: income_before_tax
+    statement: income_statement
+    period_type: duration
+    label: Income before income taxes
+    required: true
+    synonyms:
+      - income before income taxes
+      - income before taxes
+      - pre tax income
+      - income loss before income taxes
+      - profit before tax
+    xbrl:
+      - us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+      - ifrs-full:ProfitLossBeforeTax
+
+  - name: income_tax_expense
+    statement: income_statement
+    period_type: duration
+    label: Income tax expense (benefit)
+    required: false
+    synonyms:
+      - income tax expense
+      - income tax expense benefit
+      - provision for income taxes
+    xbrl:
+      - us-gaap:IncomeTaxExpenseBenefit
+      - ifrs-full:IncomeTaxExpenseContinuingOperations
+
+  - name: net_income
+    statement: income_statement
+    period_type: duration
+    label: Net income (loss)
+    required: true
+    synonyms:
+      - net income
+      - net income loss
+      - net earnings
+      - net profit
+      - profit for the period
+      - net loss
+    xbrl:
+      - us-gaap:NetIncomeLoss
+      - us-gaap:ProfitLoss
+      - ifrs-full:ProfitLoss
+
+  - name: net_income_attributable_to_parent
+    statement: income_statement
+    period_type: duration
+    label: Net income attributable to the parent
+    required: false
+    synonyms:
+      - net income attributable to parent
+      - net income attributable to the company
+      - net income attributable to common stockholders
+      - profit attributable to owners of the parent
+    xbrl:
+      - us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic
+      - ifrs-full:ProfitLossAttributableToOwnersOfParent
+
+  - name: earnings_per_share_basic
+    statement: income_statement
+    period_type: duration
+    label: Basic earnings per share
+    required: false
+    synonyms:
+      - basic earnings per share
+      - basic earnings per common share
+      - basic net income per share
+      - basic eps
+    xbrl:
+      - us-gaap:EarningsPerShareBasic
+
+  - name: earnings_per_share_diluted
+    statement: income_statement
+    period_type: duration
+    label: Diluted earnings per share
+    required: false
+    synonyms:
+      - diluted earnings per share
+      - diluted earnings per common share
+      - diluted net income per share
+      - diluted eps
+    xbrl:
+      - us-gaap:EarningsPerShareDiluted
+
+  - name: weighted_average_shares_basic
+    statement: income_statement
+    period_type: duration
+    label: Weighted-average shares outstanding, basic
+    required: false
+    synonyms:
+      - weighted average shares outstanding basic
+      - weighted average common shares outstanding basic
+      - basic weighted average shares outstanding
+    xbrl:
+      - us-gaap:WeightedAverageNumberOfSharesOutstandingBasic
+
+  - name: weighted_average_shares_diluted
+    statement: income_statement
+    period_type: duration
+    label: Weighted-average shares outstanding, diluted
+    required: false
+    synonyms:
+      - weighted average shares outstanding diluted
+      - weighted average common shares outstanding diluted
+      - diluted weighted average shares outstanding
+    xbrl:
+      - us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding
+
+  # ------------------------------------------------------------- cash flow statement
+  - name: cash_flow_net_income
+    statement: cash_flow_statement
+    period_type: duration
+    label: Net income (cash flow starting point)
+    required: false
+    synonyms:
+      - net income
+      - net income loss
+      - net earnings
+      - net loss
+      - profit for the period
+    xbrl:
+      - us-gaap:NetIncomeLoss
+      - us-gaap:ProfitLoss
+
+  - name: depreciation_and_amortization
+    statement: cash_flow_statement
+    period_type: duration
+    label: Depreciation and amortization
+    required: false
+    synonyms:
+      - depreciation and amortization
+      - depreciation depletion and amortization
+      - depreciation
+      - amortization of intangible assets
+    xbrl:
+      - us-gaap:DepreciationDepletionAndAmortization
+      - us-gaap:DepreciationAmortizationAndAccretionNet
+
+  - name: stock_based_compensation
+    statement: cash_flow_statement
+    period_type: duration
+    label: Stock-based compensation
+    required: false
+    synonyms:
+      - stock based compensation
+      - share based compensation
+      - stock based compensation expense
+    xbrl:
+      - us-gaap:ShareBasedCompensation
+
+  - name: changes_in_working_capital
+    statement: cash_flow_statement
+    period_type: duration
+    label: Changes in operating assets and liabilities
+    required: false
+    synonyms:
+      - changes in operating assets and liabilities
+      - changes in working capital
+      - increase decrease in operating capital
+      - changes in assets and liabilities
+    xbrl:
+      - us-gaap:IncreaseDecreaseInOperatingCapital
+
+  - name: net_cash_from_operating_activities
+    statement: cash_flow_statement
+    period_type: duration
+    label: Net cash provided by (used in) operating activities
+    required: true
+    synonyms:
+      - net cash provided by operating activities
+      - net cash provided by used in operating activities
+      - net cash from operating activities
+      - net cash generated from operating activities
+      - net cash used in operating activities
+      - cash flows from operating activities
+      - cash provided by operating activities
+    xbrl:
+      - us-gaap:NetCashProvidedByUsedInOperatingActivities
+      - ifrs-full:CashFlowsFromUsedInOperatingActivities
+
+  - name: capital_expenditures
+    statement: cash_flow_statement
+    period_type: duration
+    label: Capital expenditures
+    required: false
+    synonyms:
+      - capital expenditures
+      - purchases of property and equipment
+      - purchase of property plant and equipment
+      - payments to acquire property plant and equipment
+      - additions to property plant and equipment
+    xbrl:
+      - us-gaap:PaymentsToAcquirePropertyPlantAndEquipment
+      - ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities
+    notes: Stored with the printed sign (i.e. negative when shown as an outflow).
+
+  - name: net_cash_from_investing_activities
+    statement: cash_flow_statement
+    period_type: duration
+    label: Net cash provided by (used in) investing activities
+    required: true
+    synonyms:
+      - net cash provided by used in investing activities
+      - net cash used in investing activities
+      - net cash from investing activities
+      - cash flows from investing activities
+    xbrl:
+      - us-gaap:NetCashProvidedByUsedInInvestingActivities
+      - ifrs-full:CashFlowsFromUsedInInvestingActivities
+
+  - name: dividends_paid
+    statement: cash_flow_statement
+    period_type: duration
+    label: Dividends paid
+    required: false
+    synonyms:
+      - dividends paid
+      - payments of dividends
+      - dividends and dividend equivalents paid
+    xbrl:
+      - us-gaap:PaymentsOfDividends
+      - ifrs-full:DividendsPaidClassifiedAsFinancingActivities
+
+  - name: share_repurchases
+    statement: cash_flow_statement
+    period_type: duration
+    label: Repurchases of common stock
+    required: false
+    synonyms:
+      - repurchases of common stock
+      - purchases of treasury stock
+      - payments for repurchase of common stock
+      - share repurchases
+    xbrl:
+      - us-gaap:PaymentsForRepurchaseOfCommonStock
+
+  - name: long_term_debt_issued
+    statement: cash_flow_statement
+    period_type: duration
+    label: Proceeds from issuance of long-term debt
+    required: false
+    synonyms:
+      - proceeds from issuance of long term debt
+      - proceeds from long term debt
+      - issuance of long term debt
+    xbrl:
+      - us-gaap:ProceedsFromIssuanceOfLongTermDebt
+
+  - name: long_term_debt_repaid
+    statement: cash_flow_statement
+    period_type: duration
+    label: Repayments of long-term debt
+    required: false
+    synonyms:
+      - repayments of long term debt
+      - repayment of long term debt
+      - repayments of debt
+    xbrl:
+      - us-gaap:RepaymentsOfLongTermDebt
+
+  - name: net_cash_from_financing_activities
+    statement: cash_flow_statement
+    period_type: duration
+    label: Net cash provided by (used in) financing activities
+    required: true
+    synonyms:
+      - net cash provided by used in financing activities
+      - net cash used in financing activities
+      - net cash from financing activities
+      - cash flows from financing activities
+    xbrl:
+      - us-gaap:NetCashProvidedByUsedInFinancingActivities
+      - ifrs-full:CashFlowsFromUsedInFinancingActivities
+
+  - name: effect_of_exchange_rate_on_cash
+    statement: cash_flow_statement
+    period_type: duration
+    label: Effect of exchange rate changes on cash
+    required: false
+    synonyms:
+      - effect of exchange rate changes on cash
+      - effect of exchange rate on cash
+      - effect of foreign exchange rate changes
+    xbrl:
+      - us-gaap:EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+
+  - name: net_change_in_cash
+    statement: cash_flow_statement
+    period_type: duration
+    label: Net increase (decrease) in cash
+    required: true
+    synonyms:
+      - net increase decrease in cash
+      - net change in cash
+      - net increase in cash and cash equivalents
+      - net decrease in cash and cash equivalents
+    xbrl:
+      - us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect
+
+  - name: cash_beginning_of_period
+    statement: cash_flow_statement
+    period_type: instant
+    label: Cash and cash equivalents at beginning of period
+    required: false
+    synonyms:
+      - cash and cash equivalents at beginning of period
+      - cash and cash equivalents at beginning of year
+      - cash and cash equivalents beginning of period
+      - cash and cash equivalents at beginning of the period
+    xbrl: []
+
+  - name: cash_end_of_period
+    statement: cash_flow_statement
+    period_type: instant
+    label: Cash and cash equivalents at end of period
+    required: true
+    synonyms:
+      - cash and cash equivalents at end of period
+      - cash and cash equivalents end of period
+      - cash and cash equivalents at end of year
+      - cash and cash equivalents balance end of period
+    xbrl:
+      - us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents

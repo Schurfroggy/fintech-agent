@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbrli:xbrl
+  xmlns:xbrli="http://www.xbrl.org/2003/instance"
+  xmlns:link="http://www.xbrl.org/2003/linkbase"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
+  xmlns:dei="http://xbrl.sec.gov/dei/2025"
+  xmlns:us-gaap="http://fasb.org/us-gaap/2025">
+  <link:schemaRef xlink:type="simple" xlink:href="https://xbrl.fasb.org/us-gaap/2025/us-gaap-2025.xsd"/>
+  <xbrli:context id="c-2025-instant">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000999999</xbrli:identifier></xbrli:entity>
+    <xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-2024-instant">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000999999</xbrli:identifier></xbrli:entity>
+    <xbrli:period><xbrli:instant>2024-12-31</xbrli:instant></xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="c-2025-duration">
+    <xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000999999</xbrli:identifier></xbrli:entity>
+    <xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-12-31</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="usdPerShare"><xbrli:divide><xbrli:unitNumerator><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unitNumerator><xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator></xbrli:divide></xbrli:unit>
+  <xbrli:unit id="shares"><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unit>
+
+  <dei:EntityRegistrantName contextRef="c-2025-instant">ACME INDUSTRIES, INC.</dei:EntityRegistrantName>
+  <dei:DocumentType contextRef="c-2025-instant">10-K</dei:DocumentType>
+  <dei:DocumentPeriodEndDate contextRef="c-2025-instant">2025-12-31</dei:DocumentPeriodEndDate>
+  <dei:DocumentFiscalYearFocus contextRef="c-2025-duration">2025</dei:DocumentFiscalYearFocus>
+  <dei:TradingSymbol contextRef="c-2025-instant">ACME</dei:TradingSymbol>
+
+  <us-gaap:Assets contextRef="c-2025-instant" unitRef="usd" decimals="-6">110000000000</us-gaap:Assets>
+  <us-gaap:Assets contextRef="c-2024-instant" unitRef="usd" decimals="-6">100000000000</us-gaap:Assets>
+  <us-gaap:Liabilities contextRef="c-2025-instant" unitRef="usd" decimals="-6">45000000000</us-gaap:Liabilities>
+  <us-gaap:StockholdersEquity contextRef="c-2025-instant" unitRef="usd" decimals="-6">65000000000</us-gaap:StockholdersEquity>
+  <us-gaap:LiabilitiesAndStockholdersEquity contextRef="c-2025-instant" unitRef="usd" decimals="-6">110000000000</us-gaap:LiabilitiesAndStockholdersEquity>
+  <us-gaap:CashAndCashEquivalentsAtCarryingValue contextRef="c-2025-instant" unitRef="usd" decimals="-6">25000000000</us-gaap:CashAndCashEquivalentsAtCarryingValue>
+  <us-gaap:AssetsCurrent contextRef="c-2025-instant" unitRef="usd" decimals="-6">55000000000</us-gaap:AssetsCurrent>
+  <us-gaap:Goodwill contextRef="c-2025-instant" unitRef="usd" decimals="-6">15000000000</us-gaap:Goodwill>
+  <us-gaap:RetainedEarningsAccumulatedDeficit contextRef="c-2025-instant" unitRef="usd" decimals="-6">35000000000</us-gaap:RetainedEarningsAccumulatedDeficit>
+  <us-gaap:LiabilitiesCurrent contextRef="c-2025-instant" unitRef="usd" decimals="-6">15000000000</us-gaap:LiabilitiesCurrent>
+  <us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents contextRef="c-2025-instant" unitRef="usd" decimals="-6">25000000000</us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents>
+
+  <us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax contextRef="c-2025-duration" unitRef="usd" decimals="-6">120000000000</us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax>
+  <us-gaap:CostOfRevenue contextRef="c-2025-duration" unitRef="usd" decimals="-6">72000000000</us-gaap:CostOfRevenue>
+  <us-gaap:OperatingIncomeLoss contextRef="c-2025-duration" unitRef="usd" decimals="-6">30000000000</us-gaap:OperatingIncomeLoss>
+  <us-gaap:NetIncomeLoss contextRef="c-2025-duration" unitRef="usd" decimals="-6">23500000000</us-gaap:NetIncomeLoss>
+  <us-gaap:IncomeTaxExpenseBenefit contextRef="c-2025-duration" unitRef="usd" decimals="-6">6000000000</us-gaap:IncomeTaxExpenseBenefit>
+  <us-gaap:EarningsPerShareBasic contextRef="c-2025-duration" unitRef="usdPerShare" decimals="2">2.35</us-gaap:EarningsPerShareBasic>
+  <us-gaap:EarningsPerShareDiluted contextRef="c-2025-duration" unitRef="usdPerShare" decimals="2">2.30</us-gaap:EarningsPerShareDiluted>
+  <us-gaap:WeightedAverageNumberOfSharesOutstandingBasic contextRef="c-2025-duration" unitRef="shares" decimals="0">10000000000</us-gaap:WeightedAverageNumberOfSharesOutstandingBasic>
+
+  <us-gaap:NetCashProvidedByUsedInOperatingActivities contextRef="c-2025-duration" unitRef="usd" decimals="-6">28000000000</us-gaap:NetCashProvidedByUsedInOperatingActivities>
+  <us-gaap:NetCashProvidedByUsedInInvestingActivities contextRef="c-2025-duration" unitRef="usd" decimals="-6">-6000000000</us-gaap:NetCashProvidedByUsedInInvestingActivities>
+  <us-gaap:NetCashProvidedByUsedInFinancingActivities contextRef="c-2025-duration" unitRef="usd" decimals="-6">-17000000000</us-gaap:NetCashProvidedByUsedInFinancingActivities>
+  <us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect contextRef="c-2025-duration" unitRef="usd" decimals="-6">5000000000</us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect>
+</xbrli:xbrl>

@@ -1,0 +1,348 @@
+# Deterministic label -> canonical concept rules (layer 2 of the mapping chain).
+#
+# Matching: token set of the normalized label must contain every token in `all_of`,
+# contain at least one token in `any_of` (when present), and contain none of `none_of`.
+# Rules are evaluated by descending `priority`; the first hit wins.
+#
+# Precision > recall: a wrong automatic mapping is worse than an unmapped line,
+# because unmapped lines are surfaced to a reviewer while wrong ones are silent.
+
+version: "1.0.0"
+
+rules:
+  # ------------------------------------------------------------ balance sheet
+  - id: bs_total_liabilities_and_equity
+    statement: balance_sheet
+    all_of: [liabilities, equity]
+    none_of: [current, noncurrent]
+    concept: total_liabilities_and_equity
+    priority: 100
+
+  - id: bs_total_current_liabilities
+    statement: balance_sheet
+    all_of: [total, current, liabilities]
+    concept: total_current_liabilities
+    priority: 96
+
+  - id: bs_total_current_assets
+    statement: balance_sheet
+    all_of: [total, current, assets]
+    concept: total_current_assets
+    priority: 96
+
+  - id: bs_total_liabilities
+    statement: balance_sheet
+    all_of: [total, liabilities]
+    none_of: [equity, current, noncurrent]
+    concept: total_liabilities
+    priority: 95
+
+  - id: bs_total_assets
+    statement: balance_sheet
+    all_of: [total, assets]
+    none_of: [current, noncurrent, other, investment]
+    concept: total_assets
+    priority: 95
+
+  - id: bs_total_equity
+    statement: balance_sheet
+    all_of: [total, equity]
+    none_of: [liabilities]
+    concept: total_equity
+    priority: 94
+
+  - id: bs_accumulated_oci
+    statement: balance_sheet
+    all_of: [accumulated, comprehensive]
+    concept: accumulated_other_comprehensive_income
+    priority: 90
+
+  - id: bs_additional_paid_in_capital
+    statement: balance_sheet
+    all_of: [paid, capital]
+    concept: additional_paid_in_capital
+    priority: 88
+
+  - id: bs_retained_earnings
+    statement: balance_sheet
+    all_of: [retained, earnings]
+    concept: retained_earnings
+    priority: 88
+
+  - id: bs_long_term_debt
+    statement: balance_sheet
+    all_of: [long, term, debt]
+    none_of: [current, repayment, proceeds]
+    concept: long_term_debt
+    priority: 85
+
+  - id: bs_short_term_debt
+    statement: balance_sheet
+    all_of: [short, term, debt]
+    concept: short_term_debt
+    priority: 85
+
+  - id: bs_accounts_receivable
+    statement: balance_sheet
+    all_of: [accounts, receivable]
+    concept: accounts_receivable
+    priority: 85
+
+  - id: bs_accounts_payable
+    statement: balance_sheet
+    all_of: [accounts, payable]
+    concept: accounts_payable
+    priority: 85
+
+  - id: bs_ppe
+    statement: balance_sheet
+    all_of: [property, equipment]
+    concept: property_plant_and_equipment_net
+    priority: 82
+
+  - id: bs_deferred_revenue
+    statement: balance_sheet
+    all_of: [deferred, revenue]
+    concept: deferred_revenue
+    priority: 82
+
+  - id: bs_common_stock
+    statement: balance_sheet
+    all_of: [common, stock]
+    none_of: [outstanding, repurchase, repurchases]
+    concept: common_stock
+    priority: 70
+
+  - id: bs_inventory
+    statement: balance_sheet
+    all_of: [inventory]
+    concept: inventory
+    priority: 60
+
+  - id: bs_goodwill
+    statement: balance_sheet
+    all_of: [goodwill]
+    concept: goodwill
+    priority: 60
+
+  - id: bs_intangible
+    statement: balance_sheet
+    all_of: [intangible]
+    concept: intangible_assets
+    priority: 60
+
+  - id: bs_cash
+    statement: balance_sheet
+    all_of: [cash, equivalents]
+    none_of: [end, period, flow]
+    concept: cash_and_cash_equivalents
+    priority: 60
+
+  # --------------------------------------------------------- income statement
+  - id: is_net_income_attributable
+    statement: income_statement
+    all_of: [net, income, attributable]
+    concept: net_income_attributable_to_parent
+    priority: 95
+
+  - id: is_income_before_tax
+    statement: income_statement
+    all_of: [income, before, tax]
+    concept: income_before_tax
+    priority: 92
+
+  - id: is_income_tax_expense
+    statement: income_statement
+    all_of: [income, tax, expense]
+    concept: income_tax_expense
+    priority: 90
+
+  - id: is_operating_income
+    statement: income_statement
+    all_of: [operating, income]
+    none_of: [before, tax, expense, non]
+    concept: operating_income
+    priority: 88
+
+  - id: is_income_from_operations
+    statement: income_statement
+    all_of: [income, operations]
+    concept: operating_income
+    priority: 86
+
+  - id: is_net_income
+    statement: income_statement
+    all_of: [net, income]
+    none_of: [per, share, attributable, operating, before, comprehensive, equity, other, interest, gross, total, applicable]
+    concept: net_income
+    priority: 84
+
+  - id: is_net_sales
+    statement: income_statement
+    all_of: [net, sales]
+    concept: revenue
+    priority: 82
+
+  - id: is_cost_of_revenue
+    statement: income_statement
+    all_of: [cost, revenue]
+    concept: cost_of_revenue
+    priority: 82
+
+  - id: is_cost_of_sales
+    statement: income_statement
+    all_of: [cost, sales]
+    concept: cost_of_revenue
+    priority: 82
+
+  - id: is_gross_profit
+    statement: income_statement
+    all_of: [gross, profit]
+    concept: gross_profit
+    priority: 82
+
+  - id: is_research_and_development
+    statement: income_statement
+    all_of: [research, development]
+    concept: research_and_development_expense
+    priority: 82
+
+  - id: is_sga
+    statement: income_statement
+    all_of: [selling, general, administrative]
+    concept: selling_general_and_administrative_expense
+    priority: 82
+
+  - id: is_interest_expense
+    statement: income_statement
+    all_of: [interest, expense]
+    none_of: [income]
+    concept: interest_expense
+    priority: 80
+
+  - id: is_eps_basic
+    statement: income_statement
+    all_of: [basic]
+    any_of: [eps, share]
+    concept: earnings_per_share_basic
+    priority: 75
+
+  - id: is_eps_diluted
+    statement: income_statement
+    all_of: [diluted]
+    any_of: [eps, share]
+    concept: earnings_per_share_diluted
+    priority: 75
+
+  - id: is_weighted_shares_basic
+    statement: income_statement
+    all_of: [weighted, basic]
+    concept: weighted_average_shares_basic
+    priority: 78
+
+  - id: is_weighted_shares_diluted
+    statement: income_statement
+    all_of: [weighted, diluted]
+    concept: weighted_average_shares_diluted
+    priority: 78
+
+  # -------------------------------------------------------- cash flow statement
+  - id: cf_net_cash_operating
+    statement: cash_flow_statement
+    all_of: [net, cash, operating, activity]
+    concept: net_cash_from_operating_activities
+    priority: 92
+
+  - id: cf_net_cash_investing
+    statement: cash_flow_statement
+    all_of: [net, cash, investing, activity]
+    concept: net_cash_from_investing_activities
+    priority: 92
+
+  - id: cf_net_cash_financing
+    statement: cash_flow_statement
+    all_of: [net, cash, financing, activity]
+    concept: net_cash_from_financing_activities
+    priority: 92
+
+  - id: cf_cash_end_of_period
+    statement: cash_flow_statement
+    all_of: [cash, end, period]
+    concept: cash_end_of_period
+    priority: 90
+
+  - id: cf_net_change_in_cash
+    statement: cash_flow_statement
+    all_of: [net, cash]
+    any_of: [change, increase, decrease]
+    concept: net_change_in_cash
+    priority: 88
+
+  - id: cf_capital_expenditures
+    statement: cash_flow_statement
+    all_of: [capital, expenditure]
+    concept: capital_expenditures
+    priority: 88
+
+  - id: cf_capex_purchases
+    statement: cash_flow_statement
+    all_of: [purchase, property, equipment]
+    concept: capital_expenditures
+    priority: 86
+
+  - id: cf_changes_in_working_capital
+    statement: cash_flow_statement
+    all_of: [working, capital]
+    concept: changes_in_working_capital
+    priority: 84
+
+  - id: cf_dividends
+    statement: cash_flow_statement
+    all_of: [dividend]
+    concept: dividends_paid
+    priority: 84
+
+  - id: cf_share_repurchase
+    statement: cash_flow_statement
+    any_of: [repurchase, repurchases, treasury]
+    concept: share_repurchases
+    priority: 84
+
+  - id: cf_depreciation
+    statement: cash_flow_statement
+    all_of: [depreciation]
+    concept: depreciation_and_amortization
+    priority: 82
+
+  - id: cf_fx_effect
+    statement: cash_flow_statement
+    all_of: [exchange, rate]
+    concept: effect_of_exchange_rate_on_cash
+    priority: 82
+
+  - id: cf_debt_issued
+    statement: cash_flow_statement
+    all_of: [proceeds, debt]
+    concept: long_term_debt_issued
+    priority: 82
+
+  - id: cf_debt_repaid
+    statement: cash_flow_statement
+    all_of: [debt]
+    any_of: [repayment, repayments]
+    concept: long_term_debt_repaid
+    priority: 82
+
+  - id: cf_stock_compensation
+    statement: cash_flow_statement
+    any_of: [stock, share]
+    all_of: [compensation]
+    concept: stock_based_compensation
+    priority: 80
+
+  - id: cf_net_income
+    statement: cash_flow_statement
+    all_of: [net, income]
+    none_of: [per, share, attributable, equity, other, interest, gross, total]
+    concept: cash_flow_net_income
+    priority: 60
