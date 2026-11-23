@@ -1,4 +1,6 @@
-# finreader — FinReporting 内核 + LangGraph 薄封装
+# fintech-agent — FinReporting 内核 + LangGraph 薄封装
+
+> 选题背景与任务分类见 [docs/00-topic-reference.md](docs/00-topic-reference.md)。
 
 用 **FinReporting**（vendored）做财报抽取，我们只提供：**统一 JSON 契约、读质量校验、LangGraph 编排、agent 工具与对话、CLI**。
 不做第二套解析器，不做 PDF 启发式，不做重复的科目映射。
