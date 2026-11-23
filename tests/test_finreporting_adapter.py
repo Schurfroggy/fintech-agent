@@ -153,3 +153,11 @@ def test_jp_workbook_converts_and_surfaces_anomaly(tmp_path) -> None:
     assert doc.currency_hint == "JPY"
     assert facts
     assert any(i.code == "FINREPORTING_ANOMALY" for i in issues)
+
+
+def test_symbol_keeps_leading_zeros(tmp_path) -> None:
+    from finreader.adapters.finreporting import to_facts
+
+    path = _market_workbook(tmp_path / "cn2.xlsx", "cn", currency="CNY")
+    _facts, _issues, doc = to_facts(path, market="cn", source_name="CN", symbol="002415")
+    assert doc.company_name == "002415"

@@ -49,7 +49,7 @@ class ReaderNodes:
                 workdir=Path("out/finreporting"),
             )
             facts, fr_issues, document = to_facts(
-                xlsx, market=market, source_name=f"{symbol} ({market.upper()} FinReporting)"
+                xlsx, market=market, source_name=f"{symbol} ({market.upper()} FinReporting)", symbol=symbol
             )
         except FinReportingError as exc:
             issues.append(

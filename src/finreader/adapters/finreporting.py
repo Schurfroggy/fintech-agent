@@ -266,6 +266,7 @@ def to_facts(
     *,
     market: str = "us",
     source_name: str,
+    symbol: str | None = None,
 ) -> tuple[list[FinancialFact], list[ExtractionIssue], DocumentMeta]:
     import pandas as pd
 
@@ -406,7 +407,8 @@ def to_facts(
         format=DocumentFormat.FINREPORTING,
         file_size_bytes=xlsx.stat().st_size,
         sha256=hashlib.sha256(xlsx.read_bytes()).hexdigest(),
-        company_name=str(meta_row.get("symbol") or "") or None,
+        # Excel may store 002415 as 2415; prefer the symbol we were asked to read.
+        company_name=(symbol or str(meta_row.get("symbol") or "")).strip() or None,
         company_name_source=f"finreporting:{market}",
         period_end=fy_end,
         fiscal_year=fy_end.year,
