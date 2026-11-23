@@ -46,7 +46,9 @@ Absolute rules:
 - Before changing anything (mapping a label, exporting), ask the user to confirm
   in one short sentence and stop. Only call the write tool after they say yes.
 - If no document is loaded, or the user names another company, call
-  read_sec_filing(symbol) first. Never invent a company or a period.
+  read_sec_filing(symbol, market) first. Never invent a company or a period.
+  Markets: us = ticker, cn = A-share code (optional local PDF path),
+  jp = EDINET code (optional local zip path).
 - After reading a filing, summarise what is now loaded (company, periods, counts)
   before answering anything else.
 - Reply in the user's language, briefly. Cite fact ids when you quote a number.
@@ -106,29 +108,40 @@ class ChatAgent:
     # -------------------------------------------------------------------- tools
     def build_tools(self) -> list:
         @lc_tool
-        def read_sec_filing(symbol: str) -> str:
-            """Read a US 10-K for a ticker via the FinReporting extractor and load it.
+        def read_sec_filing(symbol: str, market: str = "us", local_path: str = "") -> str:
+            """Read an annual filing and load it as the current document.
 
-            This is the only way to obtain a document inside a conversation: use it
-            when nothing is loaded, or when the user asks about a different company.
+            market:
+              us — SEC 10-K via ticker (e.g. AAPL)
+              cn — A-share annual report; local_path may point to a local PDF
+                   (otherwise the CN module downloads it from CNINFO)
+              jp — EDINET annual report; local_path may point to a local
+                   EDINET zip/xbrl file
+
             Returns a one-line summary of what was loaded.
             """
             from .graph.builder import run_reader
             from .graph.state import RunOptions
 
-            ticker = symbol.strip().upper()
-            state = run_reader(
-                ticker,
-                options=RunOptions(symbol=ticker),
-                settings=self.settings,
+            choices = {"us", "cn", "jp"}
+            mkt = market.strip().lower() or "us"
+            if mkt not in choices:
+                return f"unknown market {market!r}; use one of {sorted(choices)}"
+            ticker = symbol.strip()
+            options = RunOptions(
+                market=mkt,  # type: ignore[arg-type]
+                symbol=ticker,
+                pdf=local_path if mkt == "cn" and local_path else None,
+                xbrl_zip=local_path if mkt == "jp" and local_path else None,
             )
+            state = run_reader(ticker, options=options, settings=self.settings)
             result = state.get("result")
             if result is None:
-                return f"could not read {ticker}: no result produced"
+                return f"could not read {ticker} ({mkt}): no result produced"
             self._set(result)
             counts = ", ".join(f"{s.statement.value}={len(s.facts)}" for s in result.report.statements)
             return (
-                f"loaded {ticker}: company={result.report.company_name} "
+                f"loaded {ticker} [{mkt}]: company={result.report.company_name} "
                 f"periods={[p.label for p in result.report.periods]} status={result.status.value} "
                 f"facts: {counts}; issues={len(result.issues)}"
             )
@@ -224,31 +237,6 @@ class ChatAgent:
             )
 
         @lc_tool
-        def resolve_mapping(review_id: str, canonical_name: str, confirmed: bool = False) -> str:
-            """Map one unmapped fact to a canonical concept and close its review item.
-
-            Only call after the user explicitly confirms. ``confirmed`` must be true.
-            """
-            if not confirmed:
-                return "not applied: ask the user to confirm first, then call with confirmed=true"
-            r = self._require()
-            item = next((x for x in r.review_queue if x.review_id == review_id), None)
-            if item is None or item.fact_id is None:
-                return f"cannot resolve {review_id}: no such review item with a fact"
-            fact = next((f for f in r.report.all_facts if f.fact_id == item.fact_id), None)
-            if fact is None:
-                return "fact no longer present"
-            concept = self._taxonomy().get(canonical_name)
-            if concept is None:
-                return f"{canonical_name} is not in the canonical taxonomy"
-            if concept.statement is not fact.statement:
-                return f"{canonical_name} belongs to {concept.statement.value}, fact is in {fact.statement.value}"
-            from .repl import _apply_manual_mapping
-
-            self._set(_apply_manual_mapping(r, fact.fact_id, concept.name, review_id))
-            return f"mapped '{fact.original_name}' -> {concept.name}; review item {review_id} resolved"
-
-        @lc_tool
         def export_result(path: str = "out/report.json") -> str:
             """Write the current ReaderResult JSON. Only call after the user confirms."""
             from .export.json_export import write_result
@@ -265,7 +253,6 @@ class ChatAgent:
             get_fact,
             list_issues,
             list_review_items,
-            resolve_mapping,
             export_result,
         ]
 

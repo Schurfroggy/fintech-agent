@@ -32,7 +32,9 @@ finreader> statements
 finreader> show cf
 finreader> fact net_cash_operating
 finreader> 经营现金流是多少？      # 需 DEEPSEEK_API_KEY
-finreader> read NVDA              # 让 agent 换一份
+finreader> read NVDA              # 换一份（默认美股）
+finreader> read cn:300750 年报.pdf  # 中国市场，带本地 PDF
+finreader> read jp:7203 edinet.zip  # 日本市场，带 EDINET 包
 
 # 5. 测试
 pytest -q

@@ -19,7 +19,7 @@ from .config import Settings
 from .export.json_export import load_result, write_result
 from .graph.builder import build_deps, run_reader
 from .graph.state import GraphDeps, RunOptions
-from .models import MappingMethod, ReaderResult, StatementType, ValueStatus
+from .models import ReaderResult, StatementType, ValueStatus
 
 BANNER = (
     "finreader shell — [bold]read AAPL[/bold] to fetch a 10-K, [bold]open x.json[/bold] "
@@ -101,7 +101,7 @@ class ReaderShell:
         table.add_column("command")
         table.add_column("what it does")
         for cmd, desc in [
-            ("read <ticker>", "fetch a US 10-K via FinReporting and load it"),
+            ("read <code> [us|cn|jp] [path]", "fetch a filing via FinReporting and load it"),
             ("open <result.json>", "load a previously exported ReaderResult"),
             ("statements", "list the three statements"),
             ("show <bs|is|cf>", "print one statement"),
@@ -119,13 +119,32 @@ class ReaderShell:
 
     def cmd_read(self, args: list[str]) -> bool:
         if not args:
-            self.console.print("[yellow]usage:[/] read <ticker>")
+            self.console.print("[yellow]usage:[/] read <code> [us|cn|jp] [local path]")
             return True
-        symbol = args[0].upper()
-        state = run_reader(symbol, options=RunOptions(symbol=symbol), settings=self.settings)
+
+        symbol = args[0]
+        rest = list(args[1:])
+        market = "us"
+        if ":" in symbol:
+            maybe_market, maybe_symbol = symbol.split(":", 1)
+            if maybe_market.lower() in {"us", "cn", "jp"}:
+                market, symbol = maybe_market.lower(), maybe_symbol
+        elif rest and rest[0].lower() in {"us", "cn", "jp"}:
+            market = rest.pop(0).lower()
+
+        local = rest[0] if rest else None
+        if market == "us":
+            symbol = symbol.upper()
+        options = RunOptions(
+            market=market,  # type: ignore[arg-type]
+            symbol=symbol,
+            pdf=local if market == "cn" and local else None,
+            xbrl_zip=local if market == "jp" and local else None,
+        )
+        state = run_reader(symbol, options=options, settings=self.settings)
         result = state.get("result")
         if result is None:
-            self.console.print(f"[red]could not read {symbol}[/]")
+            self.console.print(f"[red]could not read {symbol} ({market})[/]")
             return True
         self.state.result = result
         self.state.path = None
@@ -317,25 +336,6 @@ class ReaderShell:
 
     def _set_result(self, result: ReaderResult) -> None:
         self.state.result = result
-
-
-def _apply_manual_mapping(result: ReaderResult, fact_id: str, canonical: str, review_id: str) -> ReaderResult:
-    statements = []
-    for st in result.report.statements:
-        new_facts = [
-            f.model_copy(update={"canonical_name": canonical, "mapping_method": MappingMethod.MANUAL})
-            if f.fact_id == fact_id
-            else f
-            for f in st.facts
-        ]
-        statements.append(st.model_copy(update={"facts": new_facts}))
-    review = [
-        r.model_copy(update={"status": "resolved", "resolution": canonical}) if r.review_id == review_id else r
-        for r in result.review_queue
-    ]
-    return result.model_copy(
-        update={"report": result.report.model_copy(update={"statements": statements}), "review_queue": review}
-    )
 
 
 __all__ = ["ReaderShell", "ShellState"]

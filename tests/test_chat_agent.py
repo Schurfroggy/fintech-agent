@@ -61,20 +61,31 @@ def test_find_and_get_fact_tools() -> None:
     assert "evidence" in detail and "canonical=total_assets" in detail
 
 
-def test_resolve_mapping_requires_confirmation() -> None:
-    _, tools, holder = make_agent()
-    refused = tools["resolve_mapping"].invoke(
-        {"review_id": "R0002", "canonical_name": "deferred_revenue", "confirmed": False}
-    )
-    assert "not applied" in refused
-    assert any(f.fact_id == "F-007" and f.canonical_name is None for f in holder.result.report.all_facts)
+def test_read_tool_passes_market_and_local_path(monkeypatch) -> None:
+    import finreader.graph.builder as builder
 
-    applied = tools["resolve_mapping"].invoke(
-        {"review_id": "R0002", "canonical_name": "deferred_revenue", "confirmed": True}
+    captured = {}
+    holder = Holder(None)
+    from finreader.export.json_export import load_result
+
+    def fake_run_reader(symbol, *, options=None, settings=None, **kw):  # noqa: ANN001
+        captured["symbol"] = symbol
+        captured["market"] = options.market
+        captured["pdf"] = options.pdf
+        return {"result": load_result(MOCK)}
+
+    monkeypatch.setattr(builder, "run_reader", fake_run_reader)
+    settings = Settings(use_llm="off", _env_file=None)
+    agent = ChatAgent(
+        settings,
+        lambda: holder.result,
+        lambda r: setattr(holder, "result", r),
+        model=FakeToolModel(responses=[AIMessage(content="ok")]),
     )
-    assert "resolved" in applied
-    fact = next(f for f in holder.result.report.all_facts if f.fact_id == "F-007")
-    assert fact.canonical_name == "deferred_revenue"
+    tool = {t.name: t for t in agent.build_tools()}["read_sec_filing"]
+    out = tool.invoke({"symbol": "300750", "market": "cn", "local_path": "/tmp/a.pdf"})
+    assert captured == {"symbol": "300750", "market": "cn", "pdf": "/tmp/a.pdf"}
+    assert "loaded" in out
 
 
 def test_conversation_runs_tool_then_answers() -> None:

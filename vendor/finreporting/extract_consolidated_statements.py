@@ -1094,7 +1094,11 @@ def trim_parent_company_pages(
                     continue
                 for page_no in range(start + 1, min(end, n_pages, start + max_scan) + 1):
                     text = pdf.pages[page_no - 1].extract_text() or ""
-                    if marker in text:
+                    head = [ln.strip() for ln in text.splitlines()[:5] if ln.strip()]
+                    # Only treat the marker as a section start when it is a heading
+                    # near the top of the page; a mere cross-reference at the bottom
+                    # must not truncate the consolidated table.
+                    if any(marker in ln for ln in head):
                         page_ranges[name] = (start, page_no - 1)
                         print(f"[INFO] Trimmed {name} at parent-company page {page_no}")
                         break
