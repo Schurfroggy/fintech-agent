@@ -1,10 +1,10 @@
-"""Adapter: run the vendored FinReporting US extractor and normalise its output.
+"""Adapter: vendored FinReporting extractors (US / CN / JP) -> our fact model.
 
-FinReporting owns the SEC/XBRL extraction and candidate ranking. We only:
-  1. invoke it as a subprocess (keeps upstream byte-identical),
-  2. map its canonical field names onto our canonical concepts,
+FinReporting owns extraction. We only:
+  1. invoke the market script as a subprocess (upstream stays byte-identical),
+  2. map its canonical field names onto our concepts,
   3. rebuild ``FinancialFact`` objects with evidence, so everything downstream
-     (agent loop, validation, chat, JSON contract, Auditor) works unchanged.
+     (validation, export, agent, chat) works unchanged.
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -37,10 +38,10 @@ from ..models import (
 )
 
 VENDOR = Path(__file__).resolve().parents[3] / "vendor" / "finreporting"
+SEC_UA = "finreader-research/0.1 (research@example.com)"
 
-#: FinReporting US field -> our canonical concept.
+#: FinReporting canonical field -> our canonical concept (shared by US/CN/JP).
 FIELD_MAP: dict[str, str] = {
-    # income statement
     "total_revenue": "revenue",
     "cost_of_revenue": "cost_of_revenue",
     "gross_profit": "gross_profit",
@@ -54,7 +55,6 @@ FIELD_MAP: dict[str, str] = {
     "net_income_per_share_diluted": "earnings_per_share_diluted",
     "shares_outstanding_basic": "weighted_average_shares_basic",
     "shares_outstanding_diluted": "weighted_average_shares_diluted",
-    # balance sheet
     "total_assets": "total_assets",
     "cash_and_cash_equivalents": "cash_and_cash_equivalents",
     "marketable_securities_current": "short_term_investments",
@@ -81,7 +81,6 @@ FIELD_MAP: dict[str, str] = {
     "retained_earnings": "retained_earnings",
     "noncontrolling_interests": "noncontrolling_interests",
     "total_liabilities_and_shareholders_equity": "total_liabilities_and_equity",
-    # cash flow (net_income reappears; handled per statement)
     "net_cash_operating": "net_cash_from_operating_activities",
     "net_cash_investing": "net_cash_from_investing_activities",
     "net_cash_financing": "net_cash_from_financing_activities",
@@ -89,27 +88,61 @@ FIELD_MAP: dict[str, str] = {
     "net_change_in_cash": "net_change_in_cash",
     "cash_beginning_of_period": "cash_beginning_of_period",
     "cash_end_of_period": "cash_end_of_period",
-}
-
-SHEET_STATEMENT = {
-    "US_FIN_IS": StatementType.INCOME_STATEMENT,
-    "US_FIN_BS": StatementType.BALANCE_SHEET,
-    "US_FIN_CF": StatementType.CASH_FLOW_STATEMENT,
+    # CN-only line items that have an unambiguous counterpart
+    "rnd_expense": "research_and_development_expense",
 }
 
 PER_SHARE = {"net_income_per_share_basic", "net_income_per_share_diluted"}
 SHARES = {"shares_outstanding_basic", "shares_outstanding_diluted"}
 
 
+@dataclass(frozen=True)
+class MarketSpec:
+    name: str
+    script: str
+    sheets: dict[StatementType, str]
+    currency: str | None
+
+
+MARKETS: dict[str, MarketSpec] = {
+    "us": MarketSpec(
+        "us",
+        "US/export_three_statements_excel.py",
+        {
+            StatementType.INCOME_STATEMENT: "US_FIN_IS",
+            StatementType.BALANCE_SHEET: "US_FIN_BS",
+            StatementType.CASH_FLOW_STATEMENT: "US_FIN_CF",
+        },
+        None,
+    ),
+    "cn": MarketSpec(
+        "cn",
+        "CN/export_three_statements_excel_cn.py",
+        {
+            StatementType.INCOME_STATEMENT: "CN_FIN_IS",
+            StatementType.BALANCE_SHEET: "CN_FIN_BS",
+            StatementType.CASH_FLOW_STATEMENT: "CN_FIN_CF",
+        },
+        "CNY",
+    ),
+    "jp": MarketSpec(
+        "jp",
+        "JP/export_three_statements_excel_jp.py",
+        {
+            StatementType.INCOME_STATEMENT: "JP_FIN_IS",
+            StatementType.BALANCE_SHEET: "JP_FIN_BS",
+            StatementType.CASH_FLOW_STATEMENT: "JP_FIN_CF",
+        },
+        "JPY",
+    ),
+}
+
+
 class FinReportingError(RuntimeError):
     pass
 
 
-SEC_UA = "finreader-research/0.1 (research@example.com)"
-
-
 def resolve_cik(symbol: str) -> str:
-    """Ticker -> zero-padded CIK using SEC's public mapping file."""
     import urllib.request
 
     req = urllib.request.Request(
@@ -124,14 +157,39 @@ def resolve_cik(symbol: str) -> str:
     raise FinReportingError(f"unknown ticker: {symbol}")
 
 
-def run_us_extraction(symbol: str, cik: str, workdir: Path, *, timeout: int = 240) -> Path:
-    """Invoke the vendored extractor; returns the generated xlsx path."""
-    script = VENDOR / "US" / "export_three_statements_excel.py"
+def run_extraction(
+    market: str,
+    *,
+    symbol: str,
+    workdir: Path,
+    cik: str | None = None,
+    pdf: str | None = None,
+    xbrl_zip: str | None = None,
+    timeout: int = 600,
+) -> Path:
+    """Invoke the vendored market script; returns the generated workbook."""
+    spec = MARKETS.get(market)
+    if spec is None:
+        raise FinReportingError(f"unknown market: {market}")
+    script = VENDOR / spec.script
     if not script.exists():
         raise FinReportingError(f"vendored script missing: {script}")
+
     workdir.mkdir(parents=True, exist_ok=True)
-    out = (workdir / f"{symbol.upper()}_3statements.xlsx").resolve()
-    cmd = [sys.executable, str(script), "--symbol", symbol.upper(), "--cik", cik, "--out", str(out)]
+    out = (workdir / f"{market}_{symbol}_3statements.xlsx").resolve()
+    cmd = [sys.executable, str(script)]
+
+    if market == "us":
+        cmd += ["--symbol", symbol.upper(), "--cik", cik or resolve_cik(symbol), "--out", str(out)]
+    elif market == "cn":
+        cmd += ["--symbol", symbol, "--out", str(out), "--schema-file", str(VENDOR / "schemas" / "CN_Schemas.xlsx")]
+        if pdf:
+            cmd += ["--pdf", str(Path(pdf).resolve())]
+    else:
+        cmd += ["--symbol", symbol, "--out", str(out)]
+        if xbrl_zip:
+            cmd += ["--xbrl-zip", str(Path(xbrl_zip).resolve())]
+
     proc = subprocess.run(
         cmd,
         cwd=str(VENDOR),
@@ -142,19 +200,18 @@ def run_us_extraction(symbol: str, cik: str, workdir: Path, *, timeout: int = 24
     )
     if proc.returncode != 0 or not out.exists():
         raise FinReportingError(
-            "FinReporting US extractor failed\n"
-            f"cmd: {' '.join(cmd)}\nstdout:\n{proc.stdout[-2000:]}\nstderr:\n{proc.stderr[-2000:]}"
+            f"FinReporting {market} extractor failed\n"
+            f"cmd: {' '.join(cmd)}\nstdout:\n{proc.stdout[-2000:]}\nstderr:\n{proc.stderr[-3000:]}"
         )
     return out
 
 
 def _candidates(xlsx: Path) -> dict[tuple[str, str], dict]:
-    """Top-ranked candidate fact per (statement, field) from the provenance sheet."""
     import pandas as pd
 
     try:
         df = pd.read_excel(xlsx, sheet_name="RAW_US_FIELD_CANDIDATES")
-    except Exception:  # noqa: BLE001 - sheet is optional
+    except Exception:  # noqa: BLE001 - only the US workbook carries it
         return {}
     best: dict[tuple[str, str], dict] = {}
     for row in df.to_dict("records"):
@@ -168,25 +225,33 @@ def _candidates(xlsx: Path) -> dict[tuple[str, str], dict]:
 def _period(statement: StatementType, fy_end: date) -> tuple[PeriodType, date | None]:
     if statement is StatementType.BALANCE_SHEET:
         return PeriodType.INSTANT, None
-    start = date(fy_end.year - 1, fy_end.month, fy_end.day) + timedelta(days=1)
-    return PeriodType.DURATION, start
+    return PeriodType.DURATION, date(fy_end.year - 1, fy_end.month, fy_end.day) + timedelta(days=1)
+
+
+def _statement_tag(statement: StatementType) -> str:
+    return {
+        StatementType.INCOME_STATEMENT: "IS",
+        StatementType.BALANCE_SHEET: "BS",
+        StatementType.CASH_FLOW_STATEMENT: "CF",
+    }[statement]
 
 
 def to_facts(
     xlsx: Path,
     *,
+    market: str = "us",
     source_name: str,
 ) -> tuple[list[FinancialFact], list[ExtractionIssue], DocumentMeta]:
-    """Convert a FinReporting workbook into our fact model."""
     import pandas as pd
 
+    spec = MARKETS[market]
     issues: list[ExtractionIssue] = []
     facts: list[FinancialFact] = []
-    cands = _candidates(xlsx)
+    cands = _candidates(xlsx) if market == "us" else {}
     book = pd.ExcelFile(xlsx)
 
     meta_row: dict = {}
-    for sheet in SHEET_STATEMENT:
+    for sheet in spec.sheets.values():
         if sheet in book.sheet_names:
             meta_row = pd.read_excel(book, sheet_name=sheet).to_dict("records")[0]
             break
@@ -194,48 +259,63 @@ def to_facts(
     fy_end = pd.Timestamp(fy_end_raw).date() if fy_end_raw is not None and not pd.isna(fy_end_raw) else None
     if fy_end is None:
         raise FinReportingError("workbook has no fiscal_year_end_date")
-    currency = meta_row.get("currency") or "USD"
-    company = meta_row.get("symbol")
+    currency = meta_row.get("currency") or spec.currency or "USD"
 
-    for sheet, statement in SHEET_STATEMENT.items():
+    def add_issue(severity: Severity, category: IssueCategory, code: str, message: str, statement: StatementType) -> None:
+        issues.append(
+            ExtractionIssue(
+                issue_id=f"I{len(issues) + 1:04d}",
+                stage="extract",
+                severity=severity,
+                category=category,
+                code=code,
+                message=message,
+                statement=statement,
+            )
+        )
+
+    for statement, sheet in spec.sheets.items():
         if sheet not in book.sheet_names:
-            issues.append(
-                ExtractionIssue(
-                    issue_id=f"I{len(issues) + 1:04d}",
-                    stage="extract",
-                    severity=Severity.ERROR,
-                    category=IssueCategory.STATEMENT_MISSING,
-                    code="FINREPORTING_SHEET_MISSING",
-                    message=f"{sheet} missing from FinReporting workbook",
-                    statement=statement,
-                )
+            add_issue(
+                Severity.ERROR,
+                IssueCategory.STATEMENT_MISSING,
+                "FINREPORTING_SHEET_MISSING",
+                f"{sheet} missing from FinReporting workbook",
+                statement,
             )
             continue
         df = pd.read_excel(book, sheet_name=sheet)
         for row in df.to_dict("records"):
             period_type, period_start = _period(statement, fy_end)
+            # upstream diagnostics are surfaced, not judged
+            if row.get("anomaly_flag"):
+                add_issue(
+                    Severity.WARNING,
+                    IssueCategory.UPSTREAM_ANOMALY,
+                    "FINREPORTING_ANOMALY",
+                    f"{statement.value}: upstream anomaly {row.get('anomaly_type')} "
+                    f"(score={row.get('anomaly_score')}): {str(row.get('anomaly_detail'))[:160]}",
+                    statement,
+                )
             for field, raw_value in row.items():
-                if field not in FIELD_MAP:
+                canonical = FIELD_MAP.get(field)
+                if canonical is None:
                     continue
                 if raw_value is None or (isinstance(raw_value, float) and pd.isna(raw_value)):
                     continue
                 try:
                     value = Decimal(str(raw_value))
                 except Exception:  # noqa: BLE001
-                    issues.append(
-                        ExtractionIssue(
-                            issue_id=f"I{len(issues) + 1:04d}",
-                            stage="extract",
-                            severity=Severity.WARNING,
-                            category=IssueCategory.NUMERIC_CONVERSION,
-                            code="FINREPORTING_BAD_NUMBER",
-                            message=f"{statement.value}.{field}: {raw_value!r}",
-                            statement=statement,
-                        )
+                    add_issue(
+                        Severity.WARNING,
+                        IssueCategory.NUMERIC_CONVERSION,
+                        "FINREPORTING_BAD_NUMBER",
+                        f"{statement.value}.{field}: {raw_value!r}",
+                        statement,
                     )
                     continue
                 unit = "per_share" if field in PER_SHARE else ("shares" if field in SHARES else "currency")
-                cand = cands.get(("IS" if statement is StatementType.INCOME_STATEMENT else "BS" if statement is StatementType.BALANCE_SHEET else "CF", field), {})
+                cand = cands.get((_statement_tag(statement), field), {})
                 tag = str(cand.get("tag") or field)
                 ctx = str(cand.get("context_ref") or "")
                 loc = SourceLocation(
@@ -243,30 +323,32 @@ def to_facts(
                     page=None,
                     section_heading=f"{statement.value} (FinReporting {sheet})",
                 )
-                xbrl = XbrlFactDetail(
-                    concept=tag,
-                    context_ref=ctx or None,
-                    unit_ref=str(cand.get("unit_ref") or "") or None,
-                    decimals=int(cand["decimals"]) if cand.get("decimals") is not None and not pd.isna(cand.get("decimals")) else None,
-                    value_text=str(value),
-                    period_start=period_start,
-                    period_end=fy_end,
-                    is_inline=False,
-                    source_document=source_name,
-                )
-                ev = Evidence(
-                    evidence_id=f"E-{statement.value[:2]}-{field}",
+                evidence = Evidence(
+                    evidence_id=f"E-{_statement_tag(statement)}-{field}",
                     location=loc,
                     original_text=f"{tag} = {value} ({ctx or 'no context'})",
-                    parser="finreporting.US.export_three_statements_excel",
+                    parser=f"finreporting.{market}.workbook",
                     extraction_method=ExtractionMethod.XBRL_FACT,
-                    xbrl=xbrl,
+                    xbrl=XbrlFactDetail(
+                        concept=tag,
+                        context_ref=ctx or None,
+                        unit_ref=str(cand.get("unit_ref") or "") or None,
+                        decimals=(
+                            int(cand["decimals"])
+                            if cand.get("decimals") is not None and not pd.isna(cand.get("decimals"))
+                            else None
+                        ),
+                        value_text=str(value),
+                        period_start=period_start,
+                        period_end=fy_end,
+                        source_document=source_name,
+                    ),
                 )
                 facts.append(
                     FinancialFact(
-                        fact_id=f"FR-{statement.value[:2]}-{field}",
+                        fact_id=f"FR-{_statement_tag(statement)}-{field}",
                         statement=statement,
-                        canonical_name=FIELD_MAP[field],
+                        canonical_name=canonical,
                         original_name=field,
                         value=value,
                         raw_value=value,
@@ -283,12 +365,12 @@ def to_facts(
                         is_comparative=False,
                         consolidation_scope=ConsolidationScope.CONSOLIDATED,
                         source=loc,
-                        evidence=[ev],
+                        evidence=[evidence],
                         extraction_method=ExtractionMethod.XBRL_FACT,
                         mapping_method=MappingMethod.XBRL_CONCEPT,
                         mapping_confidence=0.95,
                         confidence=0.95,
-                        notes="extracted by FinReporting US module",
+                        notes=f"extracted by FinReporting ({market.upper()})",
                     )
                 )
 
@@ -297,22 +379,24 @@ def to_facts(
         format=DocumentFormat.FINREPORTING,
         file_size_bytes=xlsx.stat().st_size,
         sha256=hashlib.sha256(xlsx.read_bytes()).hexdigest(),
-        company_name=str(company) if company else None,
-        company_name_source="finreporting:symbol",
+        company_name=str(meta_row.get("symbol") or "") or None,
+        company_name_source=f"finreporting:{market}",
         period_end=fy_end,
         fiscal_year=fy_end.year,
         fiscal_period=f"FY{fy_end.year}",
         currency_hint=currency,
         scale_hint=1,
-        form_type=str(meta_row.get("form_type") or "10-K"),
+        form_type=str(meta_row.get("form_type") or "annual report"),
     )
     return facts, issues, doc
 
 
 __all__ = [
     "FIELD_MAP",
+    "MARKETS",
     "FinReportingError",
+    "MarketSpec",
     "resolve_cik",
-    "run_us_extraction",
+    "run_extraction",
     "to_facts",
 ]

@@ -6,7 +6,7 @@ FinReporting owns extraction, so the graph is: load -> validate -> export.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TypedDict
+from typing import Literal, TypedDict
 
 from pydantic import ConfigDict, Field
 
@@ -18,8 +18,11 @@ from ..models import DocumentMeta, ExtractionIssue, FinancialFact, NodeLog, Read
 class RunOptions(StrictModel):
     model_config = ConfigDict(extra="forbid")
 
+    market: Literal["us", "cn", "jp"] = "us"
     symbol: str | None = None
     cik: str | None = None
+    pdf: str | None = None
+    xbrl_zip: str | None = None
     output_path: str | None = None
 
 

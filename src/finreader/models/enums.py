@@ -105,6 +105,7 @@ class IssueCategory(StrEnum):
     MAPPING_LOW_CONFIDENCE = "mapping_low_confidence"
     COVERAGE_LOW = "coverage_low"
     SCHEMA_VIOLATION = "schema_violation"
+    UPSTREAM_ANOMALY = "upstream_anomaly"
     XBRL_CONTEXT_ERROR = "xbrl_context_error"
     XBRL_UNIT_ERROR = "xbrl_unit_error"
 

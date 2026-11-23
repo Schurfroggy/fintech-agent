@@ -12,6 +12,16 @@ finreader edgar AAPL --out out/aapl.json
 finreader validate out/aapl.json
 finreader inspect out/aapl.json
 
+# 2b. 其他市场（可选依赖）
+uv pip install -e ".[cn]"     # 中文 PDF：pdfplumber + camelot
+finreader cn 300750 --pdf ~/Downloads/300750_2024.pdf --out out/cn.json
+
+uv pip install -e ".[jp]"     # 日本 EDINET：playwright
+finreader jp 7203 --xbrl-zip ~/Downloads/edinet_7203.zip --out out/jp.json
+
+# 2c. 批量
+finreader edgar AAPL,KO,MSFT --out out/batch.json
+
 # 3. 一条命令的演示
 ./scripts/demo.sh KO
 

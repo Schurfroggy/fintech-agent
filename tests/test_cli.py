@@ -24,8 +24,7 @@ def test_schema_command(tmp_path) -> None:
 def test_edgar_validate_inspect_roundtrip(monkeypatch, tmp_path) -> None:
     import finreader.adapters.finreporting as fr
 
-    monkeypatch.setattr(fr, "resolve_cik", lambda symbol: "0000320193")
-    monkeypatch.setattr(fr, "run_us_extraction", lambda symbol, cik, workdir, **kw: FIXTURE)
+    monkeypatch.setattr(fr, "run_extraction", lambda market, **kw: FIXTURE)
 
     out = tmp_path / "aapl.json"
     assert main(["edgar", "AAPL", "--out", str(out)]) == 0

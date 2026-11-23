@@ -16,6 +16,8 @@ symbol ──▶ FinReporting US extractor (vendor) ──▶ xlsx(3 表 + 候�
 
 ## LangGraph 节点
 
+市场路由：`RunOptions.market ∈ {us, cn, jp}` 决定调用哪个 vendored 脚本，其余流程共用。
+
 | 节点 | 输入 | 输出 | 失败行为 |
 |---|---|---|---|
 | `load_finreporting` | `options.symbol/cik` | `document`, `facts`, `issues` | 抽取失败 → `status=failed`，仍导出可审计 JSON |

@@ -85,8 +85,7 @@ def test_extraction_runs_through_the_graph(monkeypatch) -> None:
     from finreader.graph import RunOptions, run_reader
     from finreader.models import RunStatus
 
-    monkeypatch.setattr(fr, "resolve_cik", lambda symbol: "0000320193")
-    monkeypatch.setattr(fr, "run_us_extraction", lambda symbol, cik, workdir, **kw: FIXTURE)
+    monkeypatch.setattr(fr, "run_extraction", lambda market, **kw: FIXTURE)
 
     state = run_reader(
         "AAPL",
@@ -100,3 +99,57 @@ def test_extraction_runs_through_the_graph(monkeypatch) -> None:
     assert nodes == ["load_finreporting", "validate", "export_result"]
     assert result.report.document.format.value == "finreporting"
     assert result.metrics.coverage["balance_sheet"] == 1.0
+
+
+def _market_workbook(path, market: str, *, currency: str, anomaly: int = 0) -> Path:
+    """Minimal CN/JP workbook shaped like FinReporting's output."""
+    import pandas as pd
+
+    common = {
+        "symbol": "TEST",
+        "fiscal_year_end_date": "2025-12-31",
+        "filing_date": "2026-03-01",
+        "form_type": "annual report",
+        "currency": currency,
+        "anomaly_flag": anomaly,
+        "anomaly_type": "imbalance" if anomaly else None,
+        "anomaly_score": 0.9 if anomaly else None,
+        "anomaly_detail": "assets != liabilities + equity" if anomaly else None,
+    }
+    is_row = {**common, "total_revenue": 1000.0, "cost_of_revenue": 600.0, "net_income": 120.0}
+    bs_row = {**common, "total_assets": 5000.0, "total_liabilities": 3000.0, "total_shareholders_equity": 2000.0}
+    cf_row = {**common, "net_cash_operating": 400.0, "net_cash_investing": -150.0, "net_cash_financing": -100.0}
+    prefix = {"cn": "CN", "jp": "JP"}[market]
+    with pd.ExcelWriter(path, engine="openpyxl") as writer:
+        pd.DataFrame([is_row]).to_excel(writer, index=False, sheet_name=f"{prefix}_FIN_IS")
+        pd.DataFrame([bs_row]).to_excel(writer, index=False, sheet_name=f"{prefix}_FIN_BS")
+        pd.DataFrame([cf_row]).to_excel(writer, index=False, sheet_name=f"{prefix}_FIN_CF")
+    return path
+
+
+def test_cn_workbook_converts(tmp_path) -> None:
+    from decimal import Decimal
+
+    from finreader.adapters.finreporting import to_facts
+
+    path = _market_workbook(tmp_path / "cn.xlsx", "cn", currency="CNY")
+    facts, issues, doc = to_facts(path, market="cn", source_name="CN test")
+    assert doc.currency_hint == "CNY"
+    assert {f.statement for f in facts} == {
+        StatementType.BALANCE_SHEET,
+        StatementType.INCOME_STATEMENT,
+        StatementType.CASH_FLOW_STATEMENT,
+    }
+    revenue = next(f for f in facts if f.canonical_name == "revenue")
+    assert revenue.value == Decimal("1000.0")
+    assert issues == []
+
+
+def test_jp_workbook_converts_and_surfaces_anomaly(tmp_path) -> None:
+    from finreader.adapters.finreporting import to_facts
+
+    path = _market_workbook(tmp_path / "jp.xlsx", "jp", currency="JPY", anomaly=1)
+    facts, issues, doc = to_facts(path, market="jp", source_name="JP test")
+    assert doc.currency_hint == "JPY"
+    assert facts
+    assert any(i.code == "FINREPORTING_ANOMALY" for i in issues)

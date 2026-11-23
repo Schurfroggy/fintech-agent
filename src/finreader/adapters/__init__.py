@@ -1,5 +1,5 @@
-"""Adapters to third-party extractors (vendored FinReporting)."""
+"""Adapters to the vendored FinReporting extractors."""
 
-from .finreporting import FinReportingError, run_us_extraction, to_facts
+from .finreporting import FinReportingError, run_extraction, to_facts
 
-__all__ = ["FinReportingError", "run_us_extraction", "to_facts"]
+__all__ = ["FinReportingError", "run_extraction", "to_facts"]

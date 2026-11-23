@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
-from ..adapters.finreporting import FinReportingError, resolve_cik, run_us_extraction, to_facts
+from ..adapters.finreporting import FinReportingError, run_extraction, to_facts
 from ..export.result_builder import build_result
 from ..models import (
     ExtractionIssue,
@@ -32,6 +32,7 @@ class ReaderNodes:
         options = state.get("options") or RunOptions()
         issues = self._issues(state)
         symbol = (options.symbol or "").upper()
+        market = options.market
         if not symbol:
             return {
                 "stage": Stage.FAILED.value,
@@ -39,9 +40,17 @@ class ReaderNodes:
                 "error": "missing ticker symbol",
             }
         try:
-            cik = options.cik or resolve_cik(symbol)
-            xlsx = run_us_extraction(symbol, cik, Path("out/finreporting"))
-            facts, fr_issues, document = to_facts(xlsx, source_name=f"{symbol} 10-K (FinReporting)")
+            xlsx = run_extraction(
+                market,
+                symbol=symbol,
+                cik=options.cik,
+                pdf=options.pdf,
+                xbrl_zip=options.xbrl_zip,
+                workdir=Path("out/finreporting"),
+            )
+            facts, fr_issues, document = to_facts(
+                xlsx, market=market, source_name=f"{symbol} ({market.upper()} FinReporting)"
+            )
         except FinReportingError as exc:
             issues.append(
                 ExtractionIssue(

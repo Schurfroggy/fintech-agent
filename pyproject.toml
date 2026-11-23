@@ -37,6 +37,15 @@ dev = [
 sqlite = [
     "langgraph-checkpoint-sqlite>=3.0",
 ]
+# FinReporting CN module (Chinese PDF annual reports)
+cn = [
+    "pdfplumber>=0.11",
+    "camelot-py[cv]>=1.0",
+]
+# FinReporting JP module (EDINET download mode needs a browser engine)
+jp = [
+    "playwright>=1.40",
+]
 # Only needed when you actually run Arelle-based XBRL parsing (not required by the MVP).
 arelle = ["arelle-release>=2.30"]
 

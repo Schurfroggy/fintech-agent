@@ -36,14 +36,27 @@ def _print_summary(result: ReaderResult) -> None:
             console.print(f"  [{issue.severity.value}] {issue.code}: {issue.message[:110]}")
 
 
-def cmd_edgar(args: argparse.Namespace) -> int:
+def _extract(market: str, args: argparse.Namespace) -> int:
+    symbols = [s.strip() for s in str(args.symbol).split(",") if s.strip()]
+    if len(symbols) > 1:
+        rc = 0
+        for symbol in symbols:
+            sub = argparse.Namespace(**vars(args))
+            sub.symbol = symbol
+            sub.out = str(Path(args.out).with_name(f"{symbol.upper()}.json")) if args.out else None
+            rc = max(rc, _extract(market, sub))
+        return rc
+
     settings = Settings()
-    symbol = args.symbol.upper()
+    symbol = args.symbol.upper() if market == "us" else args.symbol
     state = run_reader(
         symbol,
         options=RunOptions(
+            market=market,
             symbol=symbol,
-            cik=args.cik,
+            cik=getattr(args, "cik", None),
+            pdf=getattr(args, "pdf", None),
+            xbrl_zip=getattr(args, "xbrl_zip", None),
             output_path=str(args.out) if args.out else None,
         ),
         settings=settings,
@@ -56,6 +69,18 @@ def cmd_edgar(args: argparse.Namespace) -> int:
         console.print(f"[dim]wrote {args.out}[/]")
     _print_summary(result)
     return 0 if result.status in {RunStatus.SUCCESS, RunStatus.PARTIAL} else 1
+
+
+def cmd_edgar(args: argparse.Namespace) -> int:
+    return _extract("us", args)
+
+
+def cmd_cn(args: argparse.Namespace) -> int:
+    return _extract("cn", args)
+
+
+def cmd_jp(args: argparse.Namespace) -> int:
+    return _extract("jp", args)
 
 
 def cmd_chat(args: argparse.Namespace) -> int:
@@ -97,11 +122,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="store_true", help="print version and exit")
     sub = parser.add_subparsers(dest="command")
 
-    edgar = sub.add_parser("edgar", help="extract a US 10-K with the vendored FinReporting module")
+    edgar = sub.add_parser("edgar", help="extract a US 10-K (FinReporting US module)")
     edgar.add_argument("symbol", help="ticker, e.g. AAPL")
     edgar.add_argument("--cik", default=None)
     edgar.add_argument("--out", "-o", default=None, help="write ReaderResult JSON")
     edgar.set_defaults(func=cmd_edgar)
+
+    cn = sub.add_parser("cn", help="extract a CN annual report (FinReporting CN module)")
+    cn.add_argument("symbol", help="A-share code, e.g. 300750")
+    cn.add_argument("--pdf", default=None, help="local annual report PDF (skip CNINFO download)")
+    cn.add_argument("--out", "-o", default=None)
+    cn.set_defaults(func=cmd_cn)
+
+    jp = sub.add_parser("jp", help="extract a JP annual report (FinReporting JP module)")
+    jp.add_argument("symbol", help="security code, e.g. 7203")
+    jp.add_argument("--xbrl-zip", default=None, help="local EDINET zip / xbrl file")
+    jp.add_argument("--out", "-o", default=None)
+    jp.set_defaults(func=cmd_jp)
 
     chat = sub.add_parser("chat", help="interactive terminal session")
     chat.add_argument("target", nargs="?", help="ticker or a ReaderResult JSON")
