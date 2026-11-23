@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "finreader"
+version = "0.1.0"
+description = "Financial Report Reader Agent (LangGraph) — deterministic-first extraction of the three primary statements from PDF/XBRL filings."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "langgraph>=0.2.60",
+    "langchain>=1.5",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.4",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "requests>=2.31",
+    "rapidfuzz>=3.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "jsonschema>=4.22",
+    # PyMuPDF is AGPL-3.0: used only to author/synthesise test fixtures, never in
+    # the runtime pipeline (which uses MIT-licensed pdfplumber).
+    "pymupdf>=1.24",
+]
+sqlite = [
+    "langgraph-checkpoint-sqlite>=3.0",
+]
+# FinReporting CN module (Chinese PDF annual reports)
+cn = [
+    "pdfplumber>=0.11",
+    "camelot-py[cv]>=1.0",
+]
+# FinReporting JP module (EDINET download mode needs a browser engine)
+jp = [
+    "playwright>=1.40",
+]
+# Only needed when you actually run Arelle-based XBRL parsing (not required by the MVP).
+arelle = ["arelle-release>=2.30"]
+
+[project.scripts]
+finreader = "finreader.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finreader"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

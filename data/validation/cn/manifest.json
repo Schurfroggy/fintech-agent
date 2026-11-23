@@ -1,0 +1,40 @@
+[
+  {
+    "code": "300750",
+    "org_id": "GD165627",
+    "title": "2025年年度报告",
+    "date": "2026-03-10",
+    "adjunct": "finalpage/2026-03-10/1225002214.PDF",
+    "file": "300750_2025.pdf",
+    "url": "http://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+    "bytes": 2043710,
+    "sha256": "c15272977147dee7e6935a38ea0e4fd6855370aabb106f54cfe20f7cf6048ec9"
+  },
+  {
+    "code": "600519",
+    "org_id": "gssh0600519",
+    "title": "贵州茅台2025年年度报告",
+    "date": "2026-04-17",
+    "adjunct": "finalpage/2026-04-17/1225114741.PDF",
+    "file": "600519_2025.pdf",
+    "sha256": "474905deeaf0f875fc0a1b097a626c0c7852c427faadc5d7fc7816cbf45ea288"
+  },
+  {
+    "code": "002415",
+    "org_id": "9900012688",
+    "title": "2025年年度报告",
+    "date": "2026-04-18",
+    "adjunct": "finalpage/2026-04-18/1225123062.PDF",
+    "file": "002415_2025.pdf",
+    "sha256": "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2"
+  },
+  {
+    "code": "601318",
+    "org_id": "9900002221",
+    "title": "中国平安2025年年度报告",
+    "date": "2026-03-27",
+    "adjunct": "finalpage/2026-03-27/1225038263.PDF",
+    "file": "601318_2025.pdf",
+    "sha256": "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a"
+  }
+]

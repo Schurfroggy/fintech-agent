@@ -1,0 +1,86 @@
+"""Public schema exports.
+
+Everything under ``finreader.models`` is part of the Reader/Auditor contract.
+``finreader.__init__`` should stay import-light; heavy parsers are imported lazily.
+"""
+
+from .core import (
+    SCHEMA_VERSION,
+    Confidence,
+    DecimalStr,
+    DocumentMeta,
+    Evidence,
+    FinancialFact,
+    FinancialReport,
+    FinancialStatement,
+    ReportPeriod,
+    SourceLocation,
+    StrictModel,
+    XbrlFactDetail,
+)
+from .enums import (
+    ConsolidationScope,
+    DocumentFormat,
+    ExtractionMethod,
+    IssueCategory,
+    IssueStatus,
+    MappingMethod,
+    PeriodType,
+    ResolutionAction,
+    ReviewReason,
+    RunStatus,
+    Severity,
+    Stage,
+    StatementType,
+    ValueStatus,
+)
+from .issues import (
+    AgentStep,
+    ExtractionIssue,
+    LLMUsage,
+    NodeLog,
+    PipelineInfo,
+    ReaderConfigSnapshot,
+    ReaderMetrics,
+    ReviewItem,
+)
+from .result import AuditorHints, ReaderResult
+
+__all__ = [
+    "SCHEMA_VERSION",
+    "AgentStep",
+    "AuditorHints",
+    "Confidence",
+    "ConsolidationScope",
+    "DecimalStr",
+    "DocumentFormat",
+    "DocumentMeta",
+    "Evidence",
+    "ExtractionIssue",
+    "ExtractionMethod",
+    "FinancialFact",
+    "FinancialReport",
+    "FinancialStatement",
+    "IssueCategory",
+    "IssueStatus",
+    "LLMUsage",
+    "MappingMethod",
+    "NodeLog",
+    "PeriodType",
+    "PipelineInfo",
+    "ReaderConfigSnapshot",
+    "ReaderMetrics",
+    "ReaderResult",
+    "ReportPeriod",
+    "ResolutionAction",
+    "ReviewItem",
+    "ReviewReason",
+    "RunStatus",
+    "Severity",
+    "SourceLocation",
+    "Stage",
+    "StrictModel",
+    "StatementType",
+    "ValueStatus",
+    "XbrlFactDetail",
+]
