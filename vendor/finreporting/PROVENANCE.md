@@ -32,9 +32,18 @@ Three defects found by validating against real A-share filings (see docs/09):
    - `extract_reported_unit_from_pdf()` falls back to scanning the document for
      "金额单位为人民币百万元"-style sentences (601318 was read as 元 and off by 1e6).
 
+3. **`extract_consolidated_statements.py` / `CN/export_three_statements_excel_cn.py`
+   (page evidence, 2026-11-23)**
+   - Camelot's `Table.page` is attached to each extracted table and carried into
+     every raw record (`page` column), so facts can point at the PDF page.
+   - The CN income statement now also exports `operating_revenue` (营业收入) and
+     `net_income_attributable_to_parent` (归母净利润), so the two revenue/profit
+     definitions can be kept apart instead of silently mixed.
+
 Effect (4 headline values x 4 filings, vs Eastmoney): total assets went from
 33-36% wrong to exact on all three industrials, and 601318's unit scale is now
-correct. Remaining gaps are definitional (归母 vs 净利润) or insurer-specific.
+correct. After the definition split the score is 15/16 exact; the only remaining
+gap is 600519's 归母净利润, which the CN schema did not match (PARENETP empty).
 
 ## Upstream entry points we rely on
 

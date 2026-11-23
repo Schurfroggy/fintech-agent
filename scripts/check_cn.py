@@ -90,6 +90,11 @@ def main() -> None:
             continue
         result = json.loads(result_file.read_text())
         facts = {f["canonical_name"]: f for st in result["report"]["statements"] for f in st["facts"]}
+        # Eastmoney's headline fields are 营业收入 and 归母净利润; prefer those.
+        if "operating_revenue" in facts:
+            facts["revenue"] = facts["operating_revenue"]
+        if "net_income_attributable_to_parent" in facts:
+            facts["net_income"] = facts["net_income_attributable_to_parent"]
 
         print(f"\n== {code} FY{year} ({row.get('REPORT_DATE_NAME')})  reader status={result['status']}")
         for canonical in FIELDS:

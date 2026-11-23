@@ -234,6 +234,7 @@ def extract_statement_tables(
                 if t.df is not None and len(t.df) >= 2:
                     cleaned = post_clean_table(t.df)
                     if cleaned is not None and not cleaned.empty:
+                        cleaned.attrs["page"] = int(getattr(t, "page", 0) or 0)
                         tables_list.append(cleaned)
         except Exception as e:
             print(f"[WARN] Lattice extraction failed: {e}")
@@ -247,6 +248,7 @@ def extract_statement_tables(
                 if t.df is not None and len(t.df) >= 2:
                     cleaned = post_clean_table(t.df)
                     if cleaned is not None and not cleaned.empty:
+                        cleaned.attrs["page"] = int(getattr(t, "page", 0) or 0)
                         tables_list.append(cleaned)
         except Exception as e:
             print(f"[WARN] Stream extraction failed: {e}")
@@ -1286,6 +1288,7 @@ def extract_current_year_data(
             continue
         
         t = t.copy()
+        table_page = int(t.attrs.get("page") or 0)
         # Ensure unique column labels to avoid ambiguous selection.
         raw_cols = [str(c).strip() for c in t.columns]
         seen = {}
@@ -1343,6 +1346,7 @@ def extract_current_year_data(
                         "raw_text": raw_item_total_assets or "资产总计",
                         "status": "OK",
                         "fixup_reason": None,
+                        "page": table_page,
                     },
                 )
         
@@ -1434,6 +1438,7 @@ def extract_current_year_data(
                     "raw_text": raw_item,
                     "status": rec_status,
                     "fixup_reason": fixup_reason,
+                    "page": table_page,
                 },
             )
 
@@ -1586,11 +1591,16 @@ def run_pipeline(
                 extracted_status = dict(zip(df_extracted["item_code"], status_series))
                 extracted_raw_text = dict(zip(df_extracted["item_code"], raw_text_series))
                 extracted_fixup = dict(zip(df_extracted["item_code"], fixup_series))
+                page_series = (
+                    df_extracted["page"] if "page" in df_extracted.columns else pd.Series([None] * len(df_extracted))
+                )
+                extracted_page = dict(zip(df_extracted["item_code"], page_series))
                 # Update values where we have extracted data (map preserves order)
                 df_all['value'] = df_all['item_code'].map(extracted_dict)
                 df_all['status'] = df_all['item_code'].map(extracted_status).fillna('MISSING')
                 df_all['raw_text'] = df_all['item_code'].map(extracted_raw_text)
                 df_all['fixup_reason'] = df_all['item_code'].map(extracted_fixup)
+                df_all['page'] = df_all['item_code'].map(extracted_page)
                 matched_count = (df_all['status'] != 'MISSING').sum()
                 print(f"[INFO] Matched {matched_count} out of {len(df_all)} schema items for {stmt_name}")
                 if stmt_type == "BS" and "raw_item" in df_extracted.columns:

@@ -388,6 +388,17 @@ concepts:
       - us-gaap:SalesRevenueNet
       - ifrs-full:Revenue
 
+  - name: operating_revenue
+    statement: income_statement
+    period_type: duration
+    label: Operating revenue
+    required: false
+    synonyms:
+      - operating revenue
+      - revenue from operations
+    xbrl:
+      - us-gaap:Revenues
+
   - name: cost_of_revenue
     statement: income_statement
     period_type: duration

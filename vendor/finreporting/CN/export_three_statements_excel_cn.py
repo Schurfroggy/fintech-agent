@@ -956,6 +956,8 @@ def build_is_row(
         "income_before_income_taxes": pick_first(is_map, ["TOTPROFIT"]),
         "provision_for_income_taxes": _expense_abs(pick_first(is_map, ["INCOTAXEXPE"])),
         "net_income": pick_first(is_map, ["NETPROFIT", "PARENETP"]),
+        "net_income_attributable_to_parent": pick_first(is_map, ["PARENETP"]),
+        "operating_revenue": pick_first(is_map, ["BIZINCO"]),
         "net_income_per_share_basic": pick_first(is_map, ["BASICEPS"]),
         "net_income_per_share_diluted": pick_first(is_map, ["DILUTEDEPS"]),
         "net_income_per_share_basic_status": (
