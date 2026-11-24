@@ -1,151 +1,161 @@
-# AAPL财务分析与复核
+# GOOGL财务分析与复核
 
-- Reader 运行编号 `20261123T223431-e05962`
-- [本次读取配对的 SEC 10-K HTML](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html)
-- 原件 SHA-256 `502cdd211c5335ef05b94f58e84bedb6cf5d58489c934feb92d77d194998cdbd`
-- SEC 申报编号 `0000320193-26-000026`
+- Reader 运行编号 `20261124T013129-4284fd`
+- [本次读取配对的 SEC 10-K HTML](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html)
+- 原件 SHA-256 `46964d4f5b7b3fc7019b50782e4888f5cd676f6771d1d5342fd6e69c27cee56d`
+- SEC 申报编号 `0001652044-26-000018`
 - Reader 状态 `success`
-- 披露日 2026-11-03
-- [SEC 披露的原始 10-K](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm)
+- 披露日 2026-02-05
+- [SEC 披露的原始 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)
 
 ## 分析报告
 
 ### 资产负债表
 
-- 2026 年资产总计为 404,548,000,000 USD[^1]。
-- 2026 年负债合计为 292,455,000,000 USD[^2]。
-- 2026 年所有者权益合计为 112,093,000,000 USD[^3]。
+- 2025 年资产总计为 595,281,000,000 USD[^1]。
+- 2025 年负债和所有者权益总计为 595,281,000,000 USD[^2]。
+- 2025 年所有者权益合计为 415,265,000,000 USD[^3]。
+- 2025 年cash\_and\_cash\_equivalents为 30,708,000,000 USD[^4]。
+- 2025 年marketable\_securities\_current为 96,135,000,000 USD[^5]。
+- 2025 年long\_term\_debt为 46,547,000,000 USD[^6]。
 
 ### 利润表
 
-- 2026 年营业总收入为 478,834,000,000 USD[^4]，原草稿差异见下方复核清单。
-- 2026 年营业利润为 158,063,000,000 USD[^5]，原草稿差异见下方复核清单。
-- 2026 年净利润为 132,175,000,000 USD[^6]，原草稿差异见下方复核清单。
-- 2026 年营业总收入同比变动 15.06%[^4][^7]。
-- 2026 年净利润同比变动 18.00%[^6][^8]。
+- 2025 年营业总收入为 402,836,000,000 USD[^7]。
+- 2025 年营业成本为 162,535,000,000 USD[^8]。
+- 2025 年营业利润为 129,039,000,000 USD[^9]。
+- 2025 年净利润为 132,170,000,000 USD[^10]。
+- 2025 年provision\_for\_income\_taxes为 26,656,000,000 USD[^11]。
+- 2025 年营业总收入同比变动 15.09%[^7][^12]。
+- 2025 年净利润同比变动 32.01%[^10][^13]。
 
 ### 现金流量表
 
-- 2026 年经营活动现金流量净额为 145,097,000,000 USD[^9]，原草稿差异见下方复核清单。
-- 2026 年现金及现金等价物净增加额为 371,000,000 USD[^10]，原草稿差异见下方复核清单。
-- 2026 年经营活动现金流量净额同比变动 30.15%[^9][^11]。
+- 2025 年经营活动现金流量净额为 164,713,000,000 USD[^14]。
+- 2025 年投资活动现金流量净额为 -120,291,000,000 USD[^15]。
+- 2025 年筹资活动现金流量净额为 -37,388,000,000 USD[^16]。
+- 2025 年现金及现金等价物净增加额为 7,242,000,000 USD[^17]。
+- 2025 年经营活动现金流量净额同比变动 31.46%[^14][^18]。
+
+### 经营披露
+
+- 经营活动现金流净额高于净利润，表明经营现金回流与会计利润之间存在差异。[^19][^20]
 
 ## ReaderResult 复核
 
-共 43 条事实。核验一致 21 条，有差异 20 条，待复核 2 条。
+共 39 条事实。核验一致 34 条，已修正 0 条，有差异 0 条，待复核 5 条。
 
 | 事实 ID | 科目 | 抽取值 | 原件值 | 差额 | 复核结果 |
 | --- | --- | --- | --- | --- | --- |
-| `FR-BS-total_shareholders_equity` | 所有者权益合计 | 112,093,000,000 USD | 112,093,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^3] |
-| `FR-BS-total_liabilities_and_shareholders_equity` | 负债和所有者权益总计 | 404,548,000,000 USD | 404,548,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^12] |
-| `FR-BS-total_liabilities` | 负债合计 | 292,455,000,000 USD | 292,455,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^2] |
-| `FR-BS-total_current_liabilities` | total\_current\_liabilities | 169,915,000,000 USD | 169,915,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^13] |
-| `FR-BS-total_current_assets` | 流动资产合计 | 173,857,000,000 USD | 173,857,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^14] |
-| `FR-BS-total_assets` | 资产总计 | 404,548,000,000 USD | 404,548,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^1] |
-| `FR-BS-short_term_debt` | short\_term\_debt | 9,906,000,000 USD | 9,906,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^15] |
-| `FR-BS-retained_earnings` | retained\_earnings | 13,700,000,000 USD | 13,700,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^16] |
-| `FR-BS-property_plant_and_equipment_net` | property\_plant\_and\_equipment\_net | 52,084,000,000 USD | 52,084,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^17] |
-| `FR-BS-other_noncurrent_liabilities` | other\_noncurrent\_liabilities | 54,332,000,000 USD | 54,332,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^18] |
-| `FR-BS-other_noncurrent_assets` | other\_noncurrent\_assets | 78,116,000,000 USD | 78,116,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^19] |
-| `FR-BS-other_current_liabilities` | other\_current\_liabilities | 66,124,000,000 USD | 66,124,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^20] |
-| `FR-BS-other_current_assets` | other\_current\_assets | 18,881,000,000 USD | 18,881,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^21] |
-| `FR-BS-marketable_securities_noncurrent` | marketable\_securities\_noncurrent | 80,213,000,000 USD | 80,213,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^22] |
-| `FR-BS-marketable_securities_current` | marketable\_securities\_current | 20,417,000,000 USD | 20,417,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^23] |
-| `FR-BS-long_term_debt` | long\_term\_debt | 68,208,000,000 USD | 68,208,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^24] |
-| `FR-BS-inventories` | inventories | 14,541,000,000 USD | 14,541,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^25] |
-| `FR-BS-intangible_assets` | intangible\_assets | 25,700,000,000 USD | 待确认 | — | 待复核。全文未找到同科目、同期间及合并口径的主表单元格 |
-| `FR-BS-common_stock` | common\_stock | 104,815,000,000 USD | 待确认 | — | 待复核。全文未找到同科目、同期间及合并口径的主表单元格 |
-| `FR-BS-cash_and_cash_equivalents` | cash\_and\_cash\_equivalents | 36,305,000,000 USD | 36,305,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^26] |
-| `FR-BS-accumulated_other_comprehensive_income_or_loss` | accumulated\_other\_comprehensive\_income\_or\_loss | -6,422,000,000 USD | -6,422,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^27] |
-| `FR-BS-accounts_receivable` | accounts\_receivable | 43,817,000,000 USD | 43,817,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^28] |
-| `FR-BS-accounts_payable` | accounts\_payable | 82,252,000,000 USD | 82,252,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^29] |
-| `FR-IS-total_revenue` | 营业总收入 | 478,834,000,000 USD | 478,834,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^4] |
-| `FR-IS-shares_outstanding_diluted` | shares\_outstanding\_diluted | 14,720,306,000 股 | 14,720,306,000 股 | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^30] |
-| `FR-IS-shares_outstanding_basic` | shares\_outstanding\_basic | 14,661,935,000 股 | 14,661,935,000 股 | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^31] |
-| `FR-IS-provision_for_income_taxes` | provision\_for\_income\_taxes | 27,062,000,000 USD | 27,062,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^32] |
-| `FR-IS-operating_income` | 营业利润 | 158,063,000,000 USD | 158,063,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^5] |
-| `FR-IS-operating_expenses` | operating\_expenses | 75,539,000,000 USD | 75,539,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^33] |
-| `FR-IS-non_operating_income_expense_net` | non\_operating\_income\_expense\_net | 1,174,000,000 USD | 1,174,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^34] |
-| `FR-IS-net_income_per_share_diluted` | 稀释每股收益 | 8.98 披露币种/股 | 8.98 USD/股 | 0.00 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^35] |
-| `FR-IS-net_income_per_share_basic` | 基本每股收益 | 9.01 披露币种/股 | 9.01 USD/股 | 0.00 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^36] |
-| `FR-IS-net_income` | 净利润 | 132,175,000,000 USD | 132,175,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^6] |
-| `FR-IS-income_before_income_taxes` | income\_before\_income\_taxes | 159,237,000,000 USD | 159,237,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^37] |
-| `FR-IS-gross_profit` | 毛利 | 233,602,000,000 USD | 233,602,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^38] |
-| `FR-IS-cost_of_revenue` | 营业成本 | 245,232,000,000 USD | 245,232,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^39] |
-| `FR-CF-net_income` | 净利润 | 132,175,000,000 USD | 132,175,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^40] |
-| `FR-CF-net_change_in_cash` | 现金及现金等价物净增加额 | 371,000,000 USD | 371,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^10] |
-| `FR-CF-net_cash_operating` | 经营活动现金流量净额 | 145,097,000,000 USD | 145,097,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^9] |
-| `FR-CF-net_cash_investing` | 投资活动现金流量净额 | -17,280,000,000 USD | -17,280,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^41] |
-| `FR-CF-net_cash_financing` | 筹资活动现金流量净额 | -127,446,000,000 USD | -127,446,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^42] |
-| `FR-CF-cash_end_of_period` | 期末现金及现金等价物余额 | 36,305,000,000 USD | 36,305,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^43] |
-| `FR-CF-cash_beginning_of_period` | 期初现金及现金等价物余额 | 35,934,000,000 USD | 35,934,000,000 USD | 0 | 有差异。报告期起始应为 2025-09-28，Reader 记录为 2025-09-27[^44] |
+| `FR-BS-total_shareholders_equity` | 所有者权益合计 | 415,265,000,000 USD | 415,265,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^3] |
+| `FR-BS-total_liabilities_and_shareholders_equity` | 负债和所有者权益总计 | 595,281,000,000 USD | 595,281,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^2] |
+| `FR-BS-total_liabilities` | 负债合计 | 180,016,000,000 USD | 180,016,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^21] |
+| `FR-BS-total_current_liabilities` | total\_current\_liabilities | 102,745,000,000 USD | 102,745,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^22] |
+| `FR-BS-total_current_assets` | 流动资产合计 | 206,038,000,000 USD | 206,038,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^23] |
+| `FR-BS-total_assets` | 资产总计 | 595,281,000,000 USD | 595,281,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^1] |
+| `FR-BS-short_term_debt` | short\_term\_debt | 1,996,000,000 USD | 待确认 | — | 待复核。全文未找到同科目、同期间及合并口径的主表单元格 |
+| `FR-BS-retained_earnings` | retained\_earnings | 324,055,000,000 USD | 324,055,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^24] |
+| `FR-BS-other_noncurrent_liabilities` | other\_noncurrent\_liabilities | 8,449,000,000 USD | 8,449,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^25] |
+| `FR-BS-other_noncurrent_assets` | other\_noncurrent\_assets | 16,245,000,000 USD | 16,245,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^26] |
+| `FR-BS-other_current_assets` | other\_current\_assets | 16,309,000,000 USD | 16,309,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^27] |
+| `FR-BS-marketable_securities_current` | marketable\_securities\_current | 96,135,000,000 USD | 96,135,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^5] |
+| `FR-BS-long_term_debt` | long\_term\_debt | 46,547,000,000 USD | 46,547,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^6] |
+| `FR-BS-goodwill` | goodwill | 33,380,000,000 USD | 33,380,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^28] |
+| `FR-BS-common_stock` | common\_stock | 93,126,000,000 USD | 待确认 | — | 待复核。全文未找到同科目、同期间及合并口径的主表单元格 |
+| `FR-BS-cash_and_cash_equivalents` | cash\_and\_cash\_equivalents | 30,708,000,000 USD | 30,708,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^4] |
+| `FR-BS-accumulated_other_comprehensive_income_or_loss` | accumulated\_other\_comprehensive\_income\_or\_loss | -1,916,000,000 USD | -1,916,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^29] |
+| `FR-BS-accounts_receivable` | accounts\_receivable | 62,886,000,000 USD | 62,886,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^30] |
+| `FR-BS-accounts_payable` | accounts\_payable | 12,200,000,000 USD | 12,200,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^31] |
+| `FR-IS-total_revenue` | 营业总收入 | 402,836,000,000 USD | 402,836,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^7] |
+| `FR-IS-shares_outstanding_diluted` | shares\_outstanding\_diluted | 12,230,000,000 股 | 待确认 | — | 待复核。全文未找到同科目、同期间及合并口径的主表单元格 |
+| `FR-IS-shares_outstanding_basic` | shares\_outstanding\_basic | 12,116,000,000 股 | 待确认 | — | 待复核。全文未找到同科目、同期间及合并口径的主表单元格 |
+| `FR-IS-provision_for_income_taxes` | provision\_for\_income\_taxes | 26,656,000,000 USD | 26,656,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^11] |
+| `FR-IS-operating_income` | 营业利润 | 129,039,000,000 USD | 129,039,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^9] |
+| `FR-IS-operating_expenses` | operating\_expenses | 273,797,000,000 USD | 待确认 | — | 待复核。全文未找到同科目、同期间及合并口径的主表单元格 |
+| `FR-IS-non_operating_income_expense_net` | non\_operating\_income\_expense\_net | 29,787,000,000 USD | 29,787,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^32] |
+| `FR-IS-net_income_per_share_diluted` | 稀释每股收益 | 10.81 披露币种/股 | 10.81 USD/股 | — | 核验一致。科目、金额、期间、单位及列的口径一致[^33] |
+| `FR-IS-net_income_per_share_basic` | 基本每股收益 | 10.91 披露币种/股 | 10.91 USD/股 | — | 核验一致。科目、金额、期间、单位及列的口径一致[^34] |
+| `FR-IS-net_income` | 净利润 | 132,170,000,000 USD | 132,170,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^10] |
+| `FR-IS-income_before_income_taxes` | income\_before\_income\_taxes | 158,826,000,000 USD | 158,826,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^35] |
+| `FR-IS-cost_of_revenue` | 营业成本 | 162,535,000,000 USD | 162,535,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^8] |
+| `FR-CF-net_income` | 净利润 | 132,170,000,000 USD | 132,170,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^36] |
+| `FR-CF-net_change_in_cash` | 现金及现金等价物净增加额 | 7,242,000,000 USD | 7,242,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^17] |
+| `FR-CF-net_cash_operating` | 经营活动现金流量净额 | 164,713,000,000 USD | 164,713,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^14] |
+| `FR-CF-net_cash_investing` | 投资活动现金流量净额 | -120,291,000,000 USD | -120,291,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^15] |
+| `FR-CF-net_cash_financing` | 筹资活动现金流量净额 | -37,388,000,000 USD | -37,388,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^16] |
+| `FR-CF-effect_of_exchange_rates_on_cash` | effect\_of\_exchange\_rates\_on\_cash | 208,000,000 USD | 208,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^37] |
+| `FR-CF-cash_end_of_period` | 期末现金及现金等价物余额 | 30,708,000,000 USD | 30,708,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^38] |
+| `FR-CF-cash_beginning_of_period` | 期初现金及现金等价物余额 | 23,466,000,000 USD | 23,466,000,000 USD | — | 核验一致。科目、金额、期间、单位及列的口径一致[^39] |
 
-## 三表勾稽
+## 三表勾稽（回写后）
 
-- `BS1` 资产总计 = 负债合计 + 所有者权益合计[^1][^2][^3]。核验一致，抽取值差额 0，原件差额 0，披露精度容差 1500000。
-- `BS2` 资产总计 = 负债和所有者权益总计[^1][^12]。核验一致，抽取值差额 0，原件差额 0，披露精度容差 1000000。
-- `IS1` 净利润 = 利润总额 − 所得税费用[^6][^37][^32]。核验一致，抽取值差额 0，原件差额 0，披露精度容差 1500000。
-- `CF1` 期末现金 = 期初现金 + 现金净增加额[^43][^44][^10]。核验一致，抽取值差额 0，原件差额 0，披露精度容差 1500000。
-- `CF2` 现金净增加额 = 经营 + 投资 + 筹资现金流净额 + 汇率变动影响。待复核，勾稽所需本期科目缺失或存在重复。
-- `CROSS1` 资产负债表现金及现金等价物 = 现金流量表期末现金及现金等价物[^26][^43]。待复核，现金流量表期末项目含受限现金，需核对与资产负债表的口径。
+- `BS1` 资产总计 = 负债合计 + 所有者权益合计[^1][^21][^3]。核验一致，JSON 数值差额 0，原件差额 0，披露精度容差 1500000。
+- `BS2` 资产总计 = 负债和所有者权益总计[^1][^2]。核验一致，JSON 数值差额 0，原件差额 0，披露精度容差 1000000。
+- `IS1` 净利润 = 利润总额 − 所得税费用[^10][^35][^11]。核验一致，JSON 数值差额 0，原件差额 0，披露精度容差 1500000。
+- `CF1` 期末现金 = 期初现金 + 现金净增加额[^38][^39][^17]。核验一致，JSON 数值差额 0，原件差额 0，披露精度容差 1500000。
+- `CF2` 现金净增加额 = 经营 + 投资 + 筹资现金流净额 + 汇率变动影响[^17][^14][^15][^16][^37]。核验一致，JSON 数值差额 0，原件差额 0，披露精度容差 2500000。
+- `CROSS1` 资产负债表现金及现金等价物 = 现金流量表期末现金及现金等价物[^4][^38]。核验一致，JSON 数值差额 0，原件差额 0，披露精度容差 1000000。
 
 ## 草稿复核
 
 - `C001` 资产总计[^1]。核验一致，科目、金额、期间、单位及列的口径一致。
-- `C002` 负债合计[^2]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C002` 负债和所有者权益总计[^2]。核验一致，科目、金额、期间、单位及列的口径一致。
 - `C003` 所有者权益合计[^3]。核验一致，科目、金额、期间、单位及列的口径一致。
-- `C004` 营业总收入[^4]。有差异，报告期起始应为 2025-09-28，Reader 记录为 2025-09-27。 草稿 478,834,000,000（基础单位），复核值 478,834,000,000（基础单位）。
-- `C005` 营业利润[^5]。有差异，报告期起始应为 2025-09-28，Reader 记录为 2025-09-27。 草稿 158,063,000,000（基础单位），复核值 158,063,000,000（基础单位）。
-- `C006` 净利润[^6]。有差异，报告期起始应为 2025-09-28，Reader 记录为 2025-09-27。 草稿 132,175,000,000（基础单位），复核值 132,175,000,000（基础单位）。
-- `C007` 经营活动现金流量净额[^9]。有差异，报告期起始应为 2025-09-28，Reader 记录为 2025-09-27。 草稿 145,097,000,000（基础单位），复核值 145,097,000,000（基础单位）。
-- `C008` 现金及现金等价物净增加额[^10]。有差异，报告期起始应为 2025-09-28，Reader 记录为 2025-09-27。 草稿 371,000,000（基础单位），复核值 371,000,000（基础单位）。
-- `C009` 营业总收入同比[^4][^7]。核验一致，(478834000000 − 416161000000) ÷ 416161000000 × 100%，结果保留两位小数。
-- `C010` 净利润同比[^6][^8]。核验一致，(132175000000 − 112010000000) ÷ 112010000000 × 100%，结果保留两位小数。
-- `C011` 经营活动现金流量净额同比[^9][^11]。核验一致，(145097000000 − 111482000000) ÷ 111482000000 × 100%，结果保留两位小数。
+- `C004` cash\_and\_cash\_equivalents[^4]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C005` marketable\_securities\_current[^5]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C006` long\_term\_debt[^6]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C007` 营业总收入[^7]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C008` 营业成本[^8]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C009` 营业利润[^9]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C010` 净利润[^10]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C011` provision\_for\_income\_taxes[^11]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C012` 经营活动现金流量净额[^14]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C013` 投资活动现金流量净额[^15]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C014` 筹资活动现金流量净额[^16]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C015` 现金及现金等价物净增加额[^17]。核验一致，科目、金额、期间、单位及列的口径一致。
+- `C016` 营业总收入同比[^7][^12]。核验一致，(402836000000 − 350018000000) ÷ 350018000000 × 100%，结果保留两位小数。
+- `C017` 净利润同比[^10][^13]。核验一致，(132170000000 − 100118000000) ÷ 100118000000 × 100%，结果保留两位小数。
+- `C018` 经营活动现金流量净额同比[^14][^18]。核验一致，(164713000000 − 125299000000) ÷ 125299000000 × 100%，结果保留两位小数。
+- `C019` 经营活动现金流净额高于净利润，表明经营现金回流与会计利润之间存在差异。[^19][^20]。核验一致，原件现金流量摘要显示2025年和2024年经营活动现金流净额分别为$164,713 million和$125,299 million；合并利润表摘要显示同期净利润分别为$132,170 million和$100,118 million。两年经营活动现金流净额均高于净利润，可直接支持两者存在差异的表述。。
 
 ## 原件证据
 
-[^1]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-181)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Total assets $ 404,548 $ 359,241
-[^2]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-201)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Total liabilities 292,455 285,508
-[^3]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-219)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Total shareholders’ equity 112,093 73,733
-[^4]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-76)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Total net sales 478,834 416,161 391,035
-[^5]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-100)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Operating income 158,063 133,050 123,216
-[^6]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-112)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Net income $ 132,175 $ 112,010 $ 93,736
-[^7]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-77)，CONSOLIDATED STATEMENTS OF OPERATIONS，2025-09-27列，单位 USD × 1,000,000。Total net sales 478,834 416,161 391,035
-[^8]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-113)，CONSOLIDATED STATEMENTS OF OPERATIONS，2025-09-27列，单位 USD × 1,000,000。Net income $ 132,175 $ 112,010 $ 93,736
-[^9]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-307)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2026-09-26列，单位 USD × 1,000,000。Cash generated by operating activities 145,097 111,482 118,254
-[^10]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-352)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2026-09-26列，单位 USD × 1,000,000。Increase/(Decrease) in cash, cash equivalents, and restricted cash and cash equivalents 371 5,991 (794)
-[^11]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-308)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-09-27列，单位 USD × 1,000,000。Cash generated by operating activities 145,097 111,482 118,254
-[^12]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-221)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Total liabilities and shareholders’ equity $ 404,548 $ 359,241
-[^13]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-193)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Total current liabilities 169,915 165,631
-[^14]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-169)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Total current assets 173,857 147,957
-[^15]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-191)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Term debt 9,906 12,350
-[^16]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-215)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Retained earnings/(Accumulated deficit) 13,700 (14,264)
-[^17]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-173)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Property, plant and equipment, net 52,084 49,834
-[^18]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-197)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Other non-current liabilities 54,332 41,549
-[^19]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-177)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Other non-current assets 78,116 72,634
-[^20]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-185)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Other current liabilities 66,124 66,387
-[^21]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-167)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Other current assets 18,881 14,585
-[^22]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-171)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Marketable securities 80,213 77,723
-[^23]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-159)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Marketable securities 20,417 18,763
-[^24]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-195)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Term debt 68,208 78,328
-[^25]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-165)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Inventories 14,541 5,718
-[^26]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-157)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Cash and cash equivalents $ 36,305 $ 35,934
-[^27]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-217)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Accumulated other comprehensive loss (6,422) (5,571)
-[^28]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-161)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Accounts receivable, net 43,817 39,777
-[^29]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-183)，CONSOLIDATED BALANCE SHEETS，2026-09-26列，单位 USD × 1,000,000。Accounts payable $ 82,252 $ 69,860
-[^30]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-124)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 shares × 1,000。Diluted 14,720,306 15,004,697 15,408,095
-[^31]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-121)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 shares × 1,000。Basic 14,661,935 14,948,500 15,343,783
-[^32]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-109)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Provision for income taxes 27,062 20,719 29,749
-[^33]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-97)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Total operating expenses 75,539 62,151 57,467
-[^34]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-103)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Other income/(expense), net 1,174 (321) 269
-[^35]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-118)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD/股 × 1。Diluted $ 8.98 $ 7.46 $ 6.08
-[^36]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-115)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD/股 × 1。Basic $ 9.01 $ 7.49 $ 6.11
-[^37]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-106)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Income before provision for income taxes 159,237 132,729 123,485
-[^38]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-88)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Gross margin 233,602 195,201 180,683
-[^39]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-85)，CONSOLIDATED STATEMENTS OF OPERATIONS，2026-09-26列，单位 USD × 1,000,000。Total cost of sales 245,232 220,960 210,352
-[^40]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-277)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2026-09-26列，单位 USD × 1,000,000。Net income 132,175 112,010 93,736
-[^41]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-325)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2026-09-26列，单位 USD × 1,000,000。Cash generated by/(used in) investing activities (17,280) 15,195 2,935
-[^42]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-349)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2026-09-26列，单位 USD × 1,000,000。Cash used in financing activities (127,446) (120,686) (121,983)
-[^43]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-355)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2026-09-26列，单位 USD × 1,000,000。Cash, cash equivalents, and restricted cash and cash equivalents, ending balances $ 36,305 $ 35,934 $ 29,943
-[^44]: [SEC 10-K 原文](../out/finreporting/20261123T223431-e05962/original/AAPL-APPLE-FY2026-10-K.html#f-274)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2026-09-26列，单位 USD × 1,000,000。Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances $ 35,934 $ 29,943 $ 30,737
+[^1]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-117)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Total assets $ 450,256 $ 595,281
+[^2]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-187)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Total liabilities and stockholders’ equity $ 450,256 $ 595,281
+[^3]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-185)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Total stockholders’ equity 325,084 415,265
+[^4]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-93)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Cash and cash equivalents $ 23,466 $ 30,708
+[^5]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-95)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Marketable securities 72,191 96,135
+[^6]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-131)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Long-term debt 10,883 46,547
+[^7]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-190)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD × 1,000,000。Revenues $ 307,394 $ 350,018 $ 402,836
+[^8]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-193)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD × 1,000,000。Cost of revenues 133,332 146,306 162,535
+[^9]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-208)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD × 1,000,000。Income from operations 84,293 112,390 129,039
+[^10]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-220)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD × 1,000,000。Net income $ 73,795 $ 100,118 $ 132,170
+[^11]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-217)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD × 1,000,000。Provision for income taxes 11,922 19,697 26,656
+[^12]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-189)，CONSOLIDATED STATEMENTS OF INCOME，2024-12-31列，单位 USD × 1,000,000。Revenues $ 307,394 $ 350,018 $ 402,836
+[^13]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-219)，CONSOLIDATED STATEMENTS OF INCOME，2024-12-31列，单位 USD × 1,000,000。Net income $ 73,795 $ 100,118 $ 132,170
+[^14]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-381)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Net cash provided by operating activities 101,746 125,299 164,713
+[^15]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-405)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Net cash used in investing activities (27,063) (45,536) (120,291)
+[^16]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-426)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Net cash used in financing activities (72,093) (79,733) (37,388)
+[^17]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-432)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Net increase (decrease) in cash and cash equivalents 2,169 (582) 7,242
+[^18]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-380)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2024-12-31列，单位 USD × 1,000,000。Net cash provided by operating activities 101,746 125,299 164,713
+[^19]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#i6be430fe3ebf411481dcec8b0abe9149_2102)，HTML 分段 38，提取行 21。Net cash provided by operating activities $ 125,299 $ 164,713
+[^20]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#i6be430fe3ebf411481dcec8b0abe9149_94)，HTML 分段 33，提取行 21。Net income $ 100,118 $ 132,170 $ 32,052 32 %
+[^21]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-139)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Total liabilities 125,172 180,016
+[^22]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-129)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Total current liabilities 89,122 102,745
+[^23]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-103)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Total current assets 163,711 206,038
+[^24]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-183)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Retained earnings 245,084 324,055
+[^25]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-137)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Other long-term liabilities 4,694 8,449
+[^26]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-115)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Other non-current assets 14,874 16,245
+[^27]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-101)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Other current assets 15,714 16,309
+[^28]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-113)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Goodwill 31,885 33,380
+[^29]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-181)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Accumulated other comprehensive income (loss) (4,800) (1,916)
+[^30]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-99)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Accounts receivable, net 52,340 62,886
+[^31]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-119)，CONSOLIDATED BALANCE SHEETS，2025-12-31列，单位 USD × 1,000,000。Accounts payable $ 7,987 $ 12,200
+[^32]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-211)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD × 1,000,000。Other income (expense), net 1,424 7,425 29,787
+[^33]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-226)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD/股 × 1。Diluted net income per share (Note 12) $ 5.80 $ 8.04 $ 10.81
+[^34]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-223)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD/股 × 1。Basic net income per share (Note 12) $ 5.84 $ 8.13 $ 10.91
+[^35]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-214)，CONSOLIDATED STATEMENTS OF INCOME，2025-12-31列，单位 USD × 1,000,000。Income before income taxes 85,717 119,815 158,826
+[^36]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-342)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Net income $ 73,795 $ 100,118 $ 132,170
+[^37]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-429)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Effect of exchange rate changes on cash and cash equivalents (421) (612) 208
+[^38]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-438)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Cash and cash equivalents at end of period $ 24,048 $ 23,466 $ 30,708
+[^39]: [SEC 10-K 原文](../out/finreporting/20261124T013129-4284fd/original/GOOGL-ALPHABET-FY2025-10-K.html#f-435)，CONSOLIDATED STATEMENTS OF CASH FLOWS，2025-12-31列，单位 USD × 1,000,000。Cash and cash equivalents at beginning of period 21,879 24,048 23,466

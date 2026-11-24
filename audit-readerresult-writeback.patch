@@ -1,0 +1,1155 @@
+diff --git a/README-agent.md b/README-agent.md
+--- a/README-agent.md
++++ b/README-agent.md
+@@ -1,6 +1,6 @@
+ # 完整 Agent 使用说明
+ 
+-财报读取和审计使用同一份原年报。读表流程导出三表 JSON，随后自动运行审计子 Agent，生成带原件角标的分析报告。
++财报读取和审计使用同一份原年报。读表流程导出三表 JSON，随后自动运行审计子 Agent，回写有明确原件证据的错误字段，并生成带原件角标的分析报告。
+ 
+ ## 安装
+ 
+@@ -38,12 +38,12 @@
+ 
+ 运行成功后有两个主要文件。
+ 
+-- `out/catl.json` 是原始 `ReaderResult`，包含读出的资产负债表、利润表和现金流量表。
+-- `out/catl.analysis.md` 是带角标的分析报告，包含正文、Reader 数据的复核清单、三表勾稽及待人工复核项。报告正文使用证据能确认的原件值。
++- `out/catl.json` 是经过审计回写的 `ReaderResult`，包含资产负债表、利润表和现金流量表。修正事实后会重建有关的报表与报告期间汇总。
++- `out/catl.analysis.md` 包含分析、三表勾稽和复核清单。`ReaderResult JSON 修正记录` 逐字段列出原值、修正值和原件角标。
+ 
+ 若省略 `--out`，有可用原件的审计流程会把两份文件放在 `out/audit/<run_id>/`，文件名是 `ReaderResult.json` 和 `analysis.md`。原件快照保存在 `out/finreporting/<run_id>/original/`。用支持脚注的 Markdown 阅读器打开报告，角标可定位到该 PDF 的证据页。移动报告时需让脚注引用的原件路径保持可用。
+ 
+-读取与审计的状态分别显示在终端。vLLM 暂不可用时，分析报告会注明原因并提供可执行的数值复核。
++读取与审计的状态分别显示在终端，`JSON 已修正` 后面是回写的事实条数。vLLM 暂不可用时，原件可核实的数值和期间仍会回写，报告会记录文字取证的状态。
+ 
+ ## 课堂包里的美股 10-K
+ 
+diff --git a/README-audit.md b/README-audit.md
+--- a/README-audit.md
++++ b/README-audit.md
+@@ -1,5 +1,5 @@
+ # 审计模块
+ 
+-审计节点 `audit_result` 固定接在 LangGraph 的 `export_result` 后。它使用导出的 `reader.v1.0` JSON 和本次读表所用的原始年报，先起草三表分析，再复核 JSON 的各条事实和草稿的各条主张。
++审计节点 `audit_result` 固定接在 LangGraph 的 `export_result` 后。它使用导出的 `reader.v1.0` JSON 和本次读表所用的原始年报，先起草三表分析，再复核 JSON 的各条事实和草稿的各条主张。原件可以唯一核实的错误字段会写回同一个 JSON。
+ 
+ 有文本层的 A 股年报使用 PDF 原件。读表时保存本次使用的 PDF 快照、SHA-256 和可获得的公告编号、披露日及原件链接。索引原件时重新验证指纹。公告编号适用于通过巨潮资讯选取的披露。传入本地 PDF 时，报告用文件指纹标识原件。
+@@ -15,4 +15,5 @@
+ | `audit/sec_filing.py` | 检索英文 10-K 全文，从主表的 Inline XBRL 单元格核对金额、披露倍率、币种和报告期间。 |
+ | `audit/checks.py` | 检查 Reader 事实，复算同比和三表勾稽，对照草稿的数值主张。金额基于 `Decimal`。 |
++| `audit/corrections.py` | 用匹配的原件单元格修正事实，重建期间汇总及校验结果。 |
+ | `audit/planner.py` | 通过 mini-SWE-agent v2.4.6 的 `DefaultAgent` 分别运行起草和复核。计划模型来自 vLLM，执行环境把 JSON 动作分发到项目提供的搜索、读页及核验函数。 |
+ | `audit/render.py` | 把 `fact_id`、草稿主张和原件证据连起来，生成分析报告和 Markdown 角标。 |
+@@ -47,7 +48,8 @@
+ ## 输出和状态
+ 
+-- `ReaderResult` 保存 Reader 的原始抽取记录。分析报告列出核对后的披露值、差额和证据。金额差额按原件值减抽取值计算。资产、权益、利润与现金的勾稽差额以披露精度计算容差。
++- `ReaderResult` 保持 `reader.v1.0` 结构并输出核实后的三表事实。程序根据原件主表修正金额、原始数值、值状态、单位、币种、倍率和可确认的期间字段，并更新修正事实的来源定位。
++- 分析报告的 `ReaderResult JSON 修正记录` 展示字段原值、修正值和原件角标。证据不足的差异留在复核清单中。三表勾稽使用回写后的 JSON 数值，披露精度用于计算容差。
+ - `completed` 表示起草和审计流程完成。报告可以含差异和待人工复核项。
+-- `partial` 表示分析或文字取证受限，例如 vLLM 服务不可用。报告保留确定性的数值复核和具体原因。
++- `partial` 表示分析或文字取证受限，例如 vLLM 服务不可用。确定性的原件复核和回写仍可完成，报告写明原因。
+ - `skipped` 表示 Reader 未产出可用结果或本次无可配对的年报原件。
+ - `failed` 表示原件或审计步骤失败，例如指纹不匹配。终端显示原因和已经导出的 Reader 文件。
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -19,6 +19,7 @@
+     "pandas>=2.0",
+     "openpyxl>=3.1",
+     "requests>=2.31",
++    "filelock>=3.12",
+     "rapidfuzz>=3.0",
+     "pyyaml>=6.0",
+     "python-dotenv>=1.0",
+diff --git a/src/finreader/audit/checks.py b/src/finreader/audit/checks.py
+--- a/src/finreader/audit/checks.py
++++ b/src/finreader/audit/checks.py
+@@ -6,7 +6,7 @@
+ from datetime import date, timedelta
+ from decimal import Decimal, ROUND_HALF_UP
+ 
+-from .filing import Filing
++from .filing import Filing, decimal_token
+ from .models import Cell, Claim, DraftPlan, Finding
+ from .sec_filing import SecHtmlFiling
+ 
+@@ -144,8 +144,34 @@
+ 
+ 
+ def _unique(candidates: list[Cell]) -> Cell | None:
+-    distinct = {(c.value, c.currency, c.unit, c.scale, c.period_end) for c in candidates}
++    distinct = {
++        (c.label, c.value, c.currency, c.unit, c.scale, c.period_start, c.period_end)
++        for c in candidates
++    }
+     return candidates[0] if len(distinct) == 1 else None
++
++
++def reader_basis(filing: Filing | SecHtmlFiling, cell: Cell) -> tuple[Decimal, int]:
++    scale = filing.normalized_reader_scale
++    return (cell.printed, cell.scale) if scale is None else (cell.value / scale, scale)
++
++
++def reader_currency(cell: Cell, fact: dict) -> str | None:
++    if cell.unit == "currency":
++        return cell.currency
++    if cell.unit == fact.get("unit") == "per_share" and fact.get("currency"):
++        return cell.currency or fact["currency"]
++    return None
++
++
++def disclosed_period(filing: Filing | SecHtmlFiling, cell: Cell) -> tuple[str, str | None, str | None]:
++    end = cell.period_end or filing.fiscal_ends.get(cell.year)
++    if cell.statement == "balance_sheet":
++        return "instant", None, end
++    start = cell.period_start
++    if start is None and (previous_end := filing.fiscal_ends.get(cell.year - 1)):
++        start = (date.fromisoformat(previous_end) + timedelta(days=1)).isoformat()
++    return "duration", start, end
+ 
+ 
+ def check_fact(filing: Filing | SecHtmlFiling, fact: dict) -> tuple[Finding, Cell | None]:
+@@ -166,26 +192,28 @@
+     evidence = (cell.evidence,)
+     if not fact.get("canonical_name"):
+         return Finding("review", "原件可定位，Reader 科目尚未映射", evidence, original=amount), None
++    if cell.scope == "unknown":
++        return Finding("review", "原件主表的合并口径未能确认", evidence, original=amount), None
+     if cell.unit == "currency" and cell.currency is None:
+         return Finding("review", "原件披露币种未能确认", evidence, original=amount), None
+ 
+     problems = []
+     if expected_year != fact_year:
+         problems.append(f"本期年度为 {expected_year}，Reader 记录为 {fact_year}")
+-    disclosed_end = cell.period_end or filing.fiscal_ends.get(expected_year)
+-    if expected_year == fact_year and disclosed_end and disclosed_end != fact["period_end"]:
++    period_type, period_start, disclosed_end = disclosed_period(filing, cell)
++    if disclosed_end and disclosed_end != fact["period_end"]:
+         problems.append(f"期末应为 {disclosed_end}，Reader 记录为 {fact['period_end']}")
+-    if cell.statement == "balance_sheet" and fact.get("period_type") != "instant":
+-        problems.append("原年报资产负债表披露的是期末时点值")
+-    if fact.get("period_type") == "duration" and fact.get("period_start"):
+-        expected_start = cell.period_start
+-        if expected_start is None and (previous_end := filing.fiscal_ends.get(expected_year - 1)):
+-            expected_start = (date.fromisoformat(previous_end) + timedelta(days=1)).isoformat()
+-        if expected_start and expected_start != fact["period_start"]:
+-            problems.append(f"报告期起始应为 {expected_start}，Reader 记录为 {fact['period_start']}")
+-    if cell.unit != fact.get("unit") or (cell.unit == "currency" and cell.currency != fact.get("currency")):
++    if period_type != fact.get("period_type"):
++        problems.append(f"原件期间类型为 {period_type}")
++    if period_type == "instant" and fact.get("period_start") is not None:
++        problems.append("时点值未披露报告期起始日")
++    if period_start and period_start != fact.get("period_start"):
++        problems.append(f"报告期起始应为 {period_start}，Reader 记录为 {fact.get('period_start')}")
++    if disclosed_end and fact.get("fiscal_year") not in {None, cell.year}:
++        problems.append(f"原件报告年度为 {cell.year}，Reader 记录为 {fact['fiscal_year']}")
++    if cell.unit != fact.get("unit") or reader_currency(cell, fact) != fact.get("currency"):
+         problems.append("单位或币种与原件不一致")
+-    expected_scale = filing.normalized_reader_scale or cell.scale
++    expected_raw, expected_scale = reader_basis(filing, cell)
+     if expected_scale != fact.get("scale"):
+         if filing.normalized_reader_scale is None:
+             problems.append(f"原件倍率为 {cell.scale}，Reader 为 {fact.get('scale')}")
+@@ -193,7 +221,14 @@
+             problems.append(f"Reader 应记录基础单位倍率 {expected_scale}，实际为 {fact.get('scale')}")
+     if amount is None:
+         problems.append(f"原件有值，Reader 的值状态为 {fact.get('value_status')}")
+-    elif amount != cell.value:
++    else:
++        reported_raw = fact.get("raw_value")
++        if (
++            reported_raw is None or Decimal(reported_raw) != expected_raw
++            or decimal_token(fact.get("raw_value_text", "")) != expected_raw
++        ):
++            problems.append("Reader 原始数值或其文本与原件换算结果不一致")
++    if amount is not None and amount != cell.value:
+         problems.append("标准金额与原件不一致")
+         other_labels = _COMPETING_LABELS.get(fact.get("canonical_name"), set())
+         competing = next((
+@@ -202,7 +237,7 @@
+             and other.label in other_labels and other.value == amount
+         ), None)
+         if competing is not None:
+-            problems.append(f"抽取值与原件的「{competing.label}」相同，需要核对科目口径")
++            problems.append(f"抽取值与原件另一科目「{competing.label}」相同")
+             evidence += (competing.evidence,)
+     if problems:
+         delta = cell.value - amount if amount is not None and (
+@@ -283,6 +318,6 @@
+         reader_difference = reader[0] - sum(value * sign for value, (_, sign) in zip(reader[1:], terms))
+         tolerance = sum(cell.resolution for cell in documented) / 2
+         status = "difference" if max(abs(reader_difference), abs(source_difference)) > tolerance else "verified"
+-        why = f"抽取值差额 {reader_difference}，原件差额 {source_difference}，披露精度容差 {tolerance}"
++        why = f"JSON 数值差额 {reader_difference}，原件差额 {source_difference}，披露精度容差 {tolerance}"
+         checks.append((code, title, Finding(status, why, evidence)))
+     return checks
+diff --git a/src/finreader/audit/corrections.py b/src/finreader/audit/corrections.py
+new file mode 100644
+--- /dev/null
++++ b/src/finreader/audit/corrections.py
+@@ -0,0 +1,198 @@
++"""Apply discrepancies that can be resolved against the matched filing cell."""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++from datetime import date
++
++from ..concepts import Taxonomy
++from ..export.result_builder import periods_from_facts
++from ..filing_source import PdfSource, SecHtmlSource
++from ..models import (
++    Evidence,
++    ExtractionIssue,
++    ExtractionMethod,
++    FinancialFact,
++    PeriodType,
++    ReaderResult,
++    Severity,
++    SourceLocation,
++    ValueStatus,
++)
++from ..validation.checks import overall_status, validate_facts
++from .checks import check_fact, disclosed_period, reader_basis, reader_currency
++from .filing import Filing, decimal_token
++from .models import Cell, Finding
++from .sec_filing import SecHtmlFiling
++
++
++@dataclass(frozen=True)
++class FactCorrection:
++    fact: FinancialFact
++    changes: dict[str, tuple[object, object]]
++
++
++def correct_fact(
++    fact: FinancialFact,
++    finding: Finding,
++    cell: Cell | None,
++    filing: Filing | SecHtmlFiling,
++    source: PdfSource | SecHtmlSource,
++) -> FactCorrection | None:
++    if finding.status != "difference" or cell is None:
++        return None
++    if isinstance(filing, SecHtmlFiling) and not filing.can_correct(fact.original_name):
++        return None
++
++    before = fact.model_dump(mode="json")
++    kind, start_text, end_text = disclosed_period(filing, cell)
++    end = date.fromisoformat(end_text) if end_text is not None else fact.period_end
++    start = date.fromisoformat(start_text) if start_text is not None else fact.period_start
++    if kind == "instant":
++        start = None
++    elif start_text is None and (kind != fact.period_type or end != fact.period_end or start is None):
++        return None
++    if end.year != cell.year or (start is not None and start > end):
++        return None
++
++    raw, scale = reader_basis(filing, cell)
++    fields: dict[str, object] = {
++        "value": cell.value,
++        "raw_value": raw,
++        "value_status": ValueStatus.PRESENT,
++        "unit": cell.unit,
++        "currency": reader_currency(cell, before),
++        "scale": scale,
++        "period_type": PeriodType(kind),
++        "period_start": start,
++        "period_end": end,
++    }
++    if decimal_token(fact.raw_value_text) != raw:
++        fields["raw_value_text"] = cell.raw_text if cell.raw_text is not None else format(raw, "f")
++    if end_text is not None and (end != fact.period_end or fact.fiscal_year not in {None, cell.year}):
++        fields["fiscal_year"] = cell.year
++    if kind != fact.period_type or end != fact.period_end or "fiscal_year" in fields:
++        fields["period_label"] = f"FY{cell.year}" if kind == "duration" else end.isoformat()
++
++    updates = {name: value for name, value in fields.items() if getattr(fact, name) != value}
++    if not updates:
++        return None
++
++    ref = cell.evidence
++    method = ExtractionMethod.PDF_TEXT_ROW if isinstance(source, PdfSource) else ExtractionMethod.IXBRL_FACT
++    location = SourceLocation(
++        file=source.path.name,
++        section_heading=ref.section,
++        page=ref.page if method == ExtractionMethod.PDF_TEXT_ROW else None,
++        line_index=ref.line - 1 if method == ExtractionMethod.PDF_TEXT_ROW else None,
++    )
++    evidence = Evidence(
++        evidence_id=f"E-audit-{ref.id}",
++        location=location,
++        original_text=ref.text,
++        parser="finreader.audit.filing" if isinstance(source, PdfSource) else "finreader.audit.sec_filing",
++        extraction_method=method,
++        xbrl=cell.xbrl,
++        notes=f"复核原件锚点 #{ref.anchor}" if ref.anchor else "按原件主表复核",
++    )
++    payload = fact.model_dump()
++    payload.update(updates, source=location, evidence=[evidence], extraction_method=method)
++    amended = FinancialFact.model_validate(payload)
++    after = amended.model_dump(mode="json")
++    check, _ = check_fact(filing, after)
++    if check.status != "verified":
++        return None
++    return FactCorrection(amended, {name: (before[name], after[name]) for name in updates})
++
++
++def _merge_validation_issues(
++    previous: list[ExtractionIssue], fresh: list[ExtractionIssue]
++) -> list[ExtractionIssue]:
++    issues = [item for item in previous if item.stage != "validate"]
++    existing = {
++        (item.code, item.statement, item.fact_id): item.issue_id
++        for item in previous if item.stage == "validate"
++    }
++    used = {item.issue_id for item in issues}
++    for item in fresh:
++        issue_id = existing.get((item.code, item.statement, item.fact_id), f"AUDIT-{item.issue_id}")
++        if issue_id in used:
++            issue_id = f"AUDIT-{item.issue_id}"
++        while issue_id in used:
++            issue_id += "-1"
++        used.add(issue_id)
++        issues.append(item.model_copy(update={"issue_id": issue_id}))
++    return issues
++
++
++def apply_corrections(
++    reader: ReaderResult, corrections: dict[str, FactCorrection], taxonomy: Taxonomy
++) -> ReaderResult:
++    if not corrections:
++        return reader
++
++    statements = []
++    facts = []
++    for statement in reader.report.statements:
++        group = [corrections[fact.fact_id].fact if fact.fact_id in corrections else fact for fact in statement.facts]
++        group.sort(key=lambda fact: (fact.period_end, fact.original_name.lower()), reverse=True)
++        facts.extend(group)
++        values = {"facts": group, "periods": periods_from_facts(group)}
++        if group:
++            values["scale"] = group[0].scale
++            values["currency"] = next((fact.currency for fact in group if fact.currency), None)
++        statements.append(statement.model_copy(update=values))
++
++    document = reader.report.document
++    primary_dates = {fact.period_end for fact in facts if not fact.is_comparative}
++    if len(primary_dates) == 1 and any("period_end" in change.changes for change in corrections.values()):
++        end = primary_dates.pop()
++        document = document.model_copy(update={
++            "period_end": end, "fiscal_year": end.year, "fiscal_period": f"FY{end.year}",
++        })
++
++    periods = periods_from_facts(facts)
++    period_type_order = {
++        kind: index
++        for index, kind in enumerate(dict.fromkeys(period.period_type for period in reader.report.periods))
++    }
++    periods.sort(key=lambda period: (
++        -period.period_end.toordinal(),
++        period_type_order.get(period.period_type, len(period_type_order)),
++    ))
++    report = reader.report.model_copy(update={
++        "document": document, "fiscal_year": document.fiscal_year, "periods": periods,
++        "statements": statements,
++    })
++    validation = validate_facts(facts, document, taxonomy)
++    issues = _merge_validation_issues(reader.issues, validation.issues)
++    surviving_ids = {issue.issue_id for issue in issues}
++    removed_ids = {issue.issue_id for issue in reader.issues} - surviving_ids
++    review_queue = []
++    for item in reader.review_queue:
++        linked = [issue_id for issue_id in item.issue_ids if issue_id not in removed_ids]
++        changes = {"issue_ids": linked}
++        if item.status == "open" and item.issue_ids and not linked:
++            changes.update(status="resolved", resolution="原件修正后重新校验通过", resolved_by="audit")
++        review_queue.append(item.model_copy(update=changes))
++
++    metrics = reader.metrics.model_copy(update={
++        **validation.stats,
++        "coverage": validation.coverage,
++        "source_conflicts": sum(issue.code == "VALUE_CONFLICT" for issue in issues),
++        "issues_error": sum(issue.severity == Severity.ERROR for issue in issues),
++        "issues_warning": sum(issue.severity == Severity.WARNING for issue in issues),
++    })
++    hints = reader.auditor_hints.model_copy(update={
++        "periods_available": [period.label for period in periods],
++        "recommended_focus": [issue.code for issue in issues if issue.severity == Severity.ERROR][:10],
++    })
++    updated = reader.model_copy(update={
++        "report": report,
++        "status": overall_status(facts, validation),
++        "issues": issues,
++        "metrics": metrics,
++        "review_queue": review_queue,
++        "auditor_hints": hints,
++    })
++    return ReaderResult.model_validate(updated.model_dump())
+diff --git a/src/finreader/audit/filing.py b/src/finreader/audit/filing.py
+--- a/src/finreader/audit/filing.py
++++ b/src/finreader/audit/filing.py
+@@ -177,6 +177,7 @@
+                 count += 1
+             if count != len(table.periods):
+                 continue
++            printed_tokens = line.split()[-count:]
+             label = " ".join(tokens[:-count])
+             text = line
+             start_line = i + 1
+@@ -207,7 +208,11 @@
+                         unit_label=table.unit_label if unit == "currency" else "",
+                         unit_page=table.unit_page if unit == "currency" else None,
+                     )
+-                    yield Cell(evidence, table.statement, table.scope, label, year, end, amount, scale, table.currency, unit)
++                    yield Cell(
++                        evidence, table.statement, table.scope, label, year, end, amount, scale,
++                        table.currency, unit,
++                        raw_text=printed_tokens[column - 1] if len(printed_tokens) == count else token,
++                    )
+ 
+ 
+ class Filing:
+diff --git a/src/finreader/audit/models.py b/src/finreader/audit/models.py
+--- a/src/finreader/audit/models.py
++++ b/src/finreader/audit/models.py
+@@ -8,6 +8,8 @@
+ from typing import Literal
+ 
+ from pydantic import BaseModel, ConfigDict, Field
++
++from ..models import XbrlFactDetail
+ 
+ 
+ @dataclass(frozen=True)
+@@ -45,6 +47,8 @@
+     currency: str | None
+     unit: str
+     period_start: str | None = None
++    raw_text: str | None = None
++    xbrl: XbrlFactDetail | None = None
+ 
+     @property
+     def value(self) -> Decimal:
+diff --git a/src/finreader/audit/render.py b/src/finreader/audit/render.py
+--- a/src/finreader/audit/render.py
++++ b/src/finreader/audit/render.py
+@@ -7,12 +7,15 @@
+ from collections import Counter
+ from decimal import Decimal
+ from pathlib import Path
+-from tempfile import NamedTemporaryFile
++from typing import TYPE_CHECKING
+ from urllib.parse import quote
+ 
+ from ..filing_source import PdfSource, SecHtmlSource
+ from .checks import STATEMENTS, fact_label
+ from .models import Cell, Claim, Evidence, Finding
++
++if TYPE_CHECKING:
++    from .corrections import FactCorrection
+ 
+ _STATUS = {"verified": "核验一致", "difference": "有差异", "review": "待复核"}
+ 
+@@ -23,8 +26,8 @@
+     return re.sub(r"([\\|*_\[\]\x60])", r"\\\1", text)
+ 
+ 
+-def _code(value: str) -> str:
+-    safe = " ".join(value.split()).replace("`", "′").replace("|", r"\|")
++def _code(value: object) -> str:
++    safe = " ".join(str(value).split()).replace("`", "′").replace("|", r"\|")
+     return f"`{safe}`"
+ 
+ 
+@@ -102,6 +105,7 @@
+     report_path: Path,
+     *,
+     facts: dict[str, dict],
++    corrections: dict[str, FactCorrection],
+     cells: dict[str, Cell],
+     claims: list[Claim],
+     factual: dict[str, Finding],
+@@ -154,7 +158,8 @@
+     lines.extend([
+         "## ReaderResult 复核",
+         "",
+-        f"共 {len(facts)} 条事实。核验一致 {counts['verified']} 条，有差异 {counts['difference']} 条，待复核 {counts['review']} 条。",
++        f"共 {len(facts)} 条事实。核验一致 {counts['verified']} 条，已修正 {len(corrections)} 条，"
++        f"有差异 {counts['difference'] - len(corrections)} 条，待复核 {counts['review']} 条。",
+         "",
+         "| 事实 ID | 科目 | 抽取值 | 原件值 | 差额 | 复核结果 |",
+         "| --- | --- | --- | --- | --- | --- |",
+@@ -166,12 +171,29 @@
+         observed = _amount(finding.disclosed, cell.unit, cell.currency) if cell else "待确认"
+         delta = f"{finding.difference:,f}" if finding.difference is not None else "—"
+         mark = footnotes.marker(finding.evidence)
++        status = "已修正" if key in corrections else _STATUS[finding.status]
+         lines.append(
+             f"| {_code(key)} | {_text(fact_label(fact))} | {_text(original)} | {_text(observed)} | "
+-            f"{delta} | {_STATUS[finding.status]}。{_text(finding.reason)}{mark} |"
++            f"{delta} | {status}。{_text(finding.reason)}{mark} |"
+         )
+ 
+-    lines.extend(["", "## 三表勾稽", ""])
++    if corrections:
++        lines.extend([
++            "", "## ReaderResult JSON 修正记录", "",
++            "| 事实 ID | 科目 | 字段 | 原值 | 修正值 | 证据 |",
++            "| --- | --- | --- | --- | --- | --- |",
++        ])
++        for key, correction in corrections.items():
++            mark = footnotes.marker((cells[key].evidence,))
++            for field, (old, new) in correction.changes.items():
++                before = _code("null" if old is None else old)
++                after = _code("null" if new is None else new)
++                lines.append(
++                    f"| {_code(key)} | {_text(fact_label(facts[key]))} | {_code(field)} | "
++                    f"{before} | {after} | {mark} |"
++                )
++
++    lines.extend(["", "## 三表勾稽（回写后）", ""])
+     for code, title, finding in rules:
+         mark = footnotes.marker(finding.evidence)
+         lines.append(f"- `{code}` {title}{mark}。{_STATUS[finding.status]}，{_text(finding.reason)}。")
+@@ -199,15 +221,3 @@
+         lines.extend(["", "## 原件证据", ""])
+         lines.extend(footnotes.definitions())
+     return "\n".join(lines) + "\n"
+-
+-
+-def write_analysis(path: Path, markdown: str) -> None:
+-    path.parent.mkdir(parents=True, exist_ok=True)
+-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
+-        temporary = Path(temp.name)
+-        try:
+-            temp.write(markdown)
+-            temp.close()
+-            temporary.replace(path)
+-        finally:
+-            temporary.unlink(missing_ok=True)
+diff --git a/src/finreader/audit/sec_filing.py b/src/finreader/audit/sec_filing.py
+--- a/src/finreader/audit/sec_filing.py
++++ b/src/finreader/audit/sec_filing.py
+@@ -10,6 +10,7 @@
+ from textwrap import wrap
+ 
+ from ..filing_source import SecHtmlSource
++from ..models import XbrlFactDetail
+ from .filing import decimal_token, normalize
+ from .models import Cell, Evidence
+ 
+@@ -26,6 +27,7 @@
+ # These aliases locate directly reported rows without using the extracted amount.
+ _ALIASES = {
+     "accounts_payable": ("AccountsPayableCurrent",),
++    "accounts_receivable": ("AccountsReceivableNetCurrent",),
+     "accumulated_other_comprehensive_income_or_loss": (
+         "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+     ),
+@@ -38,20 +40,29 @@
+     ),
+     "goodwill": ("Goodwill",),
+     "gross_profit": ("GrossProfit",),
++    "income_before_income_taxes": (
++        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
++    ),
+     "intangible_assets": (
+         "IntangibleAssetsNetExcludingGoodwill",
+         "IntangibleAssetExcludingGoodwillAfterAccumulatedAmortizationNoncurrent",
+     ),
++    "inventories": ("InventoryNet",),
+     "long_term_debt": ("LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligationsNoncurrent"),
+     "marketable_securities_current": ("MarketableSecuritiesCurrent",),
+     "marketable_securities_noncurrent": ("MarketableSecuritiesNoncurrent",),
+     "net_cash_financing": ("NetCashProvidedByUsedInFinancingActivities",),
+     "net_cash_investing": ("NetCashProvidedByUsedInInvestingActivities",),
+     "net_cash_operating": ("NetCashProvidedByUsedInOperatingActivities",),
++    "net_change_in_cash": (
++        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
++    ),
+     "net_income": ("NetIncomeLoss", "ProfitLoss"),
++    "net_income_per_share_basic": ("EarningsPerShareBasic",),
+     "net_income_per_share_diluted": ("EarningsPerShareDiluted",),
+     "non_operating_income_expense_net": ("NonoperatingIncomeExpense",),
+     "operating_expenses": ("OperatingExpenses",),
++    "operating_income": ("OperatingIncomeLoss",),
+     "other_current_assets": ("OtherAssetsCurrent", "PrepaidExpenseAndOtherAssetsCurrent"),
+     "other_current_liabilities": ("OtherLiabilitiesCurrent",),
+     "other_noncurrent_assets": ("OtherAssetsNoncurrent",),
+@@ -71,7 +82,11 @@
+     "total_current_assets": ("AssetsCurrent",),
+     "total_current_liabilities": ("LiabilitiesCurrent",),
+     "total_liabilities": ("Liabilities",),
++    "total_liabilities_and_shareholders_equity": ("LiabilitiesAndStockholdersEquity",),
+     "total_revenue": ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"),
++    "total_shareholders_equity": ("StockholdersEquity",),
++    "cash_beginning_of_period": ("cash_beginning_of_period",),
++    "cash_end_of_period": ("cash_end_of_period",),
+ }
+ _CASH_BALANCE = (
+     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+@@ -96,6 +111,7 @@
+     scale: int
+     currency: str | None
+     unit: str
++    xbrl: XbrlFactDetail
+ 
+ 
+ def _text(node) -> str:
+@@ -243,8 +259,17 @@
+                     amount = _amount(node)
+                     if amount is None:
+                         continue
++                    decimals = node.get("decimals", "")
++                    xbrl = XbrlFactDetail(
++                        concept=node.get("name"), namespace_uri=node.nsmap.get(prefix),
++                        context_ref=node.get("contextRef"), unit_ref=node.get("unitRef"),
++                        decimals=int(decimals) if decimals.lstrip("-").isdigit() else None,
++                        value_text=_text(node), entity_identifier=source.cik,
++                        period_start=period.start, period_end=period.end, is_inline=True,
++                        source_document=f"{source.path.name}#{anchor}",
++                    )
+                     ref = Evidence(f"ix-{anchor}", page, line, text, section=title, anchor=anchor)
+-                    yield _ReportedCell(ref, statement, label, concept, period, *amount, unit[1], unit[0])
++                    yield _ReportedCell(ref, statement, label, concept, period, *amount, unit[1], unit[0], xbrl)
+ 
+ 
+ def _cash_position(label: str) -> str | None:
+@@ -313,6 +338,7 @@
+                 ref, item.statement, "consolidated", item.label, period.end.year,
+                 column, item.printed, item.scale, item.currency, item.unit,
+                 period_start=period.start.isoformat() if period.start else None,
++                xbrl=item.xbrl,
+             )
+             self.cells.append(cell)
+             self.evidence[ref.id] = ref
+@@ -340,15 +366,14 @@
+     def matching_cells(self, fact: dict, year: int) -> list[Cell]:
+         if fact.get("consolidation_scope") != "consolidated":
+             return []
+-        field = fact.get("original_name")
+-        if field in {"cash_beginning_of_period", "cash_end_of_period"}:
+-            concepts = (field,)
+-        else:
+-            concepts = _ALIASES.get(field) or {
+-                item["concept"] for evidence in fact.get("evidence", ())
+-                if (item := evidence.get("xbrl")) and item.get("context_ref") and item.get("concept")
+-            }
++        concepts = _ALIASES.get(fact.get("original_name")) or {
++            item["concept"].rsplit(":", 1)[-1] for evidence in fact.get("evidence", ())
++            if (item := evidence.get("xbrl")) and item.get("context_ref") and item.get("concept")
++        }
+         return [
+             cell for concept in concepts
+             for cell in self._by_concept.get((fact["statement"], concept, year), ())
+         ]
++
++    def can_correct(self, original_name: str) -> bool:
++        return original_name in _ALIASES
+diff --git a/src/finreader/audit/skills/audit-reader-result/SKILL.md b/src/finreader/audit/skills/audit-reader-result/SKILL.md
+--- a/src/finreader/audit/skills/audit-reader-result/SKILL.md
++++ b/src/finreader/audit/skills/audit-reader-result/SKILL.md
+@@ -7,3 +7,4 @@
+ 2. 将资产负债表时点、本期或上期列、母公司或合并范围、币种与金额单位作为取证口径。原件表头的倍率用于把披露金额换算为基础单位。
+ 3. 缺项和明确的零分别处理。候选口径不明确时交给人工。
+ 4. 固定勾稽由程序计算。inspect_fact 和 read_page 可查看组成项的证据。
++5. 程序把主表可唯一核实的字段写回 ReaderResult，并在报告中列出变更和证据。
+diff --git a/src/finreader/audit/workflow.py b/src/finreader/audit/workflow.py
+--- a/src/finreader/audit/workflow.py
++++ b/src/finreader/audit/workflow.py
+@@ -1,37 +1,51 @@
+-"""Run the fixed post-export audit and keep its outcome outside ReaderResult."""
++"""Run the post-export audit and publish the verified corrections and report."""
+ 
+ from __future__ import annotations
+ 
+-import json
++from contextlib import ExitStack
++from dataclasses import dataclass
+ from pathlib import Path
+ from typing import TYPE_CHECKING
+ 
+-from ..export.json_export import write_result
++from ..concepts import Taxonomy
++from ..export.json_export import result_bytes, result_lock, stage_file, write_result
+ from ..filing_source import PdfSource, SecHtmlSource
++from ..models import ReaderResult
+ from .checks import check_claim, check_fact, check_rules, collect_facts, default_plan, make_claims
+ from .config import load_vllm_config
++from .corrections import apply_corrections, correct_fact
+ from .filing import Filing
+ from .models import AuditOutcome, Finding
+ from .planner import PlannerError, plan_audit, plan_draft
+-from .render import render_analysis, write_analysis
++from .render import render_analysis
+ from .sec_filing import SecHtmlFiling
+ 
+ if TYPE_CHECKING:
+     from ..graph.state import ReaderState
+ 
+ 
+-def run_auditor(reader: dict, source: PdfSource | SecHtmlSource, report_path: Path) -> tuple[list[str], int, int]:
+-    """Draft, check the reader facts and draft, and render the two sets of findings."""
+-    if reader.get("schema_version") != "reader.v1.0":
+-        raise ValueError("审计输入需要 reader.v1.0")
+-    facts = collect_facts(reader)
++@dataclass(frozen=True)
++class AuditReport:
++    reader: ReaderResult
++    markdown: str
++    corrected: int
++    differences: int
++    review: int
++    notes: list[str]
++
++
++def run_auditor(
++    reader: ReaderResult, source: PdfSource | SecHtmlSource, report_path: Path, taxonomy: Taxonomy
++) -> AuditReport:
++    """Draft, verify the original extraction, and prepare the corrected output."""
++    facts = collect_facts(reader.model_dump(mode="json"))
+     filing = SecHtmlFiling(source) if isinstance(source, SecHtmlSource) else Filing(source)
+     notes: list[str] = []
+ 
+     draft = default_plan(facts)
+     config = None
+     if draft is not None:
+-        company = reader["report"].get("company_name") or "当前公司"
++        company = reader.report.company_name or "当前公司"
+         try:
+             config = load_vllm_config()
+             draft = plan_draft(config, filing, facts, company)
+@@ -49,7 +63,15 @@
+         factual[key] = finding
+         if cell is not None:
+             cells[key] = cell
+-    rules = check_rules(facts, cells)
++    corrections = {}
++    for fact in reader.report.all_facts:
++        key = fact.fact_id
++        correction = correct_fact(fact, factual[key], cells.get(key), filing, source)
++        if correction is not None:
++            corrections[key] = correction
++    corrected = apply_corrections(reader, corrections, taxonomy)
++    corrected_data = corrected.model_dump(mode="json")
++    rules = check_rules(collect_facts(corrected_data), cells)
+     analysis = {
+         claim.id: check_claim(claim, facts[claim.fact_id], filing, factual[claim.fact_id], cells.get(claim.fact_id))
+         for claim in claims if claim.fact_id is not None
+@@ -65,16 +87,52 @@
+         if claim.id not in analysis:
+             analysis[claim.id] = Finding("review", "文字主张缺少已提交的原件核验")
+     markdown = render_analysis(
+-        reader, source, report_path, facts=facts, cells=cells, claims=claims, factual=factual,
++        corrected_data, source, report_path, facts=facts, corrections=corrections,
++        cells=cells, claims=claims, factual=factual,
+         analysis=analysis, rules=rules, disclosures=disclosures, notes=notes,
+     )
+-    write_analysis(report_path, markdown)
+-    findings = [*factual.values(), *analysis.values(), *(finding for _, _, finding in rules),
+-                *(finding for _, finding in disclosures.values())]
+-    return notes, sum(item.status == "difference" for item in findings), sum(item.status == "review" for item in findings)
++    findings = [
++        *(item for key, item in factual.items() if key not in corrections),
++        *(analysis[claim.id] for claim in claims if claim.kind != "amount"),
++        *(finding for _, _, finding in rules),
++        *(finding for _, finding in disclosures.values()),
++    ]
++    return AuditReport(
++        corrected, markdown, len(corrections),
++        sum(item.status == "difference" for item in findings),
++        sum(item.status == "review" for item in findings),
++        notes,
++    )
+ 
+ 
+-def audit_after_export(state: ReaderState) -> dict:
++def _publish(reader_path: Path, original: bytes, report_path: Path, audit: AuditReport) -> None:
++    """Commit the checked result under the same lock as the reader's export."""
++    reader_path = reader_path.resolve()
++    with result_lock(reader_path), ExitStack() as staged:
++        if reader_path.read_bytes() != original:
++            raise ValueError("审计期间目标 JSON 已被改写，请对该输出路径重新运行")
++        report = staged.enter_context(stage_file(report_path, audit.markdown.encode("utf-8"), mode=0o600))
++        if not audit.corrected:
++            report.replace(report_path)
++            return
++
++        result = staged.enter_context(stage_file(reader_path, result_bytes(audit.reader)))
++        previous_report = None
++        if report_path.exists():
++            previous_report = staged.enter_context(stage_file(report_path, report_path.read_bytes()))
++        try:
++            report.replace(report_path)
++            result.replace(reader_path)
++        except BaseException:
++            if not report.exists() and result.exists():
++                if previous_report is None:
++                    report_path.unlink(missing_ok=True)
++                else:
++                    previous_report.replace(report_path)
++            raise
++
++
++def audit_after_export(state: ReaderState, *, taxonomy: Taxonomy) -> dict:
+     """The graph invokes this node on every return from export_result."""
+     result = state.get("result")
+     if result is None or result.status.value not in {"success", "partial"}:
+@@ -90,18 +148,33 @@
+         if options.output_path else reader_path.with_name("analysis.md")
+     )
+     try:
+-        if not options.output_path:
++        if not options.output_path and not reader_path.exists():
+             write_result(result, reader_path)
+-        reader = json.loads(reader_path.read_text(encoding="utf-8"))
+-        if reader.get("run_id") != result.run_id:
++        original = reader_path.read_bytes()
++        reader = ReaderResult.model_validate_json(original)
++        if reader.run_id != result.run_id:
+             raise ValueError("导出的 JSON 运行编号与本次原件记录不同")
++        reader = reader.model_copy(update={"pipeline": result.pipeline})
+         if isinstance(source, SecHtmlSource):
+             source = source.snapshot(Path("out/finreporting") / result.run_id / "original")
+-        notes, differences, review = run_auditor(reader, source, report_path)
++        # A retry can see this run's corrected output after the first publication.
++        # Use the pre-audit graph result to reconstruct the same change record in that case.
++        audit = run_auditor(reader if reader == result else result, source, report_path, taxonomy)
++        if reader != result and reader != audit.reader:
++            raise ValueError("当前 JSON 与本次导出的结果或已核实的修正不一致")
++        _publish(reader_path, original, report_path, audit)
+     except Exception as exc:
+         return {"audit": AuditOutcome("failed", f"{type(exc).__name__}: {str(exc)[:260]}", reader_path)}
+-    status = "partial" if notes else "completed"
+-    message = f"有差异 {differences} 项，待复核 {review} 项"
+-    if notes:
+-        message += f"。{notes[0]}"
+-    return {"audit": AuditOutcome(status, message, reader_path, report_path)}
++    status = "partial" if audit.notes else "completed"
++    message = f"JSON 已修正 {audit.corrected} 条事实，有差异 {audit.differences} 项，待复核 {audit.review} 项"
++    if audit.notes:
++        message += f"。{audit.notes[0]}"
++    outcome = {"audit": AuditOutcome(status, message, reader_path, report_path)}
++    if audit.corrected:
++        outcome.update(
++            result=audit.reader, status=audit.reader.status,
++            facts=audit.reader.report.all_facts, document=audit.reader.report.document,
++            issues=audit.reader.issues, coverage=audit.reader.metrics.coverage,
++            stats={key: getattr(audit.reader.metrics, key, value) for key, value in state.get("stats", {}).items()},
++        )
++    return outcome
+diff --git a/src/finreader/export/json_export.py b/src/finreader/export/json_export.py
+--- a/src/finreader/export/json_export.py
++++ b/src/finreader/export/json_export.py
+@@ -3,15 +3,50 @@
+ from __future__ import annotations
+ 
+ import json
++from collections.abc import Iterator
++from contextlib import contextmanager
+ from pathlib import Path
++from stat import S_IMODE
++from uuid import uuid4
++
++from filelock import FileLock
+ 
+ from ..models import ReaderResult
+ 
+ 
++def result_bytes(result: ReaderResult) -> bytes:
++    return (result.model_dump_json(indent=2) + "\n").encode("utf-8")
++
++
++def result_lock(path: Path) -> FileLock:
++    path = path.resolve()
++    path.parent.mkdir(parents=True, exist_ok=True)
++    return FileLock(path.with_name(f".{path.name}.lock"))
++
++
++@contextmanager
++def stage_file(path: Path, data: bytes, *, mode: int | None = None) -> Iterator[Path]:
++    """Prepare a same-directory file for atomic replacement."""
++    path.parent.mkdir(parents=True, exist_ok=True)
++    temporary = path.with_name(f".{path.name}.{uuid4().hex}.tmp")
++    with temporary.open("xb") as stream:
++        try:
++            stream.write(data)
++            stream.close()
++            if path.exists():
++                mode = S_IMODE(path.stat().st_mode)
++            if mode is not None:
++                temporary.chmod(mode)
++            yield temporary
++        finally:
++            temporary.unlink(missing_ok=True)
++
++
+ def write_result(result: ReaderResult, path: str | Path) -> Path:
+     p = Path(path)
+-    p.parent.mkdir(parents=True, exist_ok=True)
+-    p.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8")
++    target = p.resolve()
++    with result_lock(target), stage_file(target, result_bytes(result)) as temporary:
++        temporary.replace(target)
+     return p
+ 
+ 
+diff --git a/src/finreader/export/result_builder.py b/src/finreader/export/result_builder.py
+--- a/src/finreader/export/result_builder.py
++++ b/src/finreader/export/result_builder.py
+@@ -5,9 +5,9 @@
+ import time
+ from datetime import datetime
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ 
+ from ..concepts import Taxonomy
+-from ..graph.state import RunOptions
+ from ..models import (
+     SCHEMA_VERSION,
+     AuditorHints,
+@@ -31,6 +31,9 @@
+     StatementType,
+ )
+ 
++if TYPE_CHECKING:
++    from ..graph.state import RunOptions
++
+ ORDER = (StatementType.BALANCE_SHEET, StatementType.INCOME_STATEMENT, StatementType.CASH_FLOW_STATEMENT)
+ 
+ 
+@@ -45,7 +48,7 @@
+     )
+ 
+ 
+-def _periods(facts: list[FinancialFact]) -> list[ReportPeriod]:
++def periods_from_facts(facts: list[FinancialFact]) -> list[ReportPeriod]:
+     seen: dict[tuple, ReportPeriod] = {}
+     for fact in facts:
+         key = (fact.period_type, fact.period_start, fact.period_end)
+@@ -95,7 +98,7 @@
+                 currency=next((f.currency for f in group if f.currency), None),
+                 unit_label=None,
+                 scale=group[0].scale,
+-                periods=_periods(group),
++                periods=periods_from_facts(group),
+                 page_numbers=[],
+                 table_ids=[],
+                 facts=group,
+@@ -105,7 +108,7 @@
+             )
+         )
+ 
+-    periods = _periods(facts)
++    periods = periods_from_facts(facts)
+     metrics = ReaderMetrics(
+         statements_found=len(statements),
+         statements_expected=3,
+@@ -155,4 +158,4 @@
+     )
+ 
+ 
+-__all__ = ["build_result", "stub_document", "time"]
++__all__ = ["build_result", "periods_from_facts", "stub_document", "time"]
+diff --git a/src/finreader/graph/builder.py b/src/finreader/graph/builder.py
+--- a/src/finreader/graph/builder.py
++++ b/src/finreader/graph/builder.py
+@@ -5,6 +5,7 @@
+ import time
+ import uuid
+ from datetime import datetime
++from functools import partial
+ from typing import Callable
+ 
+ from langgraph.graph import END, START, StateGraph
+@@ -74,7 +75,7 @@
+     graph.add_node("load_finreporting", _timed("load_finreporting", nodes.load_finreporting))
+     graph.add_node("validate", _timed("validate", nodes.validate))
+     graph.add_node("export_result", _timed("export_result", nodes.export_result))
+-    graph.add_node("audit_result", audit_after_export)
++    graph.add_node("audit_result", partial(audit_after_export, taxonomy=deps.taxonomy))
+     graph.add_node("fail_run", _timed("fail_run", nodes.fail_run))
+ 
+     graph.add_edge(START, "load_finreporting")
+diff --git a/tests/test_audit_workflow.py b/tests/test_audit_workflow.py
+--- a/tests/test_audit_workflow.py
++++ b/tests/test_audit_workflow.py
+@@ -17,4 +17,5 @@
+ from finreader.filing_source import PdfSource, pdf_fingerprint
+ from finreader.graph import RunOptions, run_reader
++from finreader.models import ReaderResult
+ 
+ 
+@@ -71,5 +72,8 @@
+         }
+         for statement, values in rows.items():
+-            pd.DataFrame([{**common, **values}]).to_excel(sheet, sheet_name=f"CN_FIN_{statement}", index=False)
++            row = {**common, **values}
++            if statement == "BS":
++                row["reported_unit"] = "元"
++            pd.DataFrame([row]).to_excel(sheet, sheet_name=f"CN_FIN_{statement}", index=False)
+     return path
+ 
+@@ -169,7 +173,11 @@
+     assert outcome.status == "completed", outcome.message
+ 
+-    original_facts = json.loads(outcome.reader_path.read_text())["report"]["statements"][0]["facts"]
+-    original_asset = next(fact for fact in original_facts if fact["canonical_name"] == "total_assets")
+-    assert original_asset["value"] == "98000"
++    exported = ReaderResult.model_validate_json(outcome.reader_path.read_bytes())
++    assert exported == state["result"]
++    asset = next(fact for fact in exported.report.all_facts if fact.canonical_name == "total_assets")
++    assert asset.value == 100_000
++    assert asset.raw_value == 100 and asset.raw_value_text == "100" and asset.scale == 1000
++    assert asset.value == asset.raw_value * asset.scale
++    assert asset.source.page == 1 and asset.evidence[0].extraction_method.value == "pdf_text_row"
+     report = outcome.report_path.read_text()
+     assert "资产总计为 100,000 元[^" in report
+@@ -178,5 +186,9 @@
+     assert "原年报文字与表格对照" in report
+     assert "表格值 120,000" in report
+-    assert "| 98,000 元 | 100,000 元 | 2,000 | 有差异" in report
++    assert "| 98 元 | 100,000 元 | 99,902 | 已修正" in report
++    assert "## ReaderResult JSON 修正记录" in report
++    assert "| `value` | `98` | `100000` | [^" in report
++    assert "| `scale` | `1` | `1000` | [^" in report
++    assert "JSON 数值差额 0" in report
+     assert "原年报第 3 页" in report
+ 
+diff --git a/tests/test_sec_filing_audit.py b/tests/test_sec_filing_audit.py
+--- a/tests/test_sec_filing_audit.py
++++ b/tests/test_sec_filing_audit.py
+@@ -12,9 +12,11 @@
+ import pytest
+ 
+ from finreader.adapters import finreporting
+-from finreader.audit import planner
++from finreader.audit import planner, workflow
+ from finreader.cli import main
++from finreader.export.json_export import write_result
+ from finreader.filing_source import SecHtmlSource
++from finreader.graph import builder
+ 
+ 
+ @pytest.fixture
+@@ -33,7 +35,7 @@
+               </xbrli:context>
+               <xbrli:context id="year">
+                 <xbrli:entity><xbrli:identifier>0000000001</xbrli:identifier></xbrli:entity>
+-                <xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate>
++                <xbrli:period><xbrli:startDate>2025-01-02</xbrli:startDate>
+                   <xbrli:endDate>2025-12-31</xbrli:endDate></xbrli:period>
+               </xbrli:context>
+               <xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>
+@@ -117,12 +119,26 @@
+     assert main(["edgar", "TEST", "--out", str(out)], sec_source=sec_source) == 0
+     assert "audit completed" in capsys.readouterr().out
+     reader = json.loads(out.read_text())
++    statements = {statement["statement"]: statement for statement in reader["report"]["statements"]}
++    assets = statements["balance_sheet"]["facts"][0]
++    assert assets["value"] == assets["raw_value"] == "100000000"
++    assert assets["scale"] == 1
++    assert assets["evidence"][0]["xbrl"]["source_document"] == "test-10-k.html#assets"
++    periods = reader["report"]["periods"]
++    assert {p["period_start"] for p in periods if p["period_type"] == "duration"} == {"2025-01-02"}
++    for statement_type in ("income_statement", "cash_flow_statement"):
++        statement = statements[statement_type]
++        assert statement["periods"][0]["period_start"] == "2025-01-02"
++        fact = statement["facts"][0]
++        assert fact["period_start"] == "2025-01-02"
++        assert fact["evidence"][0]["xbrl"]["period_start"] == fact["period_start"]
+     report = out.with_suffix(".analysis.md").read_text()
+     assert sec_source.accession in report and sec_source.sha256 in report
+     assert all(f"test-10-k.html#{anchor})" in report for anchor in ("assets", "revenue", "investing", "discussion"))
+     assert "#note-assets" not in report
+     assert "99,000,000 USD | 100,000,000 USD" in report
+     assert "-10,000,000 USD | -10,000,000 USD" in report
++    assert "| `period_start` | `2025-01-01` | `2025-01-02` | [^" in report
+     snapshot = Path("out/finreporting") / reader["run_id"] / "original" / sec_source.path.name
+     assert snapshot.read_bytes() == sec_source.path.read_bytes()
+ 
+@@ -138,3 +154,81 @@
+     assert out.is_file()
+     assert not out.with_suffix(".analysis.md").exists()
+     assert reason in capsys.readouterr().out
++
++
++def test_sec_html_conflicting_cells_are_not_written_back(sec_source, tmp_path, monkeypatch):
++    text = sec_source.path.read_text()
++    duplicate = """<tr><td>Total assets</td><td>
++        <ix:nonFraction id="other-assets" name="us-gaap:Assets"
++          contextRef="instant" unitRef="usd" scale="6">110</ix:nonFraction>
++        </td></tr>"""
++    changes = text.replace("</tr></table></div>", f"</tr>{duplicate}</table></div>", 1)
++    sec_source.path.write_text(changes)
++    source = replace(sec_source, sha256=hashlib.sha256(sec_source.path.read_bytes()).hexdigest())
++    monkeypatch.setenv("FINREADER_VLLM_CONFIG", str(tmp_path / "absent.yaml"))
++    out = Path("results/test.json")
++    assert main(["edgar", "TEST", "--out", str(out)], sec_source=source) == 0
++    reader = json.loads(out.read_text())
++    assert reader["report"]["statements"][0]["facts"][0]["value"] == "99000000"
++    report = out.with_suffix(".analysis.md").read_text()
++    assert "原件同口径单元格有多个候选值" in report
++    correction_log = report.split("## ReaderResult JSON 修正记录")[1].split("## 三表勾稽")[0]
++    assert "FR-BS-total_assets" not in correction_log
++
++
++def test_writeback_failure_restores_previous_report(sec_source, tmp_path, monkeypatch, capsys):
++    monkeypatch.setenv("FINREADER_VLLM_CONFIG", str(tmp_path / "absent.yaml"))
++    out = tmp_path / "results/test.json"
++    out.parent.mkdir()
++    old_report = out.with_suffix(".analysis.md")
++    old_report.write_text("previous report")
++    real_replace = Path.replace
++
++    def interrupted(source_path, target):
++        # The first export has a wrong asset amount. Fail on the audited JSON write.
++        if target == out and b"finreader.audit.sec_filing" in source_path.read_bytes():
++            raise OSError("simulated JSON publication failure")
++        return real_replace(source_path, target)
++
++    monkeypatch.setattr(Path, "replace", interrupted)
++    assert main(["edgar", "TEST", "--out", str(out)], sec_source=sec_source) == 1
++    reader = json.loads(out.read_text())
++    assert reader["report"]["statements"][0]["facts"][0]["value"] == "99000000"
++    assert old_report.read_text() == "previous report"
++    assert "audit failed" in capsys.readouterr().out
++
++
++def test_stale_audit_keeps_a_newer_export(sec_source, tmp_path, monkeypatch, capsys):
++    monkeypatch.setenv("FINREADER_VLLM_CONFIG", str(tmp_path / "absent.yaml"))
++    out = Path("results/test.json")
++    run_auditor = workflow.run_auditor
++
++    def reexport(reader, *args):
++        audit = run_auditor(reader, *args)
++        write_result(reader.model_copy(update={"run_id": "newer-run"}), out)
++        return audit
++
++    monkeypatch.setattr(workflow, "run_auditor", reexport)
++    assert main(["edgar", "TEST", "--out", str(out)], sec_source=sec_source) == 1
++    reader = json.loads(out.read_text())
++    assert reader["run_id"] == "newer-run"
++    assert not out.with_suffix(".analysis.md").exists()
++    assert "审计期间目标 JSON 已被改写" in capsys.readouterr().out
++
++
++def test_retry_keeps_the_correction_record(sec_source, tmp_path, monkeypatch):
++    monkeypatch.setenv("FINREADER_VLLM_CONFIG", str(tmp_path / "absent.yaml"))
++    out = Path("results/test.json")
++    report = out.with_suffix(".analysis.md")
++
++    def retry(state, *, taxonomy):
++        first = workflow.audit_after_export(state, taxonomy=taxonomy)
++        before = out.read_bytes(), report.read_bytes()
++        second = workflow.audit_after_export(state, taxonomy=taxonomy)
++        assert first == second
++        assert before == (out.read_bytes(), report.read_bytes())
++        return second
++
++    monkeypatch.setattr(builder, "audit_after_export", retry)
++    assert main(["edgar", "TEST", "--out", str(out)], sec_source=sec_source) == 0
++    assert "## ReaderResult JSON 修正记录" in report.read_text()

@@ -40,7 +40,6 @@ finreader cn 300750 --out out/catl.json
 
 我在 annual-reports-10 里面准备了 10 份知名公司的官方年报，可以这样运行：
 ```bash
-python -m pip install 'lxml>=4.9.0'
 bash annual-reports-10/run_reports.sh
 ```
 

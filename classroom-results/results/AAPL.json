@@ -1,15 +1,15 @@
 {
   "schema_version": "reader.v1.0",
-  "run_id": "20261123T223201-563694",
-  "generated_at": "2026-11-23T22:32:01.180976-08:00",
+  "run_id": "20261124T013856-533a16",
+  "generated_at": "2026-11-24T01:38:56.575524-08:00",
   "status": "success",
   "report": {
-    "report_id": "REP-20261123T223201-563694",
+    "report_id": "REP-20261124T013856-533a16",
     "document": {
       "file": "AAPL (US FinReporting)",
       "format": "finreporting",
-      "file_size_bytes": 13868,
-      "sha256": "f69304cdc56d233b3f288bc31af39af8cd122c6b6c058f1c997b098f7c86775c",
+      "file_size_bytes": 13870,
+      "sha256": "19ba0595bc2f2ba6a1a4f926a9aecc3e48f634245a1d697a3c4c28a84e14da98",
       "page_count": null,
       "company_name": "AAPL",
       "company_name_source": "finreporting:us",
@@ -32,7 +32,7 @@
     "periods": [
       {
         "period_type": "duration",
-        "period_start": "2025-09-27",
+        "period_start": "2025-09-28",
         "period_end": "2026-09-26",
         "fiscal_year": 2026,
         "label": "FY2026",
@@ -1808,7 +1808,7 @@
         "periods": [
           {
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "label": "FY2026",
@@ -1831,7 +1831,7 @@
             "scale": 1,
             "raw_value": "478834000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -1839,7 +1839,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -1847,14 +1847,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-total_revenue",
+                "evidence_id": "E-audit-ix-f-76",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -1862,30 +1862,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "RevenueFromContractWithCustomerExcludingAssessedTax = 478834000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Total net sales 478,834 416,161 391,035",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "478834000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "478,834",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-76"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-76"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -1906,7 +1906,7 @@
             "scale": 1,
             "raw_value": "14720306000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -1914,7 +1914,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -1922,14 +1922,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-shares_outstanding_diluted",
+                "evidence_id": "E-audit-ix-f-124",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -1937,30 +1937,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "shares_outstanding_diluted = 14720306000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Diluted 14,720,306 15,004,697 15,408,095",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "shares_outstanding_diluted",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "14720306000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "concept": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "shares",
+                  "decimals": -3,
+                  "value_text": "14,720,306",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-124"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-124"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -1981,7 +1981,7 @@
             "scale": 1,
             "raw_value": "14661935000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -1989,7 +1989,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -1997,14 +1997,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-shares_outstanding_basic",
+                "evidence_id": "E-audit-ix-f-121",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2012,30 +2012,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "shares_outstanding_basic = 14661935000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Basic 14,661,935 14,948,500 15,343,783",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "shares_outstanding_basic",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "14661935000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "concept": "us-gaap:WeightedAverageNumberOfSharesOutstandingBasic",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "shares",
+                  "decimals": -3,
+                  "value_text": "14,661,935",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-121"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-121"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2056,7 +2056,7 @@
             "scale": 1,
             "raw_value": "27062000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2064,7 +2064,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2072,14 +2072,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-provision_for_income_taxes",
+                "evidence_id": "E-audit-ix-f-109",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2087,30 +2087,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "provision_for_income_taxes = 27062000000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Provision for income taxes 27,062 20,719 29,749",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "provision_for_income_taxes",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "27062000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "concept": "us-gaap:IncomeTaxExpenseBenefit",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "usd",
+                  "decimals": -6,
+                  "value_text": "27,062",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-109"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-109"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2131,7 +2131,7 @@
             "scale": 1,
             "raw_value": "158063000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2139,7 +2139,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2147,14 +2147,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-operating_income",
+                "evidence_id": "E-audit-ix-f-100",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2162,30 +2162,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "OperatingIncomeLoss = 158063000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Operating income 158,063 133,050 123,216",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "OperatingIncomeLoss",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:OperatingIncomeLoss",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "158063000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "158,063",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-100"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-100"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2206,7 +2206,7 @@
             "scale": 1,
             "raw_value": "75539000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2214,7 +2214,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2222,14 +2222,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-operating_expenses",
+                "evidence_id": "E-audit-ix-f-97",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2237,30 +2237,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "operating_expenses = 75539000000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Total operating expenses 75,539 62,151 57,467",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "operating_expenses",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "75539000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "concept": "us-gaap:OperatingExpenses",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "usd",
+                  "decimals": -6,
+                  "value_text": "75,539",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-97"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-97"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2281,7 +2281,7 @@
             "scale": 1,
             "raw_value": "1174000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2289,7 +2289,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2297,14 +2297,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-non_operating_income_expense_net",
+                "evidence_id": "E-audit-ix-f-103",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2312,30 +2312,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "non_operating_income_expense_net = 1174000000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Other income/(expense), net 1,174 (321) 269",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "non_operating_income_expense_net",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "1174000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "concept": "us-gaap:NonoperatingIncomeExpense",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "usd",
+                  "decimals": -6,
+                  "value_text": "1,174",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-103"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-103"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2356,7 +2356,7 @@
             "scale": 1,
             "raw_value": "8.98",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2364,7 +2364,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2372,14 +2372,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-net_income_per_share_diluted",
+                "evidence_id": "E-audit-ix-f-118",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2387,30 +2387,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "net_income_per_share_diluted = 8.98 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Diluted $ 8.98 $ 7.46 $ 6.08",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "net_income_per_share_diluted",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
+                  "concept": "us-gaap:EarningsPerShareDiluted",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "usdPerShare",
+                  "decimals": 2,
                   "value_text": "8.98",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-118"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-118"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2431,7 +2431,7 @@
             "scale": 1,
             "raw_value": "9.01",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2439,7 +2439,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2447,14 +2447,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-net_income_per_share_basic",
+                "evidence_id": "E-audit-ix-f-115",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2462,30 +2462,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "EarningsPerShareBasic = 9.01 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Basic $ 9.01 $ 7.49 $ 6.11",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "EarningsPerShareBasic",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:EarningsPerShareBasic",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usdPerShare",
                   "decimals": 2,
                   "value_text": "9.01",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-115"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-115"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2506,7 +2506,7 @@
             "scale": 1,
             "raw_value": "132175000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2514,7 +2514,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2522,14 +2522,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-net_income",
+                "evidence_id": "E-audit-ix-f-112",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2537,30 +2537,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "NetIncomeLoss = 132175000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Net income $ 132,175 $ 112,010 $ 93,736",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "NetIncomeLoss",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:NetIncomeLoss",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "132175000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "132,175",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-112"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-112"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2581,7 +2581,7 @@
             "scale": 1,
             "raw_value": "159237000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2589,7 +2589,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2597,14 +2597,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-income_before_income_taxes",
+                "evidence_id": "E-audit-ix-f-106",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2612,30 +2612,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest = 159237000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Income before provision for income taxes 159,237 132,729 123,485",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "159237000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "159,237",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-106"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-106"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2656,7 +2656,7 @@
             "scale": 1,
             "raw_value": "233602000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2664,7 +2664,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2672,14 +2672,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-gross_profit",
+                "evidence_id": "E-audit-ix-f-88",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2687,30 +2687,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "gross_profit = 233602000000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Gross margin 233,602 195,201 180,683",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "gross_profit",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "233602000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "concept": "us-gaap:GrossProfit",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "usd",
+                  "decimals": -6,
+                  "value_text": "233,602",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-88"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-88"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2731,7 +2731,7 @@
             "scale": 1,
             "raw_value": "245232000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2739,7 +2739,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2747,14 +2747,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "income_statement (FinReporting US_FIN_IS)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-cost_of_revenue",
+                "evidence_id": "E-audit-ix-f-85",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2762,30 +2762,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "income_statement (FinReporting US_FIN_IS)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF OPERATIONS",
                   "char_range": null
                 },
-                "original_text": "cost_of_revenue = 245232000000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Total cost of sales 245,232 220,960 210,352",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "cost_of_revenue",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "245232000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "concept": "us-gaap:CostOfGoodsAndServicesSold",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-1",
+                  "unit_ref": "usd",
+                  "decimals": -6,
+                  "value_text": "245,232",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-85"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-85"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2808,7 +2808,7 @@
         "periods": [
           {
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "label": "FY2026",
@@ -2831,7 +2831,7 @@
             "scale": 1,
             "raw_value": "132175000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2839,7 +2839,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2847,14 +2847,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-CF-net_income",
+                "evidence_id": "E-audit-ix-f-277",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2862,30 +2862,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                   "char_range": null
                 },
-                "original_text": "NetIncomeLoss = 132175000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Net income 132,175 112,010 93,736",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "NetIncomeLoss",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:NetIncomeLoss",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "132175000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "132,175",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-277"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-277"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2906,7 +2906,7 @@
             "scale": 1,
             "raw_value": "371000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2914,7 +2914,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2922,14 +2922,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-CF-net_change_in_cash",
+                "evidence_id": "E-audit-ix-f-352",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -2937,30 +2937,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                   "char_range": null
                 },
-                "original_text": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect = 371000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Increase/(Decrease) in cash, cash equivalents, and restricted cash and cash equivalents 371 5,991 (794)",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "371000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "371",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-352"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-352"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2981,7 +2981,7 @@
             "scale": 1,
             "raw_value": "145097000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -2989,7 +2989,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -2997,14 +2997,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-CF-net_cash_operating",
+                "evidence_id": "E-audit-ix-f-307",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -3012,30 +3012,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                   "char_range": null
                 },
-                "original_text": "NetCashProvidedByUsedInOperatingActivities = 145097000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Cash generated by operating activities 145,097 111,482 118,254",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "NetCashProvidedByUsedInOperatingActivities",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "145097000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "145,097",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-307"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-307"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -3056,7 +3056,7 @@
             "scale": 1,
             "raw_value": "-17280000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -3064,7 +3064,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -3072,14 +3072,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-CF-net_cash_investing",
+                "evidence_id": "E-audit-ix-f-325",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -3087,30 +3087,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                   "char_range": null
                 },
-                "original_text": "NetCashProvidedByUsedInInvestingActivities = -17280000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Cash generated by/(used in) investing activities (17,280) 15,195 2,935",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "NetCashProvidedByUsedInInvestingActivities",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "-17280000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "17,280",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-325"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-325"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -3131,7 +3131,7 @@
             "scale": 1,
             "raw_value": "-127446000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -3139,7 +3139,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -3147,14 +3147,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-CF-net_cash_financing",
+                "evidence_id": "E-audit-ix-f-349",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -3162,30 +3162,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                   "char_range": null
                 },
-                "original_text": "NetCashProvidedByUsedInFinancingActivities = -127446000000 (c-1)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Cash used in financing activities (127,446) (120,686) (121,983)",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "NetCashProvidedByUsedInFinancingActivities",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-1",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "-127446000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "127,446",
+                  "entity_identifier": "0000320193",
+                  "period_start": "2025-09-28",
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-349"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-349"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -3206,7 +3206,7 @@
             "scale": 1,
             "raw_value": "36305000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -3214,7 +3214,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -3222,14 +3222,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-CF-cash_end_of_period",
+                "evidence_id": "E-audit-ix-f-355",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -3237,30 +3237,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                   "char_range": null
                 },
-                "original_text": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents = 36305000000 (c-19)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Cash, cash equivalents, and restricted cash and cash equivalents, ending balances $ 36,305 $ 35,934 $ 29,943",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
-                  "namespace_uri": null,
+                  "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
                   "context_ref": "c-19",
                   "unit_ref": "usd",
                   "decimals": -6,
-                  "value_text": "36305000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
+                  "value_text": "36,305",
+                  "entity_identifier": "0000320193",
+                  "period_start": null,
                   "period_end": "2026-09-26",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-355"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-355"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -3281,7 +3281,7 @@
             "scale": 1,
             "raw_value": "35934000000",
             "period_type": "duration",
-            "period_start": "2025-09-27",
+            "period_start": "2025-09-28",
             "period_end": "2026-09-26",
             "fiscal_year": 2026,
             "period_label": "FY2026",
@@ -3289,7 +3289,7 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "AAPL (US FinReporting)",
+              "file": "AAPL-APPLE-FY2026-10-K.html",
               "page": null,
               "page_end": null,
               "bbox": null,
@@ -3297,14 +3297,14 @@
               "row_index": null,
               "column_index": null,
               "line_index": null,
-              "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+              "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-CF-cash_beginning_of_period",
+                "evidence_id": "E-audit-ix-f-274",
                 "location": {
-                  "file": "AAPL (US FinReporting)",
+                  "file": "AAPL-APPLE-FY2026-10-K.html",
                   "page": null,
                   "page_end": null,
                   "bbox": null,
@@ -3312,30 +3312,30 @@
                   "row_index": null,
                   "column_index": null,
                   "line_index": null,
-                  "section_heading": "cash_flow_statement (FinReporting US_FIN_CF)",
+                  "section_heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
                   "char_range": null
                 },
-                "original_text": "cash_beginning_of_period = 35934000000 (no context)",
-                "parser": "finreporting.us.workbook",
-                "extraction_method": "xbrl_fact",
+                "original_text": "Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances $ 35,934 $ 29,943 $ 30,737",
+                "parser": "finreader.audit.sec_filing",
+                "extraction_method": "ixbrl_fact",
                 "xbrl": {
-                  "concept": "cash_beginning_of_period",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "35934000000",
-                  "entity_identifier": null,
-                  "period_start": "2025-09-27",
-                  "period_end": "2026-09-26",
+                  "concept": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+                  "namespace_uri": "http://fasb.org/us-gaap/2026",
+                  "context_ref": "c-20",
+                  "unit_ref": "usd",
+                  "decimals": -6,
+                  "value_text": "35,934",
+                  "entity_identifier": "0000320193",
+                  "period_start": null,
+                  "period_end": "2025-09-27",
                   "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "AAPL (US FinReporting)"
+                  "is_inline": true,
+                  "source_document": "AAPL-APPLE-FY2026-10-K.html#f-274"
                 },
-                "notes": null
+                "notes": "复核原件锚点 #f-274"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "ixbrl_fact",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -3372,10 +3372,10 @@
       "income_statement": 1.0,
       "cash_flow_statement": 1.0
     },
-    "total_duration_ms": 68.77,
+    "total_duration_ms": 56.18,
     "stage_durations_ms": {
-      "load_finreporting": 68.54,
-      "validate": 0.23
+      "load_finreporting": 56.05,
+      "validate": 0.13
     }
   },
   "llm_usage": {
@@ -3394,8 +3394,8 @@
     "nodes": [
       {
         "node": "load_finreporting",
-        "started_at": "2026-11-23T22:32:01.110180-08:00",
-        "duration_ms": 68.54,
+        "started_at": "2026-11-24T01:38:56.517997-08:00",
+        "duration_ms": 56.05,
         "status": "ok",
         "message": null,
         "counters": {
@@ -3406,13 +3406,22 @@
       },
       {
         "node": "validate",
-        "started_at": "2026-11-23T22:32:01.180031-08:00",
-        "duration_ms": 0.23,
+        "started_at": "2026-11-24T01:38:56.574843-08:00",
+        "duration_ms": 0.13,
         "status": "ok",
         "message": null,
         "counters": {
           "issues": 0
         },
+        "error": null
+      },
+      {
+        "node": "export_result",
+        "started_at": "2026-11-24T01:38:56.575371-08:00",
+        "duration_ms": 44.52,
+        "status": "ok",
+        "message": null,
+        "counters": {},
         "error": null
       }
     ],

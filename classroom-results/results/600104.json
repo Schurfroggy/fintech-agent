@@ -1,15 +1,15 @@
 {
   "schema_version": "reader.v1.0",
-  "run_id": "20261123T214905-eb64d4",
-  "generated_at": "2026-11-23T21:50:43.563625-08:00",
+  "run_id": "20261124T013334-80ebd8",
+  "generated_at": "2026-11-24T01:35:11.911801-08:00",
   "status": "success",
   "report": {
-    "report_id": "REP-20261123T214905-eb64d4",
+    "report_id": "REP-20261124T013334-80ebd8",
     "document": {
       "file": "600104 (CN FinReporting)",
       "format": "finreporting",
-      "file_size_bytes": 35084,
-      "sha256": "e6c9b6a717415da27d94b8f0f845d21f3771520c01ed88015bcc817dba2a8c57",
+      "file_size_bytes": 35081,
+      "sha256": "e24c633f0c969e843156066a251c393709e1e9757b96b05224f0b387ff97646b",
       "page_count": null,
       "company_name": "600104",
       "company_name_source": "finreporting:cn",
@@ -223,13 +223,13 @@
             "statement": "balance_sheet",
             "canonical_name": "total_liabilities",
             "original_name": "total_liabilities",
-            "value": "598901900294",
-            "raw_value_text": "598901900294",
+            "value": "598901900294.88",
+            "raw_value_text": "598,901,900,294.88",
             "value_status": "present",
             "currency": "CNY",
             "unit": "currency",
             "scale": 1,
-            "raw_value": "598901900294",
+            "raw_value": "598901900294.88",
             "period_type": "instant",
             "period_start": null,
             "period_end": "2025-12-31",
@@ -239,53 +239,40 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "600104 (CN FinReporting)",
+              "file": "600104-SAIC-2025.pdf",
               "page": 66,
               "page_end": null,
               "bbox": null,
               "table_id": null,
               "row_index": null,
               "column_index": null,
-              "line_index": null,
-              "section_heading": "balance_sheet (FinReporting CN_FIN_BS)",
+              "line_index": 47,
+              "section_heading": "合并资产负债表",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-BS-total_liabilities",
+                "evidence_id": "E-audit-p66-l48-c1",
                 "location": {
-                  "file": "600104 (CN FinReporting)",
+                  "file": "600104-SAIC-2025.pdf",
                   "page": 66,
                   "page_end": null,
                   "bbox": null,
                   "table_id": null,
                   "row_index": null,
                   "column_index": null,
-                  "line_index": null,
-                  "section_heading": "balance_sheet (FinReporting CN_FIN_BS)",
+                  "line_index": 47,
+                  "section_heading": "合并资产负债表",
                   "char_range": null
                 },
-                "original_text": "total_liabilities = 598901900294 (no context)",
-                "parser": "finreporting.cn.workbook",
-                "extraction_method": "xbrl_fact",
-                "xbrl": {
-                  "concept": "total_liabilities",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "598901900294",
-                  "entity_identifier": null,
-                  "period_start": null,
-                  "period_end": "2025-12-31",
-                  "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "600104 (CN FinReporting)"
-                },
-                "notes": null
+                "original_text": "负债合计 598,901,900,294.88 610,408,436,400.66",
+                "parser": "finreader.audit.filing",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": "按原件主表复核"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "pdf_text_row",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -2648,13 +2635,13 @@
             "statement": "income_statement",
             "canonical_name": "cost_of_revenue",
             "original_name": "cost_of_revenue",
-            "value": "648937963557.35",
-            "raw_value_text": "648937963557.35",
+            "value": "580943983649.41",
+            "raw_value_text": "580,943,983,649.41",
             "value_status": "present",
             "currency": "CNY",
             "unit": "currency",
             "scale": 1,
-            "raw_value": "648937963557.35",
+            "raw_value": "580943983649.41",
             "period_type": "duration",
             "period_start": "2025-01-01",
             "period_end": "2025-12-31",
@@ -2664,53 +2651,40 @@
             "consolidation_scope": "consolidated",
             "dimensions": {},
             "source": {
-              "file": "600104 (CN FinReporting)",
+              "file": "600104-SAIC-2025.pdf",
               "page": 69,
               "page_end": null,
               "bbox": null,
               "table_id": null,
               "row_index": null,
               "column_index": null,
-              "line_index": null,
-              "section_heading": "income_statement (FinReporting CN_FIN_IS)",
+              "line_index": 31,
+              "section_heading": "合并利润表",
               "char_range": null
             },
             "evidence": [
               {
-                "evidence_id": "E-IS-cost_of_revenue",
+                "evidence_id": "E-audit-p69-l32-c1",
                 "location": {
-                  "file": "600104 (CN FinReporting)",
+                  "file": "600104-SAIC-2025.pdf",
                   "page": 69,
                   "page_end": null,
                   "bbox": null,
                   "table_id": null,
                   "row_index": null,
                   "column_index": null,
-                  "line_index": null,
-                  "section_heading": "income_statement (FinReporting CN_FIN_IS)",
+                  "line_index": 31,
+                  "section_heading": "合并利润表",
                   "char_range": null
                 },
-                "original_text": "cost_of_revenue = 648937963557.35 (no context)",
-                "parser": "finreporting.cn.workbook",
-                "extraction_method": "xbrl_fact",
-                "xbrl": {
-                  "concept": "cost_of_revenue",
-                  "namespace_uri": null,
-                  "context_ref": null,
-                  "unit_ref": null,
-                  "decimals": null,
-                  "value_text": "648937963557.35",
-                  "entity_identifier": null,
-                  "period_start": "2025-01-01",
-                  "period_end": "2025-12-31",
-                  "dimensions": {},
-                  "is_inline": false,
-                  "source_document": "600104 (CN FinReporting)"
-                },
-                "notes": null
+                "original_text": "其中：营业成本 580,943,983,649.41 556,450,036,686.44",
+                "parser": "finreader.audit.filing",
+                "extraction_method": "pdf_text_row",
+                "xbrl": null,
+                "notes": "按原件主表复核"
               }
             ],
-            "extraction_method": "xbrl_fact",
+            "extraction_method": "pdf_text_row",
             "mapping_method": "xbrl_concept",
             "mapping_confidence": 0.95,
             "confidence": 0.95,
@@ -3372,9 +3346,9 @@
       "income_statement": 1.0,
       "cash_flow_statement": 1.0
     },
-    "total_duration_ms": 97720.95,
+    "total_duration_ms": 97237.76,
     "stage_durations_ms": {
-      "load_finreporting": 97720.8,
+      "load_finreporting": 97237.59,
       "validate": 0.16
     }
   },
@@ -3394,8 +3368,8 @@
     "nodes": [
       {
         "node": "load_finreporting",
-        "started_at": "2026-11-23T21:49:05.840959-08:00",
-        "duration_ms": 97720.8,
+        "started_at": "2026-11-24T01:33:34.672176-08:00",
+        "duration_ms": 97237.59,
         "status": "ok",
         "message": null,
         "counters": {
@@ -3406,13 +3380,22 @@
       },
       {
         "node": "validate",
-        "started_at": "2026-11-23T21:50:43.562812-08:00",
+        "started_at": "2026-11-24T01:35:11.911046-08:00",
         "duration_ms": 0.16,
         "status": "ok",
         "message": null,
         "counters": {
           "issues": 0
         },
+        "error": null
+      },
+      {
+        "node": "export_result",
+        "started_at": "2026-11-24T01:35:11.911635-08:00",
+        "duration_ms": 40.78,
+        "status": "ok",
+        "message": null,
+        "counters": {},
         "error": null
       }
     ],
