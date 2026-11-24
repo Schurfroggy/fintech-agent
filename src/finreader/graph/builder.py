@@ -5,6 +5,7 @@ from __future__ import annotations
 import time
 import uuid
 from datetime import datetime
+from functools import partial
 from typing import Callable
 
 from langgraph.graph import END, START, StateGraph
@@ -74,7 +75,7 @@ def build_graph(deps: GraphDeps, checkpointer=None):
     graph.add_node("load_finreporting", _timed("load_finreporting", nodes.load_finreporting))
     graph.add_node("validate", _timed("validate", nodes.validate))
     graph.add_node("export_result", _timed("export_result", nodes.export_result))
-    graph.add_node("audit_result", audit_after_export)
+    graph.add_node("audit_result", partial(audit_after_export, taxonomy=deps.taxonomy))
     graph.add_node("fail_run", _timed("fail_run", nodes.fail_run))
 
     graph.add_edge(START, "load_finreporting")

@@ -177,6 +177,7 @@ def _cells(pages: tuple[tuple[str, ...], ...], currency: str | None) -> Iterable
                 count += 1
             if count != len(table.periods):
                 continue
+            printed_tokens = line.split()[-count:]
             label = " ".join(tokens[:-count])
             text = line
             start_line = i + 1
@@ -207,7 +208,11 @@ def _cells(pages: tuple[tuple[str, ...], ...], currency: str | None) -> Iterable
                         unit_label=table.unit_label if unit == "currency" else "",
                         unit_page=table.unit_page if unit == "currency" else None,
                     )
-                    yield Cell(evidence, table.statement, table.scope, label, year, end, amount, scale, table.currency, unit)
+                    yield Cell(
+                        evidence, table.statement, table.scope, label, year, end, amount, scale,
+                        table.currency, unit,
+                        raw_text=printed_tokens[column - 1] if len(printed_tokens) == count else token,
+                    )
 
 
 class Filing:

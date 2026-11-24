@@ -7,12 +7,15 @@ import re
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from typing import TYPE_CHECKING
 from urllib.parse import quote
 
 from ..filing_source import PdfSource, SecHtmlSource
 from .checks import STATEMENTS, fact_label
 from .models import Cell, Claim, Evidence, Finding
+
+if TYPE_CHECKING:
+    from .corrections import FactCorrection
 
 _STATUS = {"verified": "核验一致", "difference": "有差异", "review": "待复核"}
 
@@ -23,8 +26,8 @@ def _text(value) -> str:
     return re.sub(r"([\\|*_\[\]\x60])", r"\\\1", text)
 
 
-def _code(value: str) -> str:
-    safe = " ".join(value.split()).replace("`", "′").replace("|", r"\|")
+def _code(value: object) -> str:
+    safe = " ".join(str(value).split()).replace("`", "′").replace("|", r"\|")
     return f"`{safe}`"
 
 
@@ -102,6 +105,7 @@ def render_analysis(
     report_path: Path,
     *,
     facts: dict[str, dict],
+    corrections: dict[str, FactCorrection],
     cells: dict[str, Cell],
     claims: list[Claim],
     factual: dict[str, Finding],
@@ -154,7 +158,8 @@ def render_analysis(
     lines.extend([
         "## ReaderResult 复核",
         "",
-        f"共 {len(facts)} 条事实。核验一致 {counts['verified']} 条，有差异 {counts['difference']} 条，待复核 {counts['review']} 条。",
+        f"共 {len(facts)} 条事实。核验一致 {counts['verified']} 条，已修正 {len(corrections)} 条，"
+        f"有差异 {counts['difference'] - len(corrections)} 条，待复核 {counts['review']} 条。",
         "",
         "| 事实 ID | 科目 | 抽取值 | 原件值 | 差额 | 复核结果 |",
         "| --- | --- | --- | --- | --- | --- |",
@@ -166,12 +171,29 @@ def render_analysis(
         observed = _amount(finding.disclosed, cell.unit, cell.currency) if cell else "待确认"
         delta = f"{finding.difference:,f}" if finding.difference is not None else "—"
         mark = footnotes.marker(finding.evidence)
+        status = "已修正" if key in corrections else _STATUS[finding.status]
         lines.append(
             f"| {_code(key)} | {_text(fact_label(fact))} | {_text(original)} | {_text(observed)} | "
-            f"{delta} | {_STATUS[finding.status]}。{_text(finding.reason)}{mark} |"
+            f"{delta} | {status}。{_text(finding.reason)}{mark} |"
         )
 
-    lines.extend(["", "## 三表勾稽", ""])
+    if corrections:
+        lines.extend([
+            "", "## ReaderResult JSON 修正记录", "",
+            "| 事实 ID | 科目 | 字段 | 原值 | 修正值 | 证据 |",
+            "| --- | --- | --- | --- | --- | --- |",
+        ])
+        for key, correction in corrections.items():
+            mark = footnotes.marker((cells[key].evidence,))
+            for field, (old, new) in correction.changes.items():
+                before = _code("null" if old is None else old)
+                after = _code("null" if new is None else new)
+                lines.append(
+                    f"| {_code(key)} | {_text(fact_label(facts[key]))} | {_code(field)} | "
+                    f"{before} | {after} | {mark} |"
+                )
+
+    lines.extend(["", "## 三表勾稽（回写后）", ""])
     for code, title, finding in rules:
         mark = footnotes.marker(finding.evidence)
         lines.append(f"- `{code}` {title}{mark}。{_STATUS[finding.status]}，{_text(finding.reason)}。")
@@ -199,15 +221,3 @@ def render_analysis(
         lines.extend(["", "## 原件证据", ""])
         lines.extend(footnotes.definitions())
     return "\n".join(lines) + "\n"
-
-
-def write_analysis(path: Path, markdown: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
-        temporary = Path(temp.name)
-        try:
-            temp.write(markdown)
-            temp.close()
-            temporary.replace(path)
-        finally:
-            temporary.unlink(missing_ok=True)

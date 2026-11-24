@@ -19,6 +19,7 @@ dependencies = [
     "pandas>=2.0",
     "openpyxl>=3.1",
     "requests>=2.31",
+    "filelock>=3.12",
     "rapidfuzz>=3.0",
     "pyyaml>=6.0",
     "python-dotenv>=1.0",

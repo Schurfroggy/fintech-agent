@@ -17,6 +17,7 @@ from finreader.audit.filing import Filing
 from finreader.config import Settings
 from finreader.filing_source import PdfSource, pdf_fingerprint
 from finreader.graph import RunOptions, run_reader
+from finreader.models import ReaderResult
 
 
 def test_config_accepts_both_sampling_spellings(tmp_path, monkeypatch) -> None:
@@ -106,7 +107,10 @@ def workbook(tmp_path) -> Path:
                    "cash_beginning_of_period": 10, "cash_end_of_period": 21},
         }
         for statement, values in rows.items():
-            pd.DataFrame([{**common, **values}]).to_excel(sheet, sheet_name=f"CN_FIN_{statement}", index=False)
+            row = {**common, **values}
+            if statement == "BS":
+                row["reported_unit"] = "元"
+            pd.DataFrame([row]).to_excel(sheet, sheet_name=f"CN_FIN_{statement}", index=False)
     return path
 
 
@@ -215,16 +219,24 @@ def test_fixed_post_export_audit(tmp_path, monkeypatch, original, workbook, simu
     outcome = state["audit"]
     assert outcome.status == "completed", outcome.message
 
-    original_facts = json.loads(outcome.reader_path.read_text())["report"]["statements"][0]["facts"]
-    original_asset = next(fact for fact in original_facts if fact["canonical_name"] == "total_assets")
-    assert original_asset["value"] == "98000"
+    exported = ReaderResult.model_validate_json(outcome.reader_path.read_bytes())
+    assert exported == state["result"]
+    asset = next(fact for fact in exported.report.all_facts if fact.canonical_name == "total_assets")
+    assert asset.value == 100_000
+    assert asset.raw_value == 100 and asset.raw_value_text == "100" and asset.scale == 1000
+    assert asset.value == asset.raw_value * asset.scale
+    assert asset.source.page == 1 and asset.evidence[0].extraction_method.value == "pdf_text_row"
     report = outcome.report_path.read_text()
     assert "资产总计为 100,000 元[^" in report
     assert "营业收入同比变动 20.00%" in report
     assert "管理层将收入增长归因为产品组合改善。[^" in report
     assert "原年报文字与表格对照" in report
     assert "表格值 120,000" in report
-    assert "| 98,000 元 | 100,000 元 | 2,000 | 有差异" in report
+    assert "| 98 元 | 100,000 元 | 99,902 | 已修正" in report
+    assert "## ReaderResult JSON 修正记录" in report
+    assert "| `value` | `98` | `100000` | [^" in report
+    assert "| `scale` | `1` | `1000` | [^" in report
+    assert "JSON 数值差额 0" in report
     assert "原年报第 3 页" in report
 
 

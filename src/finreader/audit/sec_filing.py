@@ -10,6 +10,7 @@ from itertools import chain, islice
 from textwrap import wrap
 
 from ..filing_source import SecHtmlSource
+from ..models import XbrlFactDetail
 from .filing import decimal_token, normalize
 from .models import Cell, Evidence
 
@@ -26,6 +27,7 @@ _HEADINGS = {
 # These aliases locate directly reported rows without using the extracted amount.
 _ALIASES = {
     "accounts_payable": ("AccountsPayableCurrent",),
+    "accounts_receivable": ("AccountsReceivableNetCurrent",),
     "accumulated_other_comprehensive_income_or_loss": (
         "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
     ),
@@ -38,20 +40,29 @@ _ALIASES = {
     ),
     "goodwill": ("Goodwill",),
     "gross_profit": ("GrossProfit",),
+    "income_before_income_taxes": (
+        "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    ),
     "intangible_assets": (
         "IntangibleAssetsNetExcludingGoodwill",
         "IntangibleAssetExcludingGoodwillAfterAccumulatedAmortizationNoncurrent",
     ),
+    "inventories": ("InventoryNet",),
     "long_term_debt": ("LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligationsNoncurrent"),
     "marketable_securities_current": ("MarketableSecuritiesCurrent",),
     "marketable_securities_noncurrent": ("MarketableSecuritiesNoncurrent",),
     "net_cash_financing": ("NetCashProvidedByUsedInFinancingActivities",),
     "net_cash_investing": ("NetCashProvidedByUsedInInvestingActivities",),
     "net_cash_operating": ("NetCashProvidedByUsedInOperatingActivities",),
+    "net_change_in_cash": (
+        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+    ),
     "net_income": ("NetIncomeLoss", "ProfitLoss"),
+    "net_income_per_share_basic": ("EarningsPerShareBasic",),
     "net_income_per_share_diluted": ("EarningsPerShareDiluted",),
     "non_operating_income_expense_net": ("NonoperatingIncomeExpense",),
     "operating_expenses": ("OperatingExpenses",),
+    "operating_income": ("OperatingIncomeLoss",),
     "other_current_assets": ("OtherAssetsCurrent", "PrepaidExpenseAndOtherAssetsCurrent"),
     "other_current_liabilities": ("OtherLiabilitiesCurrent",),
     "other_noncurrent_assets": ("OtherAssetsNoncurrent",),
@@ -71,7 +82,11 @@ _ALIASES = {
     "total_current_assets": ("AssetsCurrent",),
     "total_current_liabilities": ("LiabilitiesCurrent",),
     "total_liabilities": ("Liabilities",),
+    "total_liabilities_and_shareholders_equity": ("LiabilitiesAndStockholdersEquity",),
     "total_revenue": ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"),
+    "total_shareholders_equity": ("StockholdersEquity",),
+    "cash_beginning_of_period": ("cash_beginning_of_period",),
+    "cash_end_of_period": ("cash_end_of_period",),
 }
 _CASH_BALANCE = (
     "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
@@ -96,6 +111,7 @@ class _ReportedCell:
     scale: int
     currency: str | None
     unit: str
+    xbrl: XbrlFactDetail
 
 
 def _text(node) -> str:
@@ -243,8 +259,17 @@ def _reported_cells(root, source: SecHtmlSource, row_locations: dict):
                     amount = _amount(node)
                     if amount is None:
                         continue
+                    decimals = node.get("decimals", "")
+                    xbrl = XbrlFactDetail(
+                        concept=node.get("name"), namespace_uri=node.nsmap.get(prefix),
+                        context_ref=node.get("contextRef"), unit_ref=node.get("unitRef"),
+                        decimals=int(decimals) if decimals.lstrip("-").isdigit() else None,
+                        value_text=_text(node), entity_identifier=source.cik,
+                        period_start=period.start, period_end=period.end, is_inline=True,
+                        source_document=f"{source.path.name}#{anchor}",
+                    )
                     ref = Evidence(f"ix-{anchor}", page, line, text, section=title, anchor=anchor)
-                    yield _ReportedCell(ref, statement, label, concept, period, *amount, unit[1], unit[0])
+                    yield _ReportedCell(ref, statement, label, concept, period, *amount, unit[1], unit[0], xbrl)
 
 
 def _cash_position(label: str) -> str | None:
@@ -313,6 +338,7 @@ class SecHtmlFiling:
                 ref, item.statement, "consolidated", item.label, period.end.year,
                 column, item.printed, item.scale, item.currency, item.unit,
                 period_start=period.start.isoformat() if period.start else None,
+                xbrl=item.xbrl,
             )
             self.cells.append(cell)
             self.evidence[ref.id] = ref
@@ -340,15 +366,14 @@ class SecHtmlFiling:
     def matching_cells(self, fact: dict, year: int) -> list[Cell]:
         if fact.get("consolidation_scope") != "consolidated":
             return []
-        field = fact.get("original_name")
-        if field in {"cash_beginning_of_period", "cash_end_of_period"}:
-            concepts = (field,)
-        else:
-            concepts = _ALIASES.get(field) or {
-                item["concept"] for evidence in fact.get("evidence", ())
-                if (item := evidence.get("xbrl")) and item.get("context_ref") and item.get("concept")
-            }
+        concepts = _ALIASES.get(fact.get("original_name")) or {
+            item["concept"].rsplit(":", 1)[-1] for evidence in fact.get("evidence", ())
+            if (item := evidence.get("xbrl")) and item.get("context_ref") and item.get("concept")
+        }
         return [
             cell for concept in concepts
             for cell in self._by_concept.get((fact["statement"], concept, year), ())
         ]
+
+    def can_correct(self, original_name: str) -> bool:
+        return original_name in _ALIASES

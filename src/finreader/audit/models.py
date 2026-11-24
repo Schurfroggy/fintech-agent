@@ -9,6 +9,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ..models import XbrlFactDetail
+
 
 @dataclass(frozen=True)
 class AuditOutcome:
@@ -45,6 +47,8 @@ class Cell:
     currency: str | None
     unit: str
     period_start: str | None = None
+    raw_text: str | None = None
+    xbrl: XbrlFactDetail | None = None
 
     @property
     def value(self) -> Decimal:

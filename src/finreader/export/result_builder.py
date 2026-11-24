@@ -5,9 +5,9 @@ from __future__ import annotations
 import time
 from datetime import datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from ..concepts import Taxonomy
-from ..graph.state import RunOptions
 from ..models import (
     SCHEMA_VERSION,
     AuditorHints,
@@ -31,6 +31,9 @@ from ..models import (
     StatementType,
 )
 
+if TYPE_CHECKING:
+    from ..graph.state import RunOptions
+
 ORDER = (StatementType.BALANCE_SHEET, StatementType.INCOME_STATEMENT, StatementType.CASH_FLOW_STATEMENT)
 
 
@@ -45,7 +48,7 @@ def stub_document(name: str, error: str) -> DocumentMeta:
     )
 
 
-def _periods(facts: list[FinancialFact]) -> list[ReportPeriod]:
+def periods_from_facts(facts: list[FinancialFact]) -> list[ReportPeriod]:
     seen: dict[tuple, ReportPeriod] = {}
     for fact in facts:
         key = (fact.period_type, fact.period_start, fact.period_end)
@@ -95,7 +98,7 @@ def build_result(
                 currency=next((f.currency for f in group if f.currency), None),
                 unit_label=None,
                 scale=group[0].scale,
-                periods=_periods(group),
+                periods=periods_from_facts(group),
                 page_numbers=[],
                 table_ids=[],
                 facts=group,
@@ -105,7 +108,7 @@ def build_result(
             )
         )
 
-    periods = _periods(facts)
+    periods = periods_from_facts(facts)
     metrics = ReaderMetrics(
         statements_found=len(statements),
         statements_expected=3,
@@ -155,4 +158,4 @@ def build_result(
     )
 
 
-__all__ = ["build_result", "stub_document", "time"]
+__all__ = ["build_result", "periods_from_facts", "stub_document", "time"]

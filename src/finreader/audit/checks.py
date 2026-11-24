@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 
-from .filing import Filing
+from .filing import Filing, decimal_token
 from .models import Cell, Claim, DraftPlan, Finding
 from .sec_filing import SecHtmlFiling
 
@@ -144,8 +144,34 @@ def make_claims(plan: DraftPlan, facts: dict[str, dict]) -> list[Claim]:
 
 
 def _unique(candidates: list[Cell]) -> Cell | None:
-    distinct = {(c.value, c.currency, c.unit, c.scale, c.period_end) for c in candidates}
+    distinct = {
+        (c.label, c.value, c.currency, c.unit, c.scale, c.period_start, c.period_end)
+        for c in candidates
+    }
     return candidates[0] if len(distinct) == 1 else None
+
+
+def reader_basis(filing: Filing | SecHtmlFiling, cell: Cell) -> tuple[Decimal, int]:
+    scale = filing.normalized_reader_scale
+    return (cell.printed, cell.scale) if scale is None else (cell.value / scale, scale)
+
+
+def reader_currency(cell: Cell, fact: dict) -> str | None:
+    if cell.unit == "currency":
+        return cell.currency
+    if cell.unit == fact.get("unit") == "per_share" and fact.get("currency"):
+        return cell.currency or fact["currency"]
+    return None
+
+
+def disclosed_period(filing: Filing | SecHtmlFiling, cell: Cell) -> tuple[str, str | None, str | None]:
+    end = cell.period_end or filing.fiscal_ends.get(cell.year)
+    if cell.statement == "balance_sheet":
+        return "instant", None, end
+    start = cell.period_start
+    if start is None and (previous_end := filing.fiscal_ends.get(cell.year - 1)):
+        start = (date.fromisoformat(previous_end) + timedelta(days=1)).isoformat()
+    return "duration", start, end
 
 
 def check_fact(filing: Filing | SecHtmlFiling, fact: dict) -> tuple[Finding, Cell | None]:
@@ -166,26 +192,28 @@ def check_fact(filing: Filing | SecHtmlFiling, fact: dict) -> tuple[Finding, Cel
     evidence = (cell.evidence,)
     if not fact.get("canonical_name"):
         return Finding("review", "原件可定位，Reader 科目尚未映射", evidence, original=amount), None
+    if cell.scope == "unknown":
+        return Finding("review", "原件主表的合并口径未能确认", evidence, original=amount), None
     if cell.unit == "currency" and cell.currency is None:
         return Finding("review", "原件披露币种未能确认", evidence, original=amount), None
 
     problems = []
     if expected_year != fact_year:
         problems.append(f"本期年度为 {expected_year}，Reader 记录为 {fact_year}")
-    disclosed_end = cell.period_end or filing.fiscal_ends.get(expected_year)
-    if expected_year == fact_year and disclosed_end and disclosed_end != fact["period_end"]:
+    period_type, period_start, disclosed_end = disclosed_period(filing, cell)
+    if disclosed_end and disclosed_end != fact["period_end"]:
         problems.append(f"期末应为 {disclosed_end}，Reader 记录为 {fact['period_end']}")
-    if cell.statement == "balance_sheet" and fact.get("period_type") != "instant":
-        problems.append("原年报资产负债表披露的是期末时点值")
-    if fact.get("period_type") == "duration" and fact.get("period_start"):
-        expected_start = cell.period_start
-        if expected_start is None and (previous_end := filing.fiscal_ends.get(expected_year - 1)):
-            expected_start = (date.fromisoformat(previous_end) + timedelta(days=1)).isoformat()
-        if expected_start and expected_start != fact["period_start"]:
-            problems.append(f"报告期起始应为 {expected_start}，Reader 记录为 {fact['period_start']}")
-    if cell.unit != fact.get("unit") or (cell.unit == "currency" and cell.currency != fact.get("currency")):
+    if period_type != fact.get("period_type"):
+        problems.append(f"原件期间类型为 {period_type}")
+    if period_type == "instant" and fact.get("period_start") is not None:
+        problems.append("时点值未披露报告期起始日")
+    if period_start and period_start != fact.get("period_start"):
+        problems.append(f"报告期起始应为 {period_start}，Reader 记录为 {fact.get('period_start')}")
+    if disclosed_end and fact.get("fiscal_year") not in {None, cell.year}:
+        problems.append(f"原件报告年度为 {cell.year}，Reader 记录为 {fact['fiscal_year']}")
+    if cell.unit != fact.get("unit") or reader_currency(cell, fact) != fact.get("currency"):
         problems.append("单位或币种与原件不一致")
-    expected_scale = filing.normalized_reader_scale or cell.scale
+    expected_raw, expected_scale = reader_basis(filing, cell)
     if expected_scale != fact.get("scale"):
         if filing.normalized_reader_scale is None:
             problems.append(f"原件倍率为 {cell.scale}，Reader 为 {fact.get('scale')}")
@@ -193,7 +221,14 @@ def check_fact(filing: Filing | SecHtmlFiling, fact: dict) -> tuple[Finding, Cel
             problems.append(f"Reader 应记录基础单位倍率 {expected_scale}，实际为 {fact.get('scale')}")
     if amount is None:
         problems.append(f"原件有值，Reader 的值状态为 {fact.get('value_status')}")
-    elif amount != cell.value:
+    else:
+        reported_raw = fact.get("raw_value")
+        if (
+            reported_raw is None or Decimal(reported_raw) != expected_raw
+            or decimal_token(fact.get("raw_value_text", "")) != expected_raw
+        ):
+            problems.append("Reader 原始数值或其文本与原件换算结果不一致")
+    if amount is not None and amount != cell.value:
         problems.append("标准金额与原件不一致")
         other_labels = _COMPETING_LABELS.get(fact.get("canonical_name"), set())
         competing = next((
@@ -202,7 +237,7 @@ def check_fact(filing: Filing | SecHtmlFiling, fact: dict) -> tuple[Finding, Cel
             and other.label in other_labels and other.value == amount
         ), None)
         if competing is not None:
-            problems.append(f"抽取值与原件的「{competing.label}」相同，需要核对科目口径")
+            problems.append(f"抽取值与原件另一科目「{competing.label}」相同")
             evidence += (competing.evidence,)
     if problems:
         delta = cell.value - amount if amount is not None and (
@@ -283,6 +318,6 @@ def check_rules(facts: dict[str, dict], cells: dict[str, Cell]) -> list[tuple[st
         reader_difference = reader[0] - sum(value * sign for value, (_, sign) in zip(reader[1:], terms))
         tolerance = sum(cell.resolution for cell in documented) / 2
         status = "difference" if max(abs(reader_difference), abs(source_difference)) > tolerance else "verified"
-        why = f"抽取值差额 {reader_difference}，原件差额 {source_difference}，披露精度容差 {tolerance}"
+        why = f"JSON 数值差额 {reader_difference}，原件差额 {source_difference}，披露精度容差 {tolerance}"
         checks.append((code, title, Finding(status, why, evidence)))
     return checks
