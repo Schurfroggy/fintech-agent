@@ -84,6 +84,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--as-of-date", default=date.today().isoformat(), help="Anchor date (YYYY-MM-DD)")
     p.add_argument("--lookback-years", type=int, default=2, help="How many years back to search annual report")
     p.add_argument("--raw-out", default=None, help="Optional path for intermediate extraction workbook")
+    p.add_argument("--download-pdf-to", default=None, help="Optional path for the selected filing PDF")
     p.add_argument("--out", default="CN/cn_3statements.xlsx", help="Output Excel path")
     p.add_argument("--llm-verify", action="store_true", help="Run LLM verify/repair on exported core fields")
     p.add_argument("--llm-model", default=LLM_DEFAULT_MODEL, help="Fixed model id for reproducibility")
@@ -1127,6 +1128,7 @@ def export_three_statements_excel(
     llm_max_fields: int = 0,
     llm_audit_csv: Optional[Path] = None,
     llm_allow_repair_all_status: bool = False,
+    download_pdf_to: Optional[Path] = None,
 ) -> Dict[str, str]:
     session = requests.Session()
     session.headers.update(cninfo_headers())
@@ -1173,7 +1175,7 @@ def export_three_statements_excel(
             f"[INFO] Filing selected: symbol={filing.symbol} company={filing.company_name} "
             f"title={filing.title} filing_date={filing.filing_date}"
         )
-        annual_pdf = Path(f"CN/raw_pdfs/{symbol}_{filing.fiscal_year}_annual.pdf")
+        annual_pdf = download_pdf_to or Path(f"CN/raw_pdfs/{symbol}_{filing.fiscal_year}_annual.pdf")
         download_pdf(session, filing.full_pdf_url, annual_pdf)
         print(f"[INFO] Annual report PDF downloaded: {annual_pdf}")
 
@@ -1243,6 +1245,7 @@ def export_three_statements_excel(
         "raw_extract_path": str(raw_extract_path),
         "llm_audit_csv": str(llm_audit_csv_path) if llm_audit_csv_path else "",
         "pdf_path": str(annual_pdf),
+        "pdf_url": filing.full_pdf_url if pdf_path is None else "",
         "source_filing_id": filing.announcement_id,
         "filing_title": filing.title,
         "filing_date": filing.filing_date,
@@ -1272,6 +1275,7 @@ def main() -> None:
             llm_max_fields=args.llm_max_fields,
             llm_audit_csv=Path(args.llm_audit_csv) if args.llm_audit_csv else None,
             llm_allow_repair_all_status=args.llm_allow_repair_all_status,
+            download_pdf_to=Path(args.download_pdf_to) if args.download_pdf_to else None,
         )
     except Exception as e:
         raise SystemExit(f"CN extraction failed: {e}")
@@ -1289,6 +1293,7 @@ def main() -> None:
                 "filing_date": result["filing_date"],
                 "fiscal_year_end_date": result["fiscal_year_end_date"],
                 "pdf_path": result["pdf_path"],
+                "pdf_url": result["pdf_url"],
                 "raw_extract_path": result["raw_extract_path"],
                 "llm_audit_csv": result.get("llm_audit_csv") or None,
             },

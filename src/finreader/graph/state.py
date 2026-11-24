@@ -10,8 +10,10 @@ from typing import Literal, TypedDict
 
 from pydantic import ConfigDict, Field
 
+from ..audit.models import AuditOutcome
 from ..concepts import Taxonomy
 from ..config import Settings
+from ..filing_source import PdfSource, SecHtmlSource
 from ..models import DocumentMeta, ExtractionIssue, FinancialFact, NodeLog, ReaderResult, RunStatus, StrictModel
 
 
@@ -46,6 +48,9 @@ class ReaderState(TypedDict, total=False):
     logs: list[NodeLog]
     durations: dict[str, float]
     result: ReaderResult | None
+    pdf_source: PdfSource | None
+    sec_source: SecHtmlSource
+    audit: AuditOutcome
 
 
 class NodeUpdate(TypedDict, total=False):
@@ -60,6 +65,7 @@ class NodeUpdate(TypedDict, total=False):
     logs: list[NodeLog]
     durations: dict[str, float]
     result: ReaderResult | None
+    pdf_source: PdfSource | None
 
 
 __all__ = ["GraphDeps", "NodeUpdate", "ReaderState", "RunOptions"]

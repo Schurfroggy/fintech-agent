@@ -10,6 +10,7 @@ from rich.console import Console
 
 from .config import Settings
 from .export.json_export import load_result, validate_file, write_schema
+from .filing_source import SecHtmlSource
 from .graph.builder import run_reader
 from .graph.state import RunOptions
 from .models import ReaderResult, RunStatus
@@ -60,6 +61,7 @@ def _extract(market: str, args: argparse.Namespace) -> int:
             output_path=str(args.out) if args.out else None,
         ),
         settings=settings,
+        sec_source=getattr(args, "sec_source", None),
     )
     result = state.get("result")
     if result is None:
@@ -68,6 +70,15 @@ def _extract(market: str, args: argparse.Namespace) -> int:
     if args.out:
         console.print(f"[dim]wrote {args.out}[/]")
     _print_summary(result)
+    audit = state.get("audit")
+    if audit is not None:
+        console.print(f"audit {audit.status}: {audit.message}", markup=False)
+        if audit.reader_path and not args.out:
+            console.print(f"wrote {audit.reader_path}", markup=False)
+        if audit.report_path:
+            console.print(f"wrote {audit.report_path}", markup=False)
+    if getattr(args, "sec_source", None) is not None and (audit is None or audit.report_path is None):
+        return 1
     return 0 if result.status in {RunStatus.SUCCESS, RunStatus.PARTIAL} else 1
 
 
@@ -159,9 +170,10 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, sec_source: SecHtmlSource | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    args.sec_source = sec_source
     if getattr(args, "version", False):
         from . import __version__
 

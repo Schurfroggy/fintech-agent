@@ -1,0 +1,47 @@
+{
+  "NVDA": {
+    "code": "NVDA",
+    "name": "NVIDIA 英伟达",
+    "slug": "NVIDIA",
+    "cik": "0001045810",
+    "period": "2026-01-25",
+    "accession": "0001045810-26-000021",
+    "stem": "nvda-20260125",
+    "html_file": "NVDA-NVIDIA-FY2026-10-K.html",
+    "html_sha256": "f7b182a440ee1f9b52688accb1986ef5b9667932fd08145c535bbd719343db05",
+    "file": "NVDA-FY2026-10-K.xml",
+    "sha256": "af8398105d629d98defacca572c8e85fe0d8a5f551266b01df2d8be4fa03558f",
+    "filing_date": "2026-02-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125_htm.xml"
+  },
+  "GOOGL": {
+    "code": "GOOGL",
+    "name": "Alphabet（Google 母公司）",
+    "slug": "ALPHABET",
+    "cik": "0001652044",
+    "period": "2025-12-31",
+    "accession": "0001652044-26-000018",
+    "stem": "goog-20251231",
+    "html_file": "GOOGL-ALPHABET-FY2025-10-K.html",
+    "html_sha256": "46964d4f5b7b3fc7019b50782e4888f5cd676f6771d1d5342fd6e69c27cee56d",
+    "file": "GOOGL-FY2025-10-K.xml",
+    "sha256": "03df38b77f4e4045efb3a100ddbadcc752494d916beb523897439c1484f87df2",
+    "filing_date": "2026-02-05",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231_htm.xml"
+  },
+  "AAPL": {
+    "code": "AAPL",
+    "name": "Apple 苹果",
+    "slug": "APPLE",
+    "cik": "0000320193",
+    "period": "2026-09-26",
+    "accession": "0000320193-26-000026",
+    "stem": "aapl-20260926",
+    "html_file": "AAPL-APPLE-FY2026-10-K.html",
+    "html_sha256": "502cdd211c5335ef05b94f58e84bedb6cf5d58489c934feb92d77d194998cdbd",
+    "file": "AAPL-FY2026-10-K.xml",
+    "sha256": "3d931657ceef0a307119d576e020723181dc166b5321b7abd6125ad09ca790ea",
+    "filing_date": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926_htm.xml"
+  }
+}
