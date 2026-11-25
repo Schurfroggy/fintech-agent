@@ -1,0 +1,787 @@
+{
+  "format_version": 1,
+  "purpose": "Source-only experiment archive; no observations, model responses, credentials or acceptance receipts.",
+  "layout": "Byte-identical copies. Restore historical relative paths before using historical runners.",
+  "files": [
+    {
+      "path": "E00/pilot/e00_calibration.py",
+      "source": "local-experiments/src/e00_calibration.py",
+      "sha256": "fc889b2a128a502b5ab7c039b220c812f50fba2af28f05c8299143348fca63bb"
+    },
+    {
+      "path": "E00/pilot/e00_numeric_contract.py",
+      "source": "local-experiments/src/e00_numeric_contract.py",
+      "sha256": "3c8e5f96ca22e088125b3c46b1d2ff2dbd490d592fa671d097fc0a86e23302a8"
+    },
+    {
+      "path": "E00/pilot/e00_numeric_positive_control.py",
+      "source": "local-experiments/src/e00_numeric_positive_control.py",
+      "sha256": "36e5df0859d0598738e8bf293bf61e4e141d70c57816cf8ef2829941a2473f77"
+    },
+    {
+      "path": "E00/pilot/e00_numeric_probe.py",
+      "source": "local-experiments/src/e00_numeric_probe.py",
+      "sha256": "3f85f0ae16b6358f17792c59363719a4df698b95164a3c7005995da0dd050e92"
+    },
+    {
+      "path": "E00/pilot/e00_v2_methods.py",
+      "source": "local-experiments/src/e00_v2_methods.py",
+      "sha256": "4c2fe0a41ce4d6f6b0225bc7f636dfce0912c88871a4e44737056eb50c17496f"
+    },
+    {
+      "path": "E00/pilot/e00_v2_online.py",
+      "source": "local-experiments/src/e00_v2_online.py",
+      "sha256": "cdb05abfd9582a842d60cbb0553e183233d12a6741281e70b091365f64df5275"
+    },
+    {
+      "path": "E00/pilot/fetch_calibration_reports.py",
+      "source": "local-experiments/src/fetch_calibration_reports.py",
+      "sha256": "54138ce81a84b42479e2e5c303b1947bb3fff8bc124c596cdb3b42551dc573a8"
+    },
+    {
+      "path": "E00/pilot/fetch_findver_calibration.py",
+      "source": "local-experiments/src/fetch_findver_calibration.py",
+      "sha256": "9823ac641911adfa8315a7d48bf6c2d766f350aeea0a122522694b27affbc3ec"
+    },
+    {
+      "path": "E00/pilot/run_e00_v2.py",
+      "source": "local-experiments/src/run_e00_v2.py",
+      "sha256": "2fd93226c79971a07726c087495dca396b689a6c316ca45750ea47ee1e751948"
+    },
+    {
+      "path": "E00/pilot/run_e_calibration.py",
+      "source": "local-experiments/src/run_e_calibration.py",
+      "sha256": "f2884047e78712a6feaed753872979f854221a49c002733af967d14ee4729845"
+    },
+    {
+      "path": "E00/pilot/tests/test_e00_numeric_contract.py",
+      "source": "local-experiments/tests/test_e00_numeric_contract.py",
+      "sha256": "b2c67ff05542959ecf2a22bc01fcd7c15ffd377b54990a2103d28b8d0ddaf778"
+    },
+    {
+      "path": "E00/pilot/tests/test_e00_numeric_probe.py",
+      "source": "local-experiments/tests/test_e00_numeric_probe.py",
+      "sha256": "d618374a0ff522a6970a8789fd37e3831eb19e679f26231c287580cb753c0b16"
+    },
+    {
+      "path": "E00/pilot/tests/test_e00_v2_methods.py",
+      "source": "local-experiments/tests/test_e00_v2_methods.py",
+      "sha256": "8afb8b31e9ec78da2db1455e3ab9ca24633979efe55fb34428b520a0f5575936"
+    },
+    {
+      "path": "E00/pilot/tests/test_e00_v2_runtime.py",
+      "source": "local-experiments/tests/test_e00_v2_runtime.py",
+      "sha256": "d94aab8ff038aa6bbb0e425b6c4d03c41a79f708cdb1d56d8a8ebe887deb88b7"
+    },
+    {
+      "path": "E00/pilot/tests/test_e_calibration_runner.py",
+      "source": "local-experiments/tests/test_e_calibration_runner.py",
+      "sha256": "6a61e2f8f9cb55891b0733eff37feb5fabecde431dbdd174244c38f152dfa099"
+    },
+    {
+      "path": "E01/batch1_v21/batch_budget.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/batch_budget.py",
+      "sha256": "762667ca8a50f7129734e6e75ae94fdaaf0461beb8f3d390d9f06f63f44c5233"
+    },
+    {
+      "path": "E01/batch1_v21/batch_common.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/batch_common.py",
+      "sha256": "43108a4471aca930158a8ad36e441e03ace1830e3f6e2e8044a82760ee1cd585"
+    },
+    {
+      "path": "E01/batch1_v21/batch_transport.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/batch_transport.py",
+      "sha256": "2fc92e1424930fd0cd6b615af98a1f1f32a931c62c6ba5b736c599f060ee2e3d"
+    },
+    {
+      "path": "E01/batch1_v21/continuation/finalize_unsent.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/unsent-continuation/finalize_unsent.py",
+      "sha256": "965a43eafd76ef103a7227cc5790ff4d0ecfee4dca130700cff4431303a0c719"
+    },
+    {
+      "path": "E01/batch1_v21/continuation/resume_budget.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/unsent-continuation/resume_budget.py",
+      "sha256": "41639681c264358d0dd3f0b3bf283214529e1b91ab3b35958a3338d7e6e568ef"
+    },
+    {
+      "path": "E01/batch1_v21/continuation/resume_common.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/unsent-continuation/resume_common.py",
+      "sha256": "52b6c26381ec3a6297bdadd57fedb1b65f337f5c5629694f386b9745bc84c054"
+    },
+    {
+      "path": "E01/batch1_v21/continuation/resume_transport.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/unsent-continuation/resume_transport.py",
+      "sha256": "6e059fa8b3ff45c77a234b6654a13c3a77761fb3a7dffff1cd94a8ffdcbb9f5c"
+    },
+    {
+      "path": "E01/batch1_v21/continuation/run_unsent.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/unsent-continuation/run_unsent.py",
+      "sha256": "874246d4492b1f835963696e40e29722a0ef41ea2a2b04d103c64c8675bcdd30"
+    },
+    {
+      "path": "E01/batch1_v21/finalize_batch.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/finalize_batch.py",
+      "sha256": "cf5270aad561e1b1ab050dbc3562f0feb4abb173e31741779c40bab76ecffc3a"
+    },
+    {
+      "path": "E01/batch1_v21/run_batch.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/run_batch.py",
+      "sha256": "81393f2634a02a61b0448cfcb570a854e0a196ff2d4aaf7e35d06f5d3cd9ff9c"
+    },
+    {
+      "path": "E01/batch1_v21/test_batch.py",
+      "source": "local-experiments/compact-v4/e01-batch1-v21/test_batch.py",
+      "sha256": "91ecca10dcc74ebe0d677734f8caa43674137b1ed3d5a3fa23722ff352d7357f"
+    },
+    {
+      "path": "E01/control/pause_after_batch.py",
+      "source": "local-experiments/compact-v4/e01-control/pause_after_batch.py",
+      "sha256": "e9c8fe3a8d2dc2e9c1a9663263509ec4ed8bfb1a8ad5b2499edc01f969082e60"
+    },
+    {
+      "path": "E01/initial/e01_budget.py",
+      "source": "local-experiments/compact-v4/e01/e01_budget.py",
+      "sha256": "4681ac3f235655176779eb2c8056f8d3e61295ed56da9fb6d7b79a951bcf3398"
+    },
+    {
+      "path": "E01/initial/e01_common.py",
+      "source": "local-experiments/compact-v4/e01/e01_common.py",
+      "sha256": "18cb045c99d68f882a0f47e6a49bbb11f2a87fb013f36211c96e1736008f980b"
+    },
+    {
+      "path": "E01/initial/e01_statistics.py",
+      "source": "local-experiments/compact-v4/e01/e01_statistics.py",
+      "sha256": "9aea27a0b035eeb8536fe06e31038bd50368df371b72106c72757ab7567d08bb"
+    },
+    {
+      "path": "E01/initial/e01_transport.py",
+      "source": "local-experiments/compact-v4/e01/e01_transport.py",
+      "sha256": "723e6264ca384382dd0ae9559cd08e0f6e353bd03ac97b94775184d12984e021"
+    },
+    {
+      "path": "E01/initial/finalize_e01.py",
+      "source": "local-experiments/compact-v4/e01/finalize_e01.py",
+      "sha256": "0039f6df2a5c4d36b17e2b6a8bf629edd725390c9b7d2e39e1ff51a7c1d30588"
+    },
+    {
+      "path": "E01/initial/run_e01.py",
+      "source": "local-experiments/compact-v4/e01/run_e01.py",
+      "sha256": "69ec03361d2308eec9284485472a5c5c9560a95b06dfdbc452cbc568cf894832"
+    },
+    {
+      "path": "E01/initial/test_e01.py",
+      "source": "local-experiments/compact-v4/e01/test_e01.py",
+      "sha256": "dc98a1ae0b9e750c11095b39c0f34e148b2c095f1dcd4317e044d65b1617ecd0"
+    },
+    {
+      "path": "E01/numeric_v2/audit_dev_negatives.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/audit_dev_negatives.py",
+      "sha256": "651cf56ae17434b9837fdc6cf91da17b5e99e39c498b6b199f365902204bb67c"
+    },
+    {
+      "path": "E01/numeric_v2/candidate_v2_1.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/candidate_v2_1.py",
+      "sha256": "b19a6e2f74fee07483d2d2cab113e9b33c3f850d482acf80c4ede1aa244e9167"
+    },
+    {
+      "path": "E01/numeric_v2/contract_v2.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/contract_v2.py",
+      "sha256": "e36ae7316ba5bd20523c565f4c01fb7f46df4a09ef45228bd599258cb9349aa4"
+    },
+    {
+      "path": "E01/numeric_v2/dev_budget.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/dev_budget.py",
+      "sha256": "30f19af8923ccf2d05cb827369ba4fe1db03497c08448c9261d11fe32bf7fc24"
+    },
+    {
+      "path": "E01/numeric_v2/dev_common.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/dev_common.py",
+      "sha256": "ec5a0ecee632f3519b818ea5690bae7d67d217fe2083d051c4fb4525bdbdfd9e"
+    },
+    {
+      "path": "E01/numeric_v2/dev_transport.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/dev_transport.py",
+      "sha256": "6ba5d6aab62b6911390c4af12c24f5df5eb05662dbc2da7a783a8d95ed1aeb3f"
+    },
+    {
+      "path": "E01/numeric_v2/methods_v2.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/methods_v2.py",
+      "sha256": "bacb9f57641b2661c8ec604a69b86618f32eea75ddba065f5a291c036a49f563"
+    },
+    {
+      "path": "E01/numeric_v2/metric_v21/contract_v2_1.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/metric-refinement-v2_1/contract_v2_1.py",
+      "sha256": "3cfcd941f9ab5b3a9417e3e3e7593b4eb74dffddc1d91a874de60c0e8c2a9458"
+    },
+    {
+      "path": "E01/numeric_v2/metric_v21/metrics_v2_1.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/metric-refinement-v2_1/metrics_v2_1.py",
+      "sha256": "1cfffde68523ca6edd7d1becd446a57726f3e439909440d1770e5b229aaea10d"
+    },
+    {
+      "path": "E01/numeric_v2/metric_v21/replay.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/metric-refinement-v2_1/replay.py",
+      "sha256": "f2bbb609100957ef86eef9a27ad128f59cc17c34de883eaad5b8e0b5a67f5098"
+    },
+    {
+      "path": "E01/numeric_v2/metric_v21/test_metrics.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/metric-refinement-v2_1/test_metrics.py",
+      "sha256": "ecdef407e43bd907df070e11e0827e45c874b7797563f9513c7a48653684bd6f"
+    },
+    {
+      "path": "E01/numeric_v2/metrics_v2.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/metrics_v2.py",
+      "sha256": "2e614deb501e3edc989aea8c8a1871f1401f788eaefa7ff65aafb6aa4c18fc51"
+    },
+    {
+      "path": "E01/numeric_v2/run_dev.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/run_dev.py",
+      "sha256": "b01ffe1778f1a8ac8aa890408b21c8d4233fd4f084f105b478329baca2b1f471"
+    },
+    {
+      "path": "E01/numeric_v2/test_candidate.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/test_candidate.py",
+      "sha256": "dd323df74bb6725ae94ac4072dc9ae9c97c85556b210b52dac02316ba6a5ed4b"
+    },
+    {
+      "path": "E01/numeric_v2/test_dev.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/test_dev.py",
+      "sha256": "2cab8d8ccb5f6e26adcd12c8d371759f5a421dc93e6fbf0ba0707bce0f88a5c1"
+    },
+    {
+      "path": "E01/numeric_v2/test_v2.py",
+      "source": "local-experiments/repairs/e01-numeric-v2-20261125/test_v2.py",
+      "sha256": "57921dab5485244d98690b68648315db3df3a084434e0e74bfbe3617f67f82ad"
+    },
+    {
+      "path": "E07/legacy/e07_full_methods.py",
+      "source": "local-experiments/src/e07_full_methods.py",
+      "sha256": "6c94f7dc8fddc8b00f3b9633a143160691afec5175ddc8d3794c97f7289526df"
+    },
+    {
+      "path": "E07/legacy/e07_full_runtime.py",
+      "source": "local-experiments/src/e07_full_runtime.py",
+      "sha256": "3e2541db6771276ffe617325b87f34fc36a27a9700fa05f89c1799acab3d1fd5"
+    },
+    {
+      "path": "E07/legacy/run_e07_full.py",
+      "source": "local-experiments/src/run_e07_full.py",
+      "sha256": "2b82898093352df328ba1d9a0c563b31b29091bef550de016e07bb75aacfcf1f"
+    },
+    {
+      "path": "E07/legacy/tests/test_e07_full_methods.py",
+      "source": "local-experiments/tests/test_e07_full_methods.py",
+      "sha256": "b2d45d184532426634caef889daf303a3ca60fa7ec349e54707f79812fac46b0"
+    },
+    {
+      "path": "E07/legacy/validate_e07_full.py",
+      "source": "local-experiments/src/validate_e07_full.py",
+      "sha256": "541ce372aef9e174515e9ebc849c645db9fd5c8b8db557f64ecd142718f18861"
+    },
+    {
+      "path": "E08/v21/e08_budget.py",
+      "source": "local-experiments/compact-v4/e08-v21/e08_budget.py",
+      "sha256": "5e9dcfeaad06718c3835b4b30fe1911f2087190916a7e764baba6d0eddda54b6"
+    },
+    {
+      "path": "E08/v21/e08_common.py",
+      "source": "local-experiments/compact-v4/e08-v21/e08_common.py",
+      "sha256": "f0d3d465a70528d8653ec0ed733be5be59b922ac353209e2a2b2b10b3a83aa20"
+    },
+    {
+      "path": "E08/v21/e08_methods.py",
+      "source": "local-experiments/compact-v4/e08-v21/e08_methods.py",
+      "sha256": "d9705705a592b72134ef750c9abafffb600f176af0ee8c9316c10b4c0a44afe6"
+    },
+    {
+      "path": "E08/v21/e08_transport.py",
+      "source": "local-experiments/compact-v4/e08-v21/e08_transport.py",
+      "sha256": "239116408b615d644d8c60af69e5dd256ade082a362688130b7a188275e5bb3c"
+    },
+    {
+      "path": "E08/v21/finalize_e08.py",
+      "source": "local-experiments/compact-v4/e08-v21/finalize_e08.py",
+      "sha256": "74854c691286eadd05fde39331d9e34a0feb1cc94b434e15970fc9a3d13f0cbd"
+    },
+    {
+      "path": "E08/v21/replay_transport.py",
+      "source": "local-experiments/compact-v4/e08-v21/replay_transport.py",
+      "sha256": "009ba5641e906d1e4ec5c2d8cacbc6d0998e991636f93ae72a642770e3e654f7"
+    },
+    {
+      "path": "E08/v21/run_e08.py",
+      "source": "local-experiments/compact-v4/e08-v21/run_e08.py",
+      "sha256": "8794fb0aab685685b6511537a0ae9cff8a782313a9682a18e2b587047c619fea"
+    },
+    {
+      "path": "E08/v21/run_recording_recovery.py",
+      "source": "local-experiments/compact-v4/e08-v21/run_recording_recovery.py",
+      "sha256": "e2b177be0409e5fe1f551a96f87e811f5fb104d4ac9c51a49384ee3432e2e8f1"
+    },
+    {
+      "path": "E08/v21/test_e08.py",
+      "source": "local-experiments/compact-v4/e08-v21/test_e08.py",
+      "sha256": "53467a1b5916dd33ac301b6d21e8a5ea08cd5021c0163ab35286af59606c65de"
+    },
+    {
+      "path": "E08/v21/verify_public_inputs.py",
+      "source": "local-experiments/compact-v4/e08-v21/verify_public_inputs.py",
+      "sha256": "b7e46f8e39fa1aadaa8dc81e6a82472e78de397c9527679098518240497e9cff"
+    },
+    {
+      "path": "N00/legacy/n00_full_methods.py",
+      "source": "local-experiments/src/n00_full_methods.py",
+      "sha256": "b910780f76fbad007154ad901579f483e2f82829ddd827b4c28dbb1d749be21c"
+    },
+    {
+      "path": "N00/legacy/n00_full_reference.py",
+      "source": "local-experiments/src/n00_full_reference.py",
+      "sha256": "6b933586aac4d7e30bfb90f28c090c96befd72aa582213dfa8754c9329bd1d4b"
+    },
+    {
+      "path": "N00/legacy/n00_full_runtime.py",
+      "source": "local-experiments/src/n00_full_runtime.py",
+      "sha256": "a81d27b84abf072f3adf8ff14e948e4e3e3fe6de045cdd6491f3494188f9779b"
+    },
+    {
+      "path": "N00/legacy/preflight_cn.py",
+      "source": "local-experiments/src/preflight_cn.py",
+      "sha256": "5d2c3bda6ba5a211246f2fc4115a206af90679752bc6b40df4c172e03422d3f9"
+    },
+    {
+      "path": "N00/legacy/preflight_us.py",
+      "source": "local-experiments/src/preflight_us.py",
+      "sha256": "5690a68717efd720ce0b144d6e720a59ae80ef7a57685442602250f079ad2ddd"
+    },
+    {
+      "path": "N00/legacy/run_n00_full.py",
+      "source": "local-experiments/src/run_n00_full.py",
+      "sha256": "c33e9a60d7cdf4241b5ceab6a0d61ffe30eaaaf125830bbec3259dfbe58044cc"
+    },
+    {
+      "path": "N00/legacy/run_preflight.py",
+      "source": "local-experiments/src/run_preflight.py",
+      "sha256": "9a0f31e82c055a280ac0698be2b74987ac627b7409c0cd0507e91289c4b3a9f6"
+    },
+    {
+      "path": "N00/legacy/score_n00_full.py",
+      "source": "local-experiments/src/score_n00_full.py",
+      "sha256": "25589835858cf7b71135ecf139b7270b11603e291014180c0b575b09a0f43f84"
+    },
+    {
+      "path": "N00/legacy/tests/test_n00_full_methods.py",
+      "source": "local-experiments/tests/test_n00_full_methods.py",
+      "sha256": "d7b8d149942f30fe3f0ecb6f8de242a3fcbf54f488741a4f09faa49674a7f05a"
+    },
+    {
+      "path": "N00/legacy/tests/test_preflight.py",
+      "source": "local-experiments/tests/test_preflight.py",
+      "sha256": "ae71146b614d910d574479f2601e2f3cc90ea4dcc21a3ccbfc2022e0742cee30"
+    },
+    {
+      "path": "N00/legacy/tests/test_score_n00_full.py",
+      "source": "local-experiments/tests/test_score_n00_full.py",
+      "sha256": "64dbb831b88533eb83e6db96b6ecbe5d0a3acc65d1ae958801c4d2bfb1bf5768"
+    },
+    {
+      "path": "N00/legacy/validate_n00_full.py",
+      "source": "local-experiments/src/validate_n00_full.py",
+      "sha256": "31fd19e681aaf1b605d74395ddf8afd06862f1bd4c0b2f4476100e15a1c7c424"
+    },
+    {
+      "path": "N00/legacy/validate_preflight.py",
+      "source": "local-experiments/src/validate_preflight.py",
+      "sha256": "e853b980abb60ea8d031b1d317a24d44805d844c2f02b2e30c22afcf70719a87"
+    },
+    {
+      "path": "N01/compact/build_transport.py",
+      "source": "local-experiments/compact-v4/n01/build_transport.py",
+      "sha256": "b6fdf6c67d94a2ecbc49e7c80cce09ca2a61fd88c1dd05ee92c3b0516f5d8f10"
+    },
+    {
+      "path": "N01/compact/finalize_n01.py",
+      "source": "local-experiments/compact-v4/n01/finalize_n01.py",
+      "sha256": "8240674c4d5407c0936109220b86d39df9a8e5bee2d480b99c98a63fd6f841a0"
+    },
+    {
+      "path": "N01/compact/n01_budget.py",
+      "source": "local-experiments/compact-v4/n01/n01_budget.py",
+      "sha256": "ef3da86c07a02c6cda5225853ed77b3065811caec20b8ea541ee2bb75ecc4f9d"
+    },
+    {
+      "path": "N01/compact/n01_common.py",
+      "source": "local-experiments/compact-v4/n01/n01_common.py",
+      "sha256": "b95a13b20cb6248d5e3551028eb55b229b1027d741c09cef3203ebcc3cd0f6fa"
+    },
+    {
+      "path": "N01/compact/n01_statistics.py",
+      "source": "local-experiments/compact-v4/n01/n01_statistics.py",
+      "sha256": "e7ea7a6e4fd88188e3bea605baa352bbe49063664e2877b2007cbd9005c2a861"
+    },
+    {
+      "path": "N01/compact/n01_transport.py",
+      "source": "local-experiments/compact-v4/n01/n01_transport.py",
+      "sha256": "e3c7ba3079c3333882efe259a7c166e077cc78b321782cd23f21c7729b4956f1"
+    },
+    {
+      "path": "N01/compact/run_n01.py",
+      "source": "local-experiments/compact-v4/n01/run_n01.py",
+      "sha256": "de4054015b1abf529a8ae02a409cf4293151452f069c34170dc6692b9aedaeda"
+    },
+    {
+      "path": "N01/compact/test_n01.py",
+      "source": "local-experiments/compact-v4/n01/test_n01.py",
+      "sha256": "70d4d13ba3d30e35d7cd8d74295a7788e28270913acd5150a0dba328e3b7d321"
+    },
+    {
+      "path": "N01/is1_source_v2/build_inputs.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/build_inputs.py",
+      "sha256": "5b7a12df787ae87806ea7497d0a210227ed19b750e2ff8eb49abd62ed434e14f"
+    },
+    {
+      "path": "N01/is1_source_v2/fetch_originals.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/fetch_originals.py",
+      "sha256": "e3b30198b2f061024008f7430fe5b62b2842df87662c24e9b27d8cf650855079"
+    },
+    {
+      "path": "N01/is1_source_v2/fetch_url.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/fetch_url.py",
+      "sha256": "45b4496941bb1a2e8a31d6a5f4475f3b6856c7bd2239621366d151ddc018b7d9"
+    },
+    {
+      "path": "N01/is1_source_v2/run_validation.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/run_validation.py",
+      "sha256": "c8dd5a8e87ef984866e6d20a52fd8daf87569357ddcb62cfed28ec45d97cac4b"
+    },
+    {
+      "path": "N01/is1_source_v2/source_adapter.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/source_adapter.py",
+      "sha256": "b2dee50dcad5f2f56e0b6af18fbff2b3dce10c53315d0bf3697ee200b135bf3e"
+    },
+    {
+      "path": "N01/is1_source_v2/source_inventory.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/source_inventory.py",
+      "sha256": "a01a1dffda1ba8f0771e319ac2e0910e3ea3b25b0610cd92bc6cbcfe51dd96ae"
+    },
+    {
+      "path": "N01/is1_source_v2/source_policy.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/source_policy.py",
+      "sha256": "5defdfd03f66d71afccf4edb7b21a729ddb3e50287dd50dd01383794fb2561fd"
+    },
+    {
+      "path": "N01/is1_source_v2/test_source_adapter.py",
+      "source": "local-experiments/repairs/is1-source-v2-20261125/test_source_adapter.py",
+      "sha256": "adf1f8faeb70e9e5e8ee8898c03592402ed5daa9e135830dd3999c91667e7394"
+    },
+    {
+      "path": "N01/is1_v1/guarded_adapter.py",
+      "source": "local-experiments/repairs/is1-v1-20261125/guarded_adapter.py",
+      "sha256": "28b3127b984de2491c26db6ab07997285936e0030afd4a7959420190f87d255f"
+    },
+    {
+      "path": "N01/is1_v1/test_repair.py",
+      "source": "local-experiments/repairs/is1-v1-20261125/test_repair.py",
+      "sha256": "11dfbfc276373c3cb7fcebe8480958e27e874b609d33615d5489ad6cc0c41051"
+    },
+    {
+      "path": "N01/is1_v1/validate.py",
+      "source": "local-experiments/repairs/is1-v1-20261125/validate.py",
+      "sha256": "14a3e6c3329449df11ecd3f1850153e796aec26b6f52a07019e42f0351c07c0b"
+    },
+    {
+      "path": "N01/pilot/fetch_n01.py",
+      "source": "local-experiments/src/fetch_n01.py",
+      "sha256": "803c7f8e67b4db08c916613b94388a7dcd541a6700b1f2a94368479dbc5dbd3e"
+    },
+    {
+      "path": "N01/pilot/freeze_n01.py",
+      "source": "local-experiments/src/freeze_n01.py",
+      "sha256": "8e255375c439de2d821637e7a306709e61f3cf75b87ed32a874605c7944cb096"
+    },
+    {
+      "path": "N01/pilot/n01_methods.py",
+      "source": "local-experiments/src/n01_methods.py",
+      "sha256": "63dd5164450ae725954db96690272b5bc507f1a2913d499b39a488bdb67ffb3c"
+    },
+    {
+      "path": "N01/pilot/prepare_n01_tokenizer.py",
+      "source": "local-experiments/src/prepare_n01_tokenizer.py",
+      "sha256": "ad85ba69a72af013faf854f0ee496dd22c9a9ff021b2b66d19bfc0985c50408f"
+    },
+    {
+      "path": "N01/pilot/report_n01.py",
+      "source": "local-experiments/src/report_n01.py",
+      "sha256": "a31dd198e154af9f8d4e259c48ef0830a2b3c0484389aa7ade0092a3c0673531"
+    },
+    {
+      "path": "N01/pilot/run_n01.py",
+      "source": "local-experiments/src/run_n01.py",
+      "sha256": "5b64e839054d41d4738ff4d981eaa34aa564569f239ae6beb2bab2f99a7c1688"
+    },
+    {
+      "path": "N01/pilot/tests/test_n01_e00_data.py",
+      "source": "local-experiments/tests/test_n01_e00_data.py",
+      "sha256": "b347127839e285ed8c1370a42c51294a6de93058ee9b8d3428dd0a7403e147d2"
+    },
+    {
+      "path": "N01/pilot/tests/test_n01_methods.py",
+      "source": "local-experiments/tests/test_n01_methods.py",
+      "sha256": "c16528a8090caba981d71c081501a29989800fa6a6819689cb25f0c1abe1ce20"
+    },
+    {
+      "path": "ONLINE-CAL/compact/finalize_calibration.py",
+      "source": "local-experiments/compact-v4/online/finalize_calibration.py",
+      "sha256": "6552959fcea0deb0223d96d5d0730689327194053193dbec4c2aec5455e3cd7a"
+    },
+    {
+      "path": "ONLINE-CAL/compact/freeze_formal.py",
+      "source": "local-experiments/compact-v4/online/freeze_formal.py",
+      "sha256": "f1a2cad360865c2bb0943c6efcd3399f35a7d5614ab22fbeed2434b740df2b03"
+    },
+    {
+      "path": "ONLINE-CAL/compact/methods.py",
+      "source": "local-experiments/compact-v4/online/methods.py",
+      "sha256": "6c1297f51e4f344253a5d626bd4313c465f0e005ec8b2a59ad91d45e24470018"
+    },
+    {
+      "path": "ONLINE-CAL/compact/online_common.py",
+      "source": "local-experiments/compact-v4/online/online_common.py",
+      "sha256": "c3fa6141826f4184c8be2cb8dde686dbad7fb6db4e0e5b851c32ff971979830d"
+    },
+    {
+      "path": "ONLINE-CAL/compact/run_calibration.py",
+      "source": "local-experiments/compact-v4/online/run_calibration.py",
+      "sha256": "0c9578a54a2db1602a1e51bc36dfe1ca6b36ccec46fca08d7bb36ba75be0b09b"
+    },
+    {
+      "path": "ONLINE-CAL/compact/test_online.py",
+      "source": "local-experiments/compact-v4/online/test_online.py",
+      "sha256": "ffccf4a9dd1dbc35bb33f79259c8ff3aec5a63d247410fe3e9d0962a8184c95d"
+    },
+    {
+      "path": "ONLINE-CAL/compact/transport.py",
+      "source": "local-experiments/compact-v4/online/transport.py",
+      "sha256": "e804f48ada569e873bbcf02562c5f41dbf38178450facf11364a0d703e32d26b"
+    },
+    {
+      "path": "ONLINE-CAL/resume/resume_calibration.py",
+      "source": "local-experiments/compact-v4/recharge/resume_calibration.py",
+      "sha256": "f807c546e1b68a893909670db94c5f8b1fbfc6a058e609827b694e6a10631aeb"
+    },
+    {
+      "path": "ONLINE-CAL/resume/resume_policy.py",
+      "source": "local-experiments/compact-v4/recharge/resume_policy.py",
+      "sha256": "05d25199ba7f495995e6efdf1896e0271b37d9e00eebaf58b530ca6da4fb0e9d"
+    },
+    {
+      "path": "ONLINE-CAL/resume/test_resume_policy.py",
+      "source": "local-experiments/compact-v4/recharge/test_resume_policy.py",
+      "sha256": "9e6362a3e1614c34f88949392543f45d6a77ececacdd327cb7032ef1a59f0651"
+    },
+    {
+      "path": "R00/cashflow_repair/run_regression.py",
+      "source": "local-experiments/repairs/r00-cashflow-20261124T144725Z/run_regression.py",
+      "sha256": "8d25dfaf41d09b76db7550e3368be49e4a49acf5a7ecb856957fbd7ef92bd48e"
+    },
+    {
+      "path": "R00/cashflow_repair/run_tests.py",
+      "source": "local-experiments/repairs/r00-cashflow-20261124T144725Z/run_tests.py",
+      "sha256": "b8bf9c29b1d9543d82eafe86f2859aa072174e6285735ded34be4549224d19d6"
+    },
+    {
+      "path": "R00/cashflow_repair/tests/test_cn_text_repair.py",
+      "source": "local-experiments/repairs/r00-cashflow-20261124T144725Z/tests/test_cn_text_repair.py",
+      "sha256": "e39666db4d1ffda73b57fcab38411b34f9bec3408a0599b36755cbcb5b664ecb"
+    },
+    {
+      "path": "R00/cashflow_repair/tests/test_page_ranges.py",
+      "source": "local-experiments/repairs/r00-cashflow-20261124T144725Z/tests/test_page_ranges.py",
+      "sha256": "86f810560f0cc24d3f95525de8410701cbb1b4e4f6be13cfd8c89709815f39b2"
+    },
+    {
+      "path": "R00/cashflow_repair/tests/test_reader_periods.py",
+      "source": "local-experiments/repairs/r00-cashflow-20261124T144725Z/tests/test_reader_periods.py",
+      "sha256": "f493a459f978030c74e7484121bcebfa7efefdb4226d10113060056551f3640a"
+    },
+    {
+      "path": "R00/compact/freeze_r00.py",
+      "source": "local-experiments/compact-v4/freeze_r00.py",
+      "sha256": "01bcbfc8812789c1e168b991e915f8426590ddae07845ece88dc59118a6cb407"
+    },
+    {
+      "path": "R00/compact/r00_runtime.py",
+      "source": "local-experiments/compact-v4/r00_runtime.py",
+      "sha256": "c5aa15a9cadde6ffc4a1bec8701d4f9a9f61d3bad6b75bfe8b3055f8884fccd5"
+    },
+    {
+      "path": "R00/compact/r00_scoring.py",
+      "source": "local-experiments/compact-v4/r00_scoring.py",
+      "sha256": "8a39d9ebe32f3976585663928f3e0d9327cd7f8eba67ec3fc148c01eff4aebee"
+    },
+    {
+      "path": "R00/compact/r00_scoring_v2.py",
+      "source": "local-experiments/compact-v4/r00_scoring_v2.py",
+      "sha256": "f992a7d5ffa17218763725d071daafb43436b3761e4daf6f7c6fa10a90240bb9"
+    },
+    {
+      "path": "R00/compact/run_r00.py",
+      "source": "local-experiments/compact-v4/run_r00.py",
+      "sha256": "416084ed11c652dbf104b2bc0ac8d5b4ecd68ddb7e7e196239dbd3b1313c5b1a"
+    },
+    {
+      "path": "R00/compact/test_r00_scoring.py",
+      "source": "local-experiments/compact-v4/test_r00_scoring.py",
+      "sha256": "0787f164b99a0c6d3b763ff6d78437a60ee73d2ee2454bbb9bc7eb23ee888111"
+    },
+    {
+      "path": "R00/compact/test_r00_scoring_v2.py",
+      "source": "local-experiments/compact-v4/test_r00_scoring_v2.py",
+      "sha256": "ea49447f7438d27e85b8159137592a7362de3d97c5dae6b5936354e477aed708"
+    },
+    {
+      "path": "R00/compact/validate_r00.py",
+      "source": "local-experiments/compact-v4/validate_r00.py",
+      "sha256": "779a7e2b95ee67367f001cdbb3d8187200120d0ce7767f183e4944f400767b42"
+    },
+    {
+      "path": "R00/pilot/fetch_r00.py",
+      "source": "local-experiments/src/fetch_r00.py",
+      "sha256": "a33361a1a9c3e954bc2689aee487613b91b467ccd94944e5efcc73379133331e"
+    },
+    {
+      "path": "R00/pilot/freeze_r00.py",
+      "source": "local-experiments/src/freeze_r00.py",
+      "sha256": "c3ab6119ae3d38e3ca9bbc7a9bf51ed71d1f74184c2528d5e8604200719b58f7"
+    },
+    {
+      "path": "R00/pilot/freeze_r00_v1.py",
+      "source": "local-experiments/src/freeze_r00_v1.py",
+      "sha256": "12d3bba17c4c6d2a3b9e39936ed5a4b1d34819bb91f50a69ca72659b049c1b44"
+    },
+    {
+      "path": "R00/pilot/read_r00.py",
+      "source": "local-experiments/src/read_r00.py",
+      "sha256": "92b4b8e2f958ffeffb2a6469d7d3f7d382d4afdb8d4662ab4088ba3d1c2b7934"
+    },
+    {
+      "path": "R00/pilot/run_r00.py",
+      "source": "local-experiments/src/run_r00.py",
+      "sha256": "dad3a24acc12150d0dfdd780145c8d1fa29260c05b471679b7a1e1f58ae8b4cd"
+    },
+    {
+      "path": "R00/pilot/score_r00.py",
+      "source": "local-experiments/src/score_r00.py",
+      "sha256": "2540ec90e0cba023ae59588553087950cec4dfa94e1e92861d2a478074738d96"
+    },
+    {
+      "path": "R00/pilot/tests/test_freeze_r00.py",
+      "source": "local-experiments/tests/test_freeze_r00.py",
+      "sha256": "2099ed0ac53bacd9584a3ea641e0f4f7ccfb9c28529f9c743dc5e9e9fcb3ae3a"
+    },
+    {
+      "path": "R00/pilot/tests/test_score_r00.py",
+      "source": "local-experiments/tests/test_score_r00.py",
+      "sha256": "3f2375ea54eb9a40f2244913de1f9856fc8e99d8076803a33a36dd310c379efe"
+    },
+    {
+      "path": "R00/pilot/validate_r00.py",
+      "source": "local-experiments/src/validate_r00.py",
+      "sha256": "f2155b5df6686e64426e7dae137f09f31f61057a4bab0ecefa2638d8860a1806"
+    },
+    {
+      "path": "R01/compact/freeze_r01.py",
+      "source": "local-experiments/compact-v4/r01/freeze_r01.py",
+      "sha256": "1261921d04fa35a0b9a8aeed60bfcfe7973c41e6f4fad45f02dd634c858d320e"
+    },
+    {
+      "path": "R01/compact/r01_common.py",
+      "source": "local-experiments/compact-v4/r01/r01_common.py",
+      "sha256": "b0bea72487b56a76a7ef0d74a9b99020db2be48b83ed4351aff2894c08b34a16"
+    },
+    {
+      "path": "R01/compact/r01_statistics.py",
+      "source": "local-experiments/compact-v4/r01/r01_statistics.py",
+      "sha256": "e6565aedf8458b1ce72b28a6c640e1ea6e2cc19c4032b6713b0722ebf130f605"
+    },
+    {
+      "path": "R01/compact/run_r01.py",
+      "source": "local-experiments/compact-v4/r01/run_r01.py",
+      "sha256": "12fb2a5567f1472e9a31115c43cbc8ed13b3e67892a4e293d1e10db1721737ad"
+    },
+    {
+      "path": "R01/compact/test_r01_statistics.py",
+      "source": "local-experiments/compact-v4/r01/test_r01_statistics.py",
+      "sha256": "3b211ee2146680cccf4ea65f9cd44b4c3e8355696a4ddf3a551d5f76ef7139cd"
+    },
+    {
+      "path": "R01/compact/test_validate_r01.py",
+      "source": "local-experiments/compact-v4/r01/test_validate_r01.py",
+      "sha256": "46c9fe5cdf872eeb4bf3d46483b38ab82824fc1ceac1f4697c649ddf26a81c86"
+    },
+    {
+      "path": "R01/compact/validate_r01.py",
+      "source": "local-experiments/compact-v4/r01/validate_r01.py",
+      "sha256": "4a0769d41aa7644436d7004ab883358ae0752127e53264cf0dc56ecd918fc989"
+    },
+    {
+      "path": "_shared/compact/common.py",
+      "source": "local-experiments/compact-v4/common.py",
+      "sha256": "7b7fb5e5e9b0187891f52f54331c57fc434471a293380cc4e1071e62c3af8c56"
+    },
+    {
+      "path": "_shared/compact/guard_fixture.py",
+      "source": "local-experiments/compact-v4/guard_fixture.py",
+      "sha256": "bbe2269dffa8b605c421962eca92ff76dcd6bd5f1fcda8f7fd52dbb4e41720cb"
+    },
+    {
+      "path": "_shared/data_tools/fetch_full_audit_cn.py",
+      "source": "local-experiments/src/fetch_full_audit_cn.py",
+      "sha256": "a29fa2c9d79ebb5eeea30c09e15833952d59c1effc518a519e166799e75bf197"
+    },
+    {
+      "path": "_shared/data_tools/fetch_full_core.py",
+      "source": "local-experiments/src/fetch_full_core.py",
+      "sha256": "115b240c48a3b3dccce2869925f9755bf5c03cfcf8f9634bb0684149496a1a5a"
+    },
+    {
+      "path": "_shared/data_tools/fetch_full_ledger_finmr.py",
+      "source": "local-experiments/src/fetch_full_ledger_finmr.py",
+      "sha256": "c5ef6e79a2cf0a8700be77be0e6dccf46e4b54b284c88ca65a4acdf368cb1374"
+    },
+    {
+      "path": "_shared/pilot/full_data_io.py",
+      "source": "local-experiments/src/full_data_io.py",
+      "sha256": "67411f8b93bc11d72e1130b2664ce10b810e8fca89191b76575466dccd5b847f"
+    },
+    {
+      "path": "_shared/pilot/n01_online.py",
+      "source": "local-experiments/src/n01_online.py",
+      "sha256": "a9821ef3ab292a79e2ba9bde8d3dfc17c59a113ab0b5aa1459f48dc7da774b70"
+    },
+    {
+      "path": "_shared/pilot/pilot_account.py",
+      "source": "local-experiments/src/pilot_account.py",
+      "sha256": "089e10055d9b876b99160678720d37216e13c96ad601c18c092c14bac85a3a80"
+    },
+    {
+      "path": "_shared/pilot/protocol_guards.py",
+      "source": "local-experiments/src/protocol_guards.py",
+      "sha256": "0b890cf070ae8e5ac3cd6685377026e11e1b26ec5fef086ffb65ff89600f19dc"
+    },
+    {
+      "path": "_shared/pilot/run_common.py",
+      "source": "local-experiments/src/run_common.py",
+      "sha256": "906807f9d8c571239b5c5836177f129d485d3fbaeeb367038dbcaca9730aec9c"
+    },
+    {
+      "path": "_shared/pilot/tests/test_n01_online.py",
+      "source": "local-experiments/tests/test_n01_online.py",
+      "sha256": "1c91be5102b58eac58ac8c12393c5981c1f19cb355f0680b018e0f2475b6956e"
+    },
+    {
+      "path": "_shared/pilot/verify_pilot_cost.py",
+      "source": "local-experiments/src/verify_pilot_cost.py",
+      "sha256": "6d264b358af9d9755b43aa0bf52132291fbf37c3a950283e32a23d513df87053"
+    }
+  ]
+}

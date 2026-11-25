@@ -1,0 +1,25 @@
+# Publish only Python sources, documentation, and the source provenance index.
+*
+!*/
+!*.py
+!README.md
+!/.gitignore
+!/source_manifest.json
+__pycache__/
+.pytest_cache/
+results/
+runs/
+data/
+datasets/
+full-datasets/
+raw/
+online_raw/
+reused_raw/
+logs/
+reports/
+output/
+outputs/
+work/
+.tmp/
+.env
+.env.*

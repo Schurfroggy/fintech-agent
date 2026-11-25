@@ -12,3 +12,7 @@ out/finreporting/
 .env
 .env.*
 !.env.example
+
+# Local experimental inputs, results, logs, reports, and private protocol.
+/local-experiments/
+/实验测试规约.md
