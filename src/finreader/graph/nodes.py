@@ -5,8 +5,9 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
-from ..adapters.finreporting import FinReportingError, run_extraction, to_facts
+from ..adapters import finreporting
 from ..export.result_builder import build_result
+from ..filing_source import PdfSource
 from ..models import (
     ExtractionIssue,
     IssueCategory,
@@ -40,18 +41,25 @@ class ReaderNodes:
                 "error": "missing ticker symbol",
             }
         try:
-            xlsx = run_extraction(
+            sources: list[PdfSource] = []
+            workdir = Path("out/finreporting")
+            source_options = {}
+            if market == "cn":
+                workdir /= state.get("run_id", "run")
+                source_options["on_pdf_source"] = sources.append
+            xlsx = finreporting.run_extraction(
                 market,
                 symbol=symbol,
                 cik=options.cik,
                 pdf=options.pdf,
                 xbrl_zip=options.xbrl_zip,
-                workdir=Path("out/finreporting"),
+                workdir=workdir,
+                **source_options,
             )
-            facts, fr_issues, document = to_facts(
+            facts, fr_issues, document = finreporting.to_facts(
                 xlsx, market=market, source_name=f"{symbol} ({market.upper()} FinReporting)", symbol=symbol
             )
-        except FinReportingError as exc:
+        except finreporting.FinReportingError as exc:
             issues.append(
                 ExtractionIssue(
                     issue_id="I0001",
@@ -71,6 +79,7 @@ class ReaderNodes:
             }
         return {
             "document": document,
+            "pdf_source": sources[0] if sources else None,
             "facts": facts,
             "issues": issues + fr_issues,
             "stage": Stage.LOAD.value,

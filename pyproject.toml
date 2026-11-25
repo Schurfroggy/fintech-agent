@@ -42,6 +42,11 @@ cn = [
     "pdfplumber>=0.11",
     "camelot-py[cv]>=1.0",
 ]
+audit = [
+    "mini-swe-agent==2.4.6",
+    "pdfplumber>=0.11",
+    "lxml>=4.9",
+]
 # FinReporting JP module (EDINET download mode needs a browser engine)
 jp = [
     "playwright>=1.40",

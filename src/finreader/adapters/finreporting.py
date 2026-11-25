@@ -14,11 +14,14 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
+from shutil import copyfile
 
+from ..filing_source import PdfSource, pdf_fingerprint
 from ..models import (
     ConsolidationScope,
     DocumentFormat,
@@ -168,6 +171,7 @@ def run_extraction(
     pdf: str | None = None,
     xbrl_zip: str | None = None,
     timeout: int = 600,
+    on_pdf_source: Callable[[PdfSource], None] | None = None,
 ) -> Path:
     """Invoke the vendored market script; returns the generated workbook."""
     spec = MARKETS.get(market)
@@ -180,6 +184,8 @@ def run_extraction(
     workdir.mkdir(parents=True, exist_ok=True)
     out = (workdir / f"{market}_{symbol}_3statements.xlsx").resolve()
     cmd = [sys.executable, str(script)]
+    original: Path | None = None
+    original_digest = None
 
     if market == "us":
         cmd += ["--symbol", symbol.upper(), "--cik", cik or resolve_cik(symbol), "--out", str(out)]
@@ -194,7 +200,18 @@ def run_extraction(
             "--schema-file", str(VENDOR / "schemas" / "CN_Schemas.xlsx"),
         ]
         if pdf:
-            cmd += ["--pdf", str(Path(pdf).resolve())]
+            original = Path(pdf).resolve()
+            if on_pdf_source is not None and original.is_file():
+                snapshot = workdir.resolve() / "original" / original.name
+                snapshot.parent.mkdir(parents=True, exist_ok=True)
+                if snapshot != original:
+                    copyfile(original, snapshot)
+                original = snapshot
+                original_digest = pdf_fingerprint(original)
+            cmd += ["--pdf", str(original)]
+        elif on_pdf_source is not None:
+            original = workdir.resolve() / "original" / f"{symbol}.pdf"
+            cmd += ["--download-pdf-to", str(original)]
     else:
         cmd += ["--symbol", symbol, "--out", str(out)]
         if xbrl_zip:
@@ -213,6 +230,30 @@ def run_extraction(
             f"FinReporting {market} extractor failed\n"
             f"cmd: {' '.join(cmd)}\nstdout:\n{proc.stdout[-2000:]}\nstderr:\n{proc.stderr[-3000:]}"
         )
+    if original is not None and on_pdf_source is not None and original.is_file():
+        metadata = {}
+        for line in reversed(proc.stdout.splitlines()):
+            prefix = "[OK] Filing metadata: "
+            if line.startswith(prefix):
+                try:
+                    candidate = json.loads(line.removeprefix(prefix))
+                    if isinstance(candidate, dict) and (VENDOR / candidate.get("pdf_path", "")).resolve() == original:
+                        metadata = candidate
+                except (TypeError, ValueError):
+                    pass
+                break
+        try:
+            digest = original_digest or pdf_fingerprint(original)
+        except OSError:
+            digest = None
+        if digest is not None:
+            on_pdf_source(PdfSource(
+                path=original,
+                sha256=digest,
+                announcement_id=metadata.get("source_filing_id") if not pdf else None,
+                filing_date=metadata.get("filing_date") if not pdf else None,
+                url=metadata.get("pdf_url") or None,
+            ))
     return out
 
 

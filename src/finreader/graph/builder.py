@@ -1,4 +1,4 @@
-"""Graph wiring: START -> load_finreporting -> validate -> export -> END."""
+"""Graph wiring: extract and export the reader result, then run the audit."""
 
 from __future__ import annotations
 
@@ -9,8 +9,10 @@ from typing import Callable
 
 from langgraph.graph import END, START, StateGraph
 
+from ..audit.workflow import audit_after_export
 from ..concepts import load_taxonomy
 from ..config import Settings
+from ..filing_source import SecHtmlSource
 from ..models import NodeLog, RunStatus, Stage
 from .nodes import ReaderNodes
 from .state import GraphDeps, ReaderState, RunOptions
@@ -72,6 +74,7 @@ def build_graph(deps: GraphDeps, checkpointer=None):
     graph.add_node("load_finreporting", _timed("load_finreporting", nodes.load_finreporting))
     graph.add_node("validate", _timed("validate", nodes.validate))
     graph.add_node("export_result", _timed("export_result", nodes.export_result))
+    graph.add_node("audit_result", audit_after_export)
     graph.add_node("fail_run", _timed("fail_run", nodes.fail_run))
 
     graph.add_edge(START, "load_finreporting")
@@ -79,7 +82,8 @@ def build_graph(deps: GraphDeps, checkpointer=None):
         "load_finreporting", route_after_load, {"fail": "export_result", "next": "validate"}
     )
     graph.add_edge("validate", "export_result")
-    graph.add_edge("export_result", END)
+    graph.add_edge("export_result", "audit_result")
+    graph.add_edge("audit_result", END)
     return graph.compile(checkpointer=checkpointer)
 
 
@@ -90,6 +94,7 @@ def run_reader(
     settings: Settings | None = None,
     deps: GraphDeps | None = None,
     checkpointer=None,
+    sec_source: SecHtmlSource | None = None,
 ) -> ReaderState:
     deps = deps or build_deps(settings)
     options = options or RunOptions(symbol=symbol)
@@ -104,6 +109,8 @@ def run_reader(
         "durations": {},
         "stage": Stage.INIT.value,
     }
+    if sec_source is not None and options.market == "us":
+        initial["sec_source"] = sec_source
     graph = build_graph(deps, checkpointer)
     config = {"configurable": {"thread_id": run_id}, "recursion_limit": 25}
     return graph.invoke(initial, config)
