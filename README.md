@@ -89,7 +89,9 @@ data/fixtures/finreporting/    # 离线测试用 xlsx 夹具
 
 ## 许可证
 
-`vendor/finreporting` **上游无 LICENSE**（默认保留所有权利），仅限本项目内部研究使用，不得再分发；详见 `vendor/finreporting/PROVENANCE.md`。
+本项目自研代码与文档保留所有权利（All Rights Reserved），仅限课程评阅与学术学习参考，未经作者书面许可禁止复制、修改、再分发或用于商业用途；详见 [LICENSE](./LICENSE)。
+
+`vendor/finreporting/` 上游（`ZF-Utokyo/FinReporting`）无明确开源许可证，版权归原作者所有，仅作本项目课程内部学术研究参考，未授权再分发或复用；详见 [vendor/finreporting/PROVENANCE.md](./vendor/finreporting/PROVENANCE.md)。
 
 ## 已知边界
 

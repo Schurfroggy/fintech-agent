@@ -1,0 +1,32 @@
+Copyright (c) 2026 Qixiang Deng, Pengyu Xu, Yuyang Lai, Hongzhou Yu, and Haichuan Zhang
+(FinReader — Group 01, Fudan University FinTech Course Project)
+
+All Rights Reserved.
+
+1. Permitted Use
+This repository is made publicly visible solely for academic review, course
+evaluation, and non-commercial educational inspection.
+
+2. Restrictions (No Redistribution)
+Except as permitted by GitHub's Terms of Service for viewing public
+repositories, no part of the original source code, documentation, scripts, or
+artifacts in this repository may be copied, modified, redistributed, published,
+sublicensed, or used for commercial purposes without prior written permission
+from the copyright holders.
+
+3. Third-Party Components and Public Filings
+- `vendor/finreporting/` contains code derived from upstream
+  ZF-Utokyo/FinReporting, which does not specify an explicit open-source
+  license. Copyright remains exclusively with the upstream authors; this
+  directory is not licensed by us for redistribution or reuse. See
+  `vendor/finreporting/PROVENANCE.md`.
+- Public regulatory filings under `annual-reports-10/` remain the property of
+  their respective issuers and regulatory sources.
+
+4. Disclaimer
+THIS REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THIS REPOSITORY OR ITS
+USE.
